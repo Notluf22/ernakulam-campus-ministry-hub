@@ -125,7 +125,7 @@ export function NotFoundCanvas({
         </p>
 
         <Link
-          href="/"
+          href="/events"
           className="btn mt-8"
         >
           {homeLabel}

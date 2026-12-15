@@ -129,6 +129,7 @@
 }
 
 html {
+  overflow-x: clip;
   font-size: 16px;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: contain;
@@ -151,7 +152,8 @@ body {
   font-size: 16px;
   line-height: 1.6;
   min-height: 100dvh;
-  overflow-x: hidden;
+  /* clip, not hidden: phones otherwise widen the page while hero pieces animate past the edge */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

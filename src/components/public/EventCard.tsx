@@ -21,7 +21,7 @@ export interface EventCardLabels {
   viewDetails: string;
 }
 
-function getDateParts(dateStr: string): { day: string; weekday: string; month: string } {
+export function getDateParts(dateStr: string): { day: string; weekday: string; month: string } {
   const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(Date.UTC(y || 2026, (m || 1) - 1, d || 1, 6, 30, 0));
   const fmt = (o: Intl.DateTimeFormatOptions) =>

@@ -1,5 +1,5 @@
 /* Contact sheet: dark film band, sprocket rows, frame numbers. */
-.sheet { background: var(--film); color: var(--film-ink); padding: clamp(80px, 10vw, 140px) var(--gutter); }
+.sheet { background: var(--film); color: var(--film-ink); padding: clamp(80px, 10vw, 140px) var(--gutter); overflow-x: clip; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .note { margin: 0; color: var(--red-on-film); font-size: 34px; transform: rotate(-3deg); }
 .sprockets { margin: 36px 0 18px; height: 14px; background: repeating-linear-gradient(90deg, var(--photo-empty) 0 14px, transparent 14px 30px); }

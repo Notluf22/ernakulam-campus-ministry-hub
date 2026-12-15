@@ -93,7 +93,7 @@ export function AppShell({
     }
   }
 
-  const isEventsActive = pathname === '/' || pathname.startsWith('/events');
+  const isEventsActive = pathname.startsWith('/events');
   const isMassActive = pathname.startsWith('/mass');
   const isCampusesActive = pathname.startsWith('/campuses');
   const isMeActive =
@@ -107,7 +107,7 @@ export function AppShell({
 
   const navItems = [
     {
-      href: '/',
+      href: '/events',
       active: isEventsActive,
       label: tNav('events'),
       icon: <CalendarIcon className="h-[18px] w-[18px]" />,

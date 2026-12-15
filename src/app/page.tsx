@@ -1,16 +1,9 @@
-// Home: hero collage, ticker, the rip, quote, the public events feed, gatherings, campus prayer, contact sheet.
+// Home: hero collage, ticker, the rip, quote, a preview of the next stops, gatherings, campus prayer, contact sheet.
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import {
-  getCurrentSession,
-  listCampuses,
-  listCoreTeamEvents,
-  listPublicEvents,
-} from '@/lib/data';
-import { getTodayIST } from '@/lib/dates';
+import { loadPublicFeed } from '@/lib/public-feed';
 import { PHOTOS } from '@/lib/photos';
-import { isActiveTeamRole, type Campus, type EventWithCampus } from '@/lib/types';
 import { LockIcon } from '@/components/Icons';
 import { ContactSheet } from '@/components/photo/ContactSheet';
 import { HalftoneBackdrop, PhotoStrip } from '@/components/photo/Pieces';
@@ -19,56 +12,19 @@ import { Stamp } from '@/components/photo/Stamp';
 import { TornPhoto } from '@/components/photo/TornPhoto';
 import { SplitWords, afterWords } from '@/components/motion/SplitWords';
 import { EventTicker } from '@/components/public/EventTicker';
-import { EventsFeedClient } from '@/components/public/EventsFeedClient';
+import { UpcomingPreview } from '@/components/public/UpcomingPreview';
 
 export const dynamic = 'force-dynamic';
 
 const GATHERING_STEPS = ['praise', 'worship', 'scripture', 'fellowship'] as const;
 
-function stripPrivateCampus(c: Campus): Campus {
-  return {
-    ...c,
-    core_meeting_day: null,
-    core_meeting_time: null,
-    contact_phone: null,
-    cct_responsible: null,
-  };
-}
-
 export default async function HomePage() {
-  // Single parallel batch — zero server waterfalls & zero duplicate event queries
-  const [tLanding, tEvents, session, campuses, publicEvents, rawCoreTeamEvents] =
-    await Promise.all([
-      getTranslations('landing'),
-      getTranslations('events'),
-      getCurrentSession(),
-      listCampuses(),
-      listPublicEvents(),
-      listCoreTeamEvents(),
-    ]);
-
-  const isTeamMember = Boolean(
-    session && isActiveTeamRole(session.profile.role, session.profile.is_active),
-  );
-
-  // Public feed strictly showcases public Gatherings & Celebrations;
-  // private Core Team meetings live cleanly in /core-team!
-  const safePublicEvents: EventWithCampus[] = isTeamMember
-    ? publicEvents
-    : publicEvents.map((ev) => ({
-        ...ev,
-        campus: ev.campus ? stripPrivateCampus(ev.campus) : null,
-      }));
-
-  const safeCampuses: Campus[] = isTeamMember ? campuses : campuses.map(stripPrivateCampus);
-
-  const todayIst = getTodayIST();
-  const upcomingPublic = safePublicEvents.filter(
-    (e) => e.event_date >= todayIst && e.status === 'approved',
-  );
-  const upcomingCoreTeamCount = isTeamMember
-    ? rawCoreTeamEvents.filter((e) => e.event_date >= todayIst && e.status === 'approved').length
-    : 0;
+  const [tLanding, tEvents, feed] = await Promise.all([
+    getTranslations('landing'),
+    getTranslations('events'),
+    loadPublicFeed(),
+  ]);
+  const { isTeamMember, campuses, upcoming: upcomingPublic } = feed;
   const countLabel = String(upcomingPublic.length).padStart(2, '0');
   const ripText = 'display text-[clamp(56px,8vw,128px)]';
   // Load sequence: words rise, then the copy, while the print drops, the stamp lands and the note is written.
@@ -172,23 +128,8 @@ export default async function HomePage() {
         </p>
       </section>
 
-      {/* Public Gatherings & Celebrations Feed */}
-      <section id="events" className="scroll-mt-24 space-y-6 pb-24">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--ink)] pb-5">
-          <h2 className="display reveal text-[clamp(44px,6vw,88px)]">{tEvents('title')}</h2>
-          <p className="text-[15px] font-semibold text-[var(--muted)]">
-            <span className="text-[var(--red)]">{'//'}</span> {countLabel} {tEvents('upcoming')}
-          </p>
-        </div>
-
-        <EventsFeedClient
-          events={safePublicEvents}
-          campuses={safeCampuses}
-          todayIst={todayIst}
-          isTeamMember={isTeamMember}
-          coreTeamCount={upcomingCoreTeamCount}
-        />
-      </section>
+      {/* Next stop on a taped print, the few after it, and a way to every event */}
+      <UpcomingPreview upcoming={upcomingPublic} />
 
       {/* What happens at a gathering, beside a photo-booth strip */}
       <section className="flex flex-wrap items-center gap-14 pb-24 sm:pb-32">

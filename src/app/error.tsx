@@ -29,7 +29,7 @@ export default function GlobalError({
           {tCommon('retry')}
         </button>
         <Link
-          href="/"
+          href="/events"
           className="btn btn-ghost"
         >
           {tNav('events')}

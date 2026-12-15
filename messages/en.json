@@ -83,7 +83,11 @@
     "framesTitleTail": "in frames",
     "framesNote": "circled one = you, next sem?",
     "massLink": "Mass between classes?",
-    "massLinkTail": "Find timings with Divine Blizz"
+    "massLinkTail": "Find timings with Divine Blizz",
+    "nextStop": "Next stop",
+    "thenAfter": "Then after that",
+    "allEvents": "See every stop",
+    "seeCalendar": "Open the calendar"
   },
   "nav": {
     "events": "Events",
@@ -143,7 +147,9 @@
     "listView": "List",
     "viewMode": "View",
     "searchPlaceholder": "Search events…",
-    "openPoster": "Open the full poster"
+    "openPoster": "Open the full poster",
+    "pageTitle": "Every stop",
+    "pageIntro": "Gatherings and celebrations coming up across Ernakulam campuses. Search, pick your campus, or switch to the calendar."
   },
   "mass": {
     "title": "Mass & Prayer",

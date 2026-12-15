@@ -199,7 +199,7 @@ export default async function EventDetailPage({ params }: EventPageProps) {
       {/* Clean Back Bar */}
       <div className="flex items-center justify-between pt-2">
         <Link
-          href={isPrivate ? '/core-team' : '/'}
+          href={isPrivate ? '/core-team' : '/events'}
           className="link"
         >
           <span aria-hidden="true">←</span>

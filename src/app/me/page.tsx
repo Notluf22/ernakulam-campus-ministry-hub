@@ -84,7 +84,7 @@ export default async function MePage() {
             <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]">
               {tMe('portalIntro')}
             </p>
-            <Link href="/#events" className="link mt-3">
+            <Link href="/events" className="link mt-3">
               {tMe('browseEvents')} <span aria-hidden="true">→</span>
             </Link>
           </div>
