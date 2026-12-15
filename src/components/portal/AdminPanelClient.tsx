@@ -96,12 +96,12 @@ export function AdminPanelClient({
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Scrollable Pill Tab Bar */}
+    <div className="space-y-10">
+      {/* Tabs: one ruled line, the active tab marked with a red // */}
       <div
         role="tablist"
         aria-label={tAdmin('title')}
-        className="flex gap-1.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-1 flex gap-x-5 overflow-x-auto border-b border-[var(--ink)] px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {tabs.map((tab) => {
           const active = activeTab === tab.id;
@@ -112,26 +112,15 @@ export function AdminPanelClient({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 ${
-                active
-                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-              }`}
+              className="chip min-h-[52px] shrink-0 whitespace-nowrap"
             >
               <span>{tab.label}</span>
               {tab.badge !== undefined && (
                 <span
-                  className={`inline-flex items-center gap-1 text-[11px] tabular-nums ${
-                    active
-                      ? 'opacity-80'
-                      : tab.alert
-                        ? 'font-semibold text-amber-600 dark:text-amber-400'
-                        : 'text-[var(--muted)]'
+                  className={`tabular-nums ${
+                    tab.alert && !active ? 'font-bold text-[var(--red)]' : 'text-[var(--muted)]'
                   }`}
                 >
-                  {tab.alert && !active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                  )}
                   {tab.badge}
                 </span>
               )}

@@ -116,14 +116,14 @@ export default async function CoreTeamPage() {
       {/* Upcoming Core Team Meetings */}
       <section className="space-y-4">
         <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-          <h2 className="display text-[30px] sm:text-[36px]">
-            {tMe('coreTeamMeetingsTitle')} · {tEvents('upcoming')} ·{' '}
-            {String(upcomingMeetings.length).padStart(2, '0')}
+          <h2 className="display text-[clamp(36px,4.4vw,56px)]">
+            {tMe('coreTeamMeetingsTitle')}{' '}
+            <span className="text-[var(--red)]">{String(upcomingMeetings.length).padStart(2, '0')}</span>
           </h2>
         </div>
 
         {upcomingMeetings.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-8 text-center space-y-2">
+          <div className="bg-[var(--surface-muted)] p-8 text-center space-y-2">
             <CalendarIcon className="mx-auto h-7 w-7 text-[var(--muted)]" />
             <p className="text-sm text-[var(--muted)]">
               {tMe('coreTeamMeetingsEmpty')}
@@ -144,8 +144,8 @@ export default async function CoreTeamPage() {
       {/* Recent / Past Core Team Meetings */}
       {recentMeetings.length > 0 && (
         <section className="space-y-4">
-          <h2 className="display text-[30px] sm:text-[36px]">
-            {tEvents('past')} · {String(recentMeetings.length).padStart(2, '0')}
+          <h2 className="display text-[clamp(36px,4.4vw,56px)]">
+            {tEvents('past')}{' '}<span className="text-[var(--red)]">{String(recentMeetings.length).padStart(2, '0')}</span>
           </h2>
           <div className="grid gap-4 opacity-80 md:grid-cols-2">
             {recentMeetings.map((ev) => (
@@ -170,26 +170,26 @@ function MeetingCard({
   const isCancelled = ev.status === 'cancelled';
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm transition-colors hover:border-[var(--accent)] space-y-4">
+    <article className="group flex flex-col justify-between py-5 transition-colors hover:border-[var(--ink)] space-y-4 border-t border-[var(--ink)]">
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:text-indigo-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+          <span className="inline-flex items-center gap-1.5 text-[var(--ink)] text-[13px] font-semibold">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
             {tEvents('typeCoreTeamMeeting')}
           </span>
           {ev.campus && (
-            <span className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink)]">
+            <span className="inline-flex text-[var(--ink)] items-center text-[13px] font-semibold">
               {ev.campus.short_name}
             </span>
           )}
           {isCancelled && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/25 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+            <span className="inline-flex items-center gap-1 text-[var(--red)] text-[13px] font-semibold">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--red)]" />
               {tEvents('cancelledBadge')}
             </span>
           )}
           {ev.recurrence_rule !== 'none' && (
-            <span className="inline-flex items-center gap-1 text-[11px] text-[var(--muted)]">
+            <span className="inline-flex items-center gap-1 text-[13px] text-[var(--muted)]">
               <RepeatIcon className="h-3 w-3" />
               {ev.recurrence_rule === 'weekly'
                 ? tEvents('recurrenceWeekly')
@@ -199,7 +199,7 @@ function MeetingCard({
         </div>
 
         <h3
-          className={`text-lg font-semibold tracking-tight text-[var(--ink)] ${
+          className={`display text-[26px] leading-[0.95] sm:text-[30px] ${
             isCancelled ? 'line-through opacity-60' : ''
           }`}
         >
@@ -212,7 +212,7 @@ function MeetingCard({
           </p>
         )}
 
-        <div className="space-y-1.5 pt-1 text-xs text-[var(--muted)]">
+        <div className="space-y-1.5 pt-1 text-sm text-[var(--muted)]">
           <div className="flex items-center gap-2">
             <ClockIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="font-medium text-[var(--ink)]">
@@ -231,7 +231,7 @@ function MeetingCard({
         <div className="flex items-center gap-2">
           <Link
             href={`/events/${ev.id}`}
-            className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-4 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+            className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--ink)] bg-[var(--surface-muted)] px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
           >
             {tEvents('viewDetails')}
           </Link>
@@ -240,7 +240,7 @@ function MeetingCard({
               href={ev.maps_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[var(--border)] px-3.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[var(--ink)] px-3.5 text-sm font-medium text-[var(--muted)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
             >
               {tEvents('getDirections')} ↗
             </a>

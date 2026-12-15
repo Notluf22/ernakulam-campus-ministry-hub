@@ -32,23 +32,23 @@ function statusPillClasses(status: EventStatus): { pill: string; dot: string } {
   switch (status) {
     case 'pending':
       return {
-        pill: 'border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300',
-        dot: 'bg-amber-500',
+        pill: 'border-[var(--red)] text-[var(--red)]',
+        dot: 'bg-[var(--red)]',
       };
     case 'approved':
       return {
-        pill: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-        dot: 'bg-emerald-500',
+        pill: 'border-[var(--ink)] text-[var(--ink)]',
+        dot: 'bg-[var(--ink)]',
       };
     case 'rejected':
       return {
-        pill: 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300',
-        dot: 'bg-rose-500',
+        pill: 'border-[var(--red)] text-[var(--red)]',
+        dot: 'bg-[var(--red)]',
       };
     case 'cancelled':
       return {
         pill: 'border-[var(--border)] bg-[var(--surface-muted)] text-[var(--muted)]',
-        dot: 'bg-rose-500',
+        dot: 'bg-[var(--red)]',
       };
   }
 }
@@ -128,10 +128,10 @@ export function CoordinatorEventList({
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+          className={`px-4 py-3 text-sm font-medium border-t border-[var(--ink)] ${
             feedback.type === 'ok'
-              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-              : 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+              ? 'border-[var(--ink)] text-[var(--ink)]'
+              : 'border-[var(--red)] text-[var(--red)]'
           }`}
         >
           {feedback.text}
@@ -156,14 +156,10 @@ export function CoordinatorEventList({
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-                }`}
+                className="chip" aria-pressed={active}
               >
                 <span>{tab.label}</span>
-                <span className={`text-[11px] tabular-nums ${active ? 'opacity-80' : ''}`}>
+                <span className={`text-[13px] tabular-nums ${active ? 'opacity-80' : ''}`}>
                   {counts[tab.id]}
                 </span>
               </button>
@@ -176,7 +172,7 @@ export function CoordinatorEventList({
             aria-label={tCoord('formCampus')}
             value={campusFilter}
             onChange={(e) => setCampusFilter(e.target.value)}
-            className="min-h-[42px] w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none sm:w-auto"
+            className="min-h-[42px] w-full rounded-full border border-[var(--ink)] bg-transparent px-4 text-sm font-medium text-[var(--ink)] focus:border-[var(--red)] focus:outline-none sm:w-auto"
           >
             <option value="all">{tEvents('allCampuses')}</option>
             {managedCampuses.map((c) => (
@@ -190,7 +186,7 @@ export function CoordinatorEventList({
 
       {/* Grouped Event Cards */}
       {groupedSections.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-10 text-center space-y-2">
+        <div className="bg-[var(--surface-muted)] p-10 text-center space-y-2">
           <p className="text-base font-semibold text-[var(--ink)]">
             {tEvents('noEventsTitle')}
           </p>
@@ -200,37 +196,37 @@ export function CoordinatorEventList({
         <div className="space-y-8">
           {groupedSections.map((section) => (
             <section key={section.status} className="space-y-3">
-              <h2 className="display text-[30px] sm:text-[36px]">
-                {statusLabels[section.status]} · {String(section.items.length).padStart(2, '0')}
+              <h2 className="display text-[clamp(36px,4.4vw,56px)]">
+                {statusLabels[section.status]}{' '}<span className="text-[var(--red)]">{String(section.items.length).padStart(2, '0')}</span>
               </h2>
 
-              <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+              <div className="divide-y divide-[var(--border)] border-y border-[var(--ink)]">
                 {section.items.map((ev) => {
                   const badge = statusPillClasses(ev.status);
                   return (
-                    <article key={ev.id} className="p-5 space-y-3.5">
+                    <article key={ev.id} className="py-5 space-y-3.5">
                       <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0 flex-1 space-y-2.5">
                           <div className="flex flex-wrap items-center gap-2">
                             <span
-                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${badge.pill}`}
+                              className={`inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--muted)] ${badge.pill}`}
                             >
                               <span className={`h-1.5 w-1.5 rounded-full ${badge.dot}`} />
                               {statusLabels[ev.status]}
                             </span>
                             {ev.visibility === 'core_team' && (
-                              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:text-indigo-300">
-                                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                              <span className="inline-flex items-center gap-1.5 text-[var(--ink)] text-[13px] font-semibold">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
                                 {tEvents('privateBadge')}
                               </span>
                             )}
                             {ev.campus && (
-                              <span className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink)]">
+                              <span className="inline-flex text-[var(--ink)] items-center text-[13px] font-semibold">
                                 {ev.campus.short_name}
                               </span>
                             )}
                             {ev.recurrence_rule !== 'none' && (
-                              <span className="inline-flex items-center gap-1 text-[11px] text-[var(--muted)]">
+                              <span className="inline-flex items-center gap-1 text-[13px] text-[var(--muted)]">
                                 <RepeatIcon className="h-3 w-3" />
                                 {ev.recurrence_rule === 'weekly'
                                   ? tEvents('recurrenceWeekly')
@@ -241,13 +237,13 @@ export function CoordinatorEventList({
 
                           <div className="space-y-1.5">
                             <h3
-                              className={`text-lg font-semibold tracking-tight text-[var(--ink)] ${
+                              className={`display text-[26px] leading-[0.95] sm:text-[30px] ${
                                 ev.status === 'cancelled' ? 'line-through opacity-60' : ''
                               }`}
                             >
                               {getLocalizedTitle(ev, 'en')}
                             </h3>
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--muted)]">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--muted)]">
                               <span className="inline-flex items-center gap-1.5">
                                 <ClockIcon className="h-3.5 w-3.5" />
                                 {formatEventDate(ev.event_date, 'en')} ·{' '}
@@ -263,7 +259,7 @@ export function CoordinatorEventList({
 
                         {/* Poster Thumbnail Preview */}
                         {ev.poster_url && (
-                          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
+                          <div className="h-20 w-20 shrink-0 overflow-hidden bg-[var(--surface-muted)]">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={ev.poster_url}
@@ -276,7 +272,7 @@ export function CoordinatorEventList({
 
                       {/* Rejection Reason Banner */}
                       {ev.status === 'rejected' && ev.rejection_reason && (
-                        <div className="flex items-start gap-2 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300">
+                        <div className="flex items-start gap-2 border-[var(--red)] px-3.5 py-2.5 text-sm text-[var(--red)] border-t">
                           <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" />
                           <div>
                             <span className="font-semibold">
@@ -289,8 +285,8 @@ export function CoordinatorEventList({
 
                       {/* Inline Cancel Confirmation */}
                       {confirmCancelId === ev.id ? (
-                        <div className="rounded-xl border border-rose-500/25 bg-rose-500/5 p-3.5 space-y-3">
-                          <p className="text-xs font-medium text-[var(--ink)]">
+                        <div className="border-[var(--red)] py-3.5 space-y-3 border-t">
+                          <p className="text-sm font-medium text-[var(--ink)]">
                             {tCoord('cancelConfirm')}
                           </p>
                           <div className="flex flex-wrap gap-2">
@@ -298,7 +294,7 @@ export function CoordinatorEventList({
                               type="button"
                               disabled={isPending}
                               onClick={() => handleCancel(ev.id)}
-                              className="inline-flex min-h-[40px] items-center rounded-full bg-rose-600 px-4 text-xs font-medium text-white hover:bg-rose-700 disabled:opacity-50"
+                              className="inline-flex min-h-[40px] items-center rounded-full bg-[var(--red)] px-4 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
                             >
                               {tCommon('confirm')}
                             </button>
@@ -306,7 +302,7 @@ export function CoordinatorEventList({
                               type="button"
                               disabled={isPending}
                               onClick={() => setConfirmCancelId(null)}
-                              className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--ink)]"
+                              className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--ink)] bg-transparent px-4 text-sm font-medium text-[var(--ink)]"
                             >
                               {tCommon('back')}
                             </button>
@@ -316,20 +312,20 @@ export function CoordinatorEventList({
                         <div className="flex flex-wrap items-center gap-2 pt-1">
                           <Link
                             href={`/coordinator/edit/${ev.id}`}
-                            className="inline-flex min-h-[40px] items-center rounded-full bg-[var(--accent)] px-4 text-xs font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+                            className="inline-flex min-h-[40px] items-center rounded-full bg-[var(--accent)] px-4 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90"
                           >
                             {tCommon('edit')}
                           </Link>
                           <Link
                             href={`/coordinator/new?duplicate=${ev.id}`}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--ink)] bg-transparent px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                           >
                             <CopyIcon className="h-3.5 w-3.5" />
                             {tCoord('duplicatePrevious')}
                           </Link>
                           <Link
                             href={`/events/${ev.id}`}
-                            className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border)] px-3.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+                            className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--ink)] px-3.5 text-sm font-medium text-[var(--muted)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
                           >
                             {tEvents('viewDetails')} ↗
                           </Link>
@@ -337,7 +333,7 @@ export function CoordinatorEventList({
                             <button
                               type="button"
                               onClick={() => setConfirmCancelId(ev.id)}
-                              className="ml-auto inline-flex min-h-[40px] items-center rounded-full px-3.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-500/10 dark:text-rose-300"
+                              className="ml-auto inline-flex min-h-[40px] items-center rounded-full px-3.5 text-sm font-medium text-[var(--red)] transition-colors hover:bg-[var(--surface-muted)]"
                             >
                               {tCoord('cancelEvent')}
                             </button>

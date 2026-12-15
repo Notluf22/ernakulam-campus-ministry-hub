@@ -206,18 +206,18 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
   }
 
   const inputBase =
-    'min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none';
+    'min-h-[44px] w-full text-sm text-[var(--ink)] focus:border-[var(--red)] focus:outline-none border-0 border-b border-[var(--ink)] bg-transparent rounded-none px-0';
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="display text-[30px] sm:text-[36px]">
-          {tAdmin('campusesTitle')} · {String(campuses.length).padStart(2, '0')}
+        <h2 className="display text-[clamp(36px,4.4vw,56px)]">
+          {tAdmin('campusesTitle')}{' '}<span className="text-[var(--red)]">{String(campuses.length).padStart(2, '0')}</span>
         </h2>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 text-xs font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90"
         >
           <PlusIcon className="h-4 w-4" />
           {tAdmin('addCampus')}
@@ -227,10 +227,10 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+          className={`px-4 py-3 text-sm font-medium border-t border-[var(--ink)] ${
             feedback.type === 'ok'
-              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-              : 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+              ? 'border-[var(--ink)] text-[var(--ink)]'
+              : 'border-[var(--red)] text-[var(--red)]'
           }`}
         >
           {feedback.text}
@@ -238,7 +238,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
       )}
 
       {/* Tier Filter Pills + Search + CCT Filter */}
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-4 space-y-3">
+      <div className="bg-[var(--surface-muted)] p-4 space-y-3">
         <div className="flex flex-wrap gap-1.5">
           {(
             [
@@ -261,14 +261,10 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                 key={pill.id}
                 type="button"
                 onClick={() => setTierFilter(pill.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-                }`}
+                className="chip" aria-pressed={active}
               >
                 <span>{pill.label}</span>
-                <span className={`text-[11px] tabular-nums ${active ? 'opacity-80' : ''}`}>
+                <span className={`text-[13px] tabular-nums ${active ? 'opacity-80' : ''}`}>
                   {pill.count}
                 </span>
               </button>
@@ -278,13 +274,13 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
 
         <div className="grid gap-2.5 sm:grid-cols-3">
           <div className="relative sm:col-span-2">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
+            <SearchIcon className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={tCampuses('searchPlaceholder')}
-              className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2 pr-3.5 pl-10 text-sm text-[var(--ink)] placeholder:text-[var(--muted)]/70 focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-[44px] w-full py-2 text-sm text-[var(--ink)] placeholder:text-[var(--muted)]/70 focus:border-[var(--red)] focus:outline-none border-0 border-b border-[var(--ink)] bg-transparent rounded-none pl-7 pr-2"
             />
           </div>
 
@@ -292,7 +288,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             aria-label={tCampuses('filterByCct')}
             value={cctFilter}
             onChange={(e) => setCctFilter(e.target.value)}
-            className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            className="min-h-[44px] text-sm font-medium text-[var(--ink)] focus:border-[var(--red)] focus:outline-none border-0 border-b border-[var(--ink)] bg-transparent rounded-none px-0"
           >
             <option value="all">{tCampuses('allCct')}</option>
             {cctOptions.map((cct) => (
@@ -308,7 +304,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
       {editing && (
         <form
           onSubmit={handleSave}
-          className="rounded-2xl border border-[var(--accent)] bg-[var(--surface)] p-5 shadow-sm space-y-4"
+          className="border-[var(--accent)] py-5 space-y-4 border-t border-[var(--ink)]"
         >
           <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
             <h3 className="text-sm font-semibold text-[var(--ink)]">
@@ -317,7 +313,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
               aria-label={tCommon('close')}
             >
               <XIcon className="h-4 w-4" />
@@ -326,7 +322,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
 
           <div className="grid gap-3.5 sm:grid-cols-2">
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 {tAdmin('campusCode')}
               </label>
               <input
@@ -343,7 +339,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 {tCampuses('categoryLabel')}
               </label>
               <select
@@ -359,7 +355,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 {tAdmin('campusShortName')}
               </label>
               <input
@@ -374,7 +370,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 {tAdmin('campusArea')}
               </label>
               <input
@@ -389,7 +385,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             <div className="space-y-1 sm:col-span-2">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 Campus Full Name
               </label>
               <input
@@ -403,7 +399,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             <div className="space-y-1 sm:col-span-2">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 {tAdmin('campusMapsUrl')}
               </label>
               <input
@@ -418,7 +414,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
 
             {/* Public Gathering Schedule */}
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 {tAdmin('campusGatheringDay')}
               </label>
               <select
@@ -436,7 +432,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 {tAdmin('campusGatheringTime')}
               </label>
               <input
@@ -450,7 +446,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             <div className="space-y-1 sm:col-span-2">
-              <label className="block text-xs font-medium text-[var(--ink)]">
+              <label className="block text-sm font-medium text-[var(--ink)]">
                 {tCampuses('contactPersonLabel')}
               </label>
               <input
@@ -466,15 +462,15 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             {/* Private Team-Only Fields Box */}
-            <div className="sm:col-span-2 rounded-xl border border-indigo-500/25 bg-indigo-500/5 p-4 space-y-3.5">
-              <div className="flex items-center gap-1.5 text-[13px] font-medium text-indigo-700 dark:text-indigo-300">
+            <div className="sm:col-span-2 border-[var(--ink)] py-4 space-y-3.5 border-t">
+              <div className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink)]">
                 <LockIcon className="h-3.5 w-3.5" />
                 <span>{tCampuses('teamDirectoryTitle')}</span>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-[var(--ink)]">
+                  <label className="block text-sm font-medium text-[var(--ink)]">
                     {tCampuses('contactPhoneLabel')}
                   </label>
                   <input
@@ -490,7 +486,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-[var(--ink)]">
+                  <label className="block text-sm font-medium text-[var(--ink)]">
                     {tCampuses('cctResponsibleLabel')}
                   </label>
                   <input
@@ -506,7 +502,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-[var(--ink)]">
+                  <label className="block text-sm font-medium text-[var(--ink)]">
                     {tAdmin('campusCoreDay')}
                   </label>
                   <select
@@ -526,7 +522,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-[var(--ink)]">
+                  <label className="block text-sm font-medium text-[var(--ink)]">
                     {tCampuses('coreMeetingTimeLabel')}
                   </label>
                   <input
@@ -542,7 +538,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             </div>
 
             <div className="flex items-end">
-              <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 text-xs font-medium text-[var(--ink)]">
+              <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 bg-[var(--surface-muted)] px-4 text-sm font-medium text-[var(--ink)]">
                 <input
                   type="checkbox"
                   checked={editing.is_active}
@@ -560,14 +556,14 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="min-h-[42px] rounded-full border border-[var(--border)] px-5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]"
+              className="min-h-[42px] rounded-full border border-[var(--ink)] px-5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)]"
             >
               {tCommon('cancel')}
             </button>
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-medium text-[var(--accent-ink)] hover:opacity-90 disabled:opacity-50"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-ink)] hover:opacity-90 disabled:opacity-50"
             >
               <CheckIcon className="h-3.5 w-3.5" />
               {isPending ? tCommon('saving') : tCommon('save')}
@@ -582,7 +578,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
       </p>
 
       {/* Campus Directory */}
-      <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+      <div className="divide-y divide-[var(--border)] border-y border-[var(--ink)]">
         {filteredCampuses.map((c) => (
           <div
             key={c.id}
@@ -590,13 +586,13 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
           >
             <div className="min-w-0 flex-1 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
+                <span className="font-mono text-sm font-semibold uppercase tracking-wider text-[var(--ink)]">
                   {c.code}
                 </span>
                 <span
-                  className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${
+                  className={`inline-flex items-center text-sm text-[13px] font-semibold text-[var(--muted)] ${
                     c.category === 'core_team_campus'
-                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                      ? 'text-[var(--ink)]'
                       : 'border-[var(--border)] bg-[var(--surface-muted)] text-[var(--muted)]'
                   }`}
                 >
@@ -605,13 +601,13 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                     : tCampuses('tierJyPresence')}
                 </span>
                 {c.cct_responsible && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-medium text-indigo-700 dark:text-indigo-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                  <span className="inline-flex items-center gap-1 text-[var(--ink)] text-[13px] font-semibold">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
                     CCT · {c.cct_responsible}
                   </span>
                 )}
                 {!c.is_active && (
-                  <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--muted)]">
+                  <span className="inline-flex items-center text-sm text-[var(--muted)] text-[13px] font-semibold">
                     {tAdmin('inactive')}
                   </span>
                 )}
@@ -621,7 +617,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                 <p className="text-sm font-semibold text-[var(--ink)]">
                   {getLocalizedCampusName(c, 'en')}
                 </p>
-                <p className="text-xs text-[var(--muted)]">
+                <p className="text-sm text-[var(--muted)]">
                   {c.area}
                   {c.gathering_day
                     ? ` · ${tCampuses('weeklyGathering')}: ${formatWeekdayName(
@@ -639,7 +635,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
               </div>
 
               {(c.contact_person || c.contact_phone) && (
-                <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
+                <div className="flex flex-wrap items-center gap-2 pt-0.5 text-sm">
                   {c.contact_person && (
                     <span className="text-[var(--muted)]">
                       {tCampuses('contactPerson')}:{' '}
@@ -652,7 +648,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <a
                         href={`tel:${c.contact_phone.replace(/\s+/g, '')}`}
-                        className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 text-[11px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+                        className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[var(--ink)] bg-[var(--surface-muted)] px-2.5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                       >
                         <PhoneIcon className="h-3 w-3" />
                         {c.contact_phone}
@@ -661,7 +657,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                         href={buildWhatsAppDirectUrl(c.contact_phone)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[32px] items-center rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 text-[11px] font-medium text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:text-emerald-300"
+                        className="inline-flex min-h-[32px] items-center rounded-full border border-[var(--ink)] px-2.5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
                       >
                         {tCampuses('whatsappContact')} ↗
                       </a>
@@ -674,7 +670,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             <button
               type="button"
               onClick={() => openEdit(c)}
-              className="inline-flex min-h-[40px] shrink-0 items-center self-start rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+              className="inline-flex min-h-[40px] shrink-0 items-center self-start rounded-full border border-[var(--ink)] bg-transparent px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
             >
               {tCommon('edit')}
             </button>

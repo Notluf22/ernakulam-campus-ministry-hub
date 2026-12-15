@@ -120,17 +120,17 @@ export function ApprovalQueueTab({
 
   return (
     <div className="space-y-5">
-      <h2 className="display text-[30px] sm:text-[36px]">
-        {tAdmin('pendingQueue')} · {String(pendingEvents.length).padStart(2, '0')}
+      <h2 className="display text-[clamp(36px,4.4vw,56px)]">
+        {tAdmin('pendingQueue')}{' '}<span className="text-[var(--red)]">{String(pendingEvents.length).padStart(2, '0')}</span>
       </h2>
 
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+          className={`px-4 py-3 text-sm font-medium border-t border-[var(--ink)] ${
             feedback.type === 'ok'
-              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-              : 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+              ? 'border-[var(--ink)] text-[var(--ink)]'
+              : 'border-[var(--red)] text-[var(--red)]'
           }`}
         >
           {feedback.text}
@@ -138,8 +138,8 @@ export function ApprovalQueueTab({
       )}
 
       {pendingEvents.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-10 text-center space-y-3">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+        <div className="bg-[var(--surface-muted)] p-10 text-center space-y-3">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[var(--ink)] text-[var(--ink)]">
             <CheckIcon className="h-5 w-5" />
           </div>
           <p className="text-sm font-medium text-[var(--ink)]">
@@ -147,7 +147,7 @@ export function ApprovalQueueTab({
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+        <div className="divide-y divide-[var(--border)] border-y border-[var(--ink)]">
           {pendingEvents.map((ev) => {
             const seriesCount = ev.recurrence_group_id
               ? seriesCounts.get(ev.recurrence_group_id) ?? 1
@@ -164,25 +164,25 @@ export function ApprovalQueueTab({
                   : tEvents('typeGathering');
 
             return (
-              <article key={ev.id} className="p-5 space-y-3.5">
+              <article key={ev.id} className="py-5 space-y-3.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                  <span className="inline-flex items-center gap-1.5 text-[var(--red)] text-[13px] font-semibold">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--red)]" />
                     {typeLabel}
                   </span>
                   {ev.visibility === 'core_team' && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:text-indigo-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                    <span className="inline-flex items-center gap-1.5 text-[var(--ink)] text-[13px] font-semibold">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
                       {tEvents('privateBadge')}
                     </span>
                   )}
                   {ev.campus && (
-                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink)]">
+                    <span className="inline-flex text-[var(--ink)] items-center text-[13px] font-semibold">
                       {getLocalizedCampusName(ev.campus, 'en')}
                     </span>
                   )}
                   {ev.recurrence_group_id && seriesCount > 1 && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink)]">
+                    <span className="inline-flex items-center gap-1 text-[var(--ink)] text-[13px] font-semibold">
                       <RepeatIcon className="h-3 w-3" />
                       {seriesCount}×{' '}
                       {ev.recurrence_rule === 'weekly'
@@ -193,17 +193,17 @@ export function ApprovalQueueTab({
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-lg font-semibold tracking-tight text-[var(--ink)]">
+                  <h3 className="display text-[26px] leading-[0.95] sm:text-[30px]">
                     {getLocalizedTitle(ev, 'en')}
                   </h3>
                   {desc && (
-                    <p className="text-xs leading-relaxed text-[var(--muted)] line-clamp-3">
+                    <p className="text-sm leading-relaxed text-[var(--muted)] line-clamp-3">
                       {desc}
                     </p>
                   )}
                 </div>
 
-                <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[var(--muted)]">
+                <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--muted)]">
                   <span className="inline-flex items-center gap-1.5">
                     <ClockIcon className="h-3.5 w-3.5" />
                     <strong className="font-medium text-[var(--ink)]">
@@ -218,7 +218,7 @@ export function ApprovalQueueTab({
                 </div>
 
                 {submitter && (
-                  <p className="text-[11px] text-[var(--muted)]">
+                  <p className="text-[13px] text-[var(--muted)]">
                     {tAdmin('auditActor')}:{' '}
                     <span className="font-medium text-[var(--ink)]">
                       {submitter.full_name}
@@ -228,7 +228,7 @@ export function ApprovalQueueTab({
                 )}
 
                 {ev.poster_url && (
-                  <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
+                  <div className="overflow-hidden bg-[var(--surface-muted)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={ev.poster_url}
@@ -240,10 +240,10 @@ export function ApprovalQueueTab({
 
                 {/* Inline Rejection Drawer */}
                 {isRejectOpen ? (
-                  <div className="space-y-3 rounded-xl border border-rose-500/25 bg-rose-500/5 p-4">
+                  <div className="space-y-3 border-[var(--red)] py-4 border-t">
                     <label
                       htmlFor={`reject-reason-${ev.id}`}
-                      className="block text-xs font-medium text-rose-700 dark:text-rose-300"
+                      className="block text-sm font-medium text-[var(--red)]"
                     >
                       {tAdmin('reject')} ({tCommon('required')})
                     </label>
@@ -256,10 +256,10 @@ export function ApprovalQueueTab({
                         if (reasonError) setReasonError(null);
                       }}
                       placeholder={tAdmin('rejectReasonPlaceholder')}
-                      className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                      className="w-full px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--red)] focus:outline-none border-t border-[var(--ink)]"
                     />
                     {reasonError && (
-                      <p className="text-xs font-medium text-rose-700 dark:text-rose-300">
+                      <p className="text-sm font-medium text-[var(--red)]">
                         {reasonError}
                       </p>
                     )}
@@ -268,7 +268,7 @@ export function ApprovalQueueTab({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleRejectSubmit(ev.id)}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-rose-600 px-4 text-xs font-medium text-white hover:bg-rose-700 disabled:opacity-50"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--red)] px-4 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
                       >
                         <XIcon className="h-3.5 w-3.5" />
                         {tAdmin('reject')}
@@ -281,7 +281,7 @@ export function ApprovalQueueTab({
                           setRejectReason('');
                           setReasonError(null);
                         }}
-                        className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--ink)]"
+                        className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--ink)] bg-transparent px-4 text-sm font-medium text-[var(--ink)]"
                       >
                         {tCommon('cancel')}
                       </button>
@@ -293,7 +293,7 @@ export function ApprovalQueueTab({
                       type="button"
                       disabled={isPending}
                       onClick={() => handleApprove(ev.id)}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 text-xs font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
                       <CheckIcon className="h-3.5 w-3.5" />
                       {tAdmin('approve')}
@@ -304,7 +304,7 @@ export function ApprovalQueueTab({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleApproveSeries(ev.recurrence_group_id!)}
-                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[var(--accent)] px-4 text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] disabled:opacity-50"
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[var(--accent)] px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] disabled:opacity-50"
                       >
                         <RepeatIcon className="h-3.5 w-3.5" />
                         {tAdmin('approveSeries')} ({seriesCount})
@@ -319,7 +319,7 @@ export function ApprovalQueueTab({
                         setRejectReason('');
                         setReasonError(null);
                       }}
-                      className="inline-flex min-h-[42px] items-center gap-1 rounded-full border border-rose-500/30 px-4 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-500/10 dark:text-rose-300"
+                      className="inline-flex min-h-[42px] items-center gap-1 rounded-full border border-[var(--red)] px-4 text-sm font-medium text-[var(--red)] transition-colors hover:bg-[var(--surface-muted)]"
                     >
                       <XIcon className="h-3.5 w-3.5" />
                       {tAdmin('reject')}
@@ -327,7 +327,7 @@ export function ApprovalQueueTab({
 
                     <Link
                       href={`/coordinator/edit/${ev.id}`}
-                      className="ml-auto inline-flex min-h-[42px] items-center rounded-full border border-[var(--border)] px-3.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+                      className="ml-auto inline-flex min-h-[42px] items-center rounded-full border border-[var(--ink)] px-3.5 text-sm font-medium text-[var(--muted)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
                     >
                       {tCommon('edit')}
                     </Link>

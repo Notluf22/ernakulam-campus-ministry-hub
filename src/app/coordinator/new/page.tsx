@@ -84,8 +84,8 @@ export default async function NewCoordinatorEventPage({
       />
       <div className="mx-auto mt-10 max-w-3xl">
         {allowedCampuses.length === 0 ? (
-          <div className="flex items-start gap-3 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-5 text-sm text-[var(--ink)]">
-            <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+          <div className="flex items-start gap-3 border-[var(--red)] py-5 text-sm text-[var(--ink)] border-t">
+            <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--red)]" />
             <p className="font-medium">{tCoord('noManagedCampuses')}</p>
           </div>
         ) : (

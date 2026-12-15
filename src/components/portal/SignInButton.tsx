@@ -45,7 +45,7 @@ export function SignInButton() {
         type="button"
         onClick={handleGoogleSignIn}
         disabled={loading}
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-medium text-[var(--accent-ink)] shadow-xs transition-opacity hover:opacity-90 disabled:opacity-50"
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 disabled:opacity-50"
       >
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -71,7 +71,7 @@ export function SignInButton() {
       {error && (
         <p
           role="alert"
-          className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300"
+          className="border-[var(--red)] px-4 py-2.5 text-xs font-medium text-[var(--red)] border-t"
         >
           {error}
         </p>
@@ -124,10 +124,10 @@ export function DemoRoleQuickPicker({ currentRole }: { currentRole: DemoRole }) 
             type="button"
             disabled={isPending}
             onClick={() => selectRole(opt.role)}
-            className={`flex min-h-[72px] flex-col items-start justify-center rounded-xl border p-4 text-left transition-colors ${
+            className={`flex min-h-[72px] flex-col items-start justify-center py-4 text-left transition-colors border-t border-[var(--ink)] ${
               active
                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)]'
             }`}
           >
             <span className="text-sm font-semibold tracking-tight">{opt.label}</span>

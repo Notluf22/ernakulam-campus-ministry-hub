@@ -84,7 +84,7 @@ export default async function CoordinatorPage({
       {params.updated === '1' && (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-300"
+          className="flex items-center gap-2 border-[var(--ink)] px-4 py-3 text-sm font-medium text-[var(--ink)] border-t"
         >
           <CheckIcon className="h-4 w-4 shrink-0" />
           <span>{tCoord('updateSuccess')}</span>
@@ -92,8 +92,8 @@ export default async function CoordinatorPage({
       )}
 
       {managedCampuses.length === 0 ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-5 text-sm text-[var(--ink)]">
-          <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div className="flex items-start gap-3 border-[var(--red)] py-5 text-sm text-[var(--ink)] border-t">
+          <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--red)]" />
           <div className="space-y-1">
             <p className="font-medium">{tCoord('noManagedCampuses')}</p>
             <Link href="/me" className="text-xs font-medium underline underline-offset-4">

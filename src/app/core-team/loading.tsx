@@ -13,7 +13,7 @@ export default function CoreTeamLoading() {
         {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}
-            className="animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+            className="animate-pulse py-5 border-t border-[var(--ink)]"
             aria-hidden="true"
           >
             <div className="space-y-3">
