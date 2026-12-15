@@ -102,8 +102,9 @@ export function AppShell({
     pathname.startsWith('/coordinator') ||
     pathname.startsWith('/admin');
 
-  const fourthTabHref = userRole === 'admin' ? '/admin' : '/me';
-  const fourthTabLabel = userRole === 'admin' ? tNav('admin') : tNav('me');
+  // Me is every role's home; admin, coordinator and core team screens open from there.
+  const fourthTabHref = '/me';
+  const fourthTabLabel = tNav('me');
 
   const navItems = [
     {

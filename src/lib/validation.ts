@@ -216,6 +216,20 @@ export const profileAdminUpdateSchema = z.object({
 
 export type ProfileAdminUpdateInput = z.infer<typeof profileAdminUpdateSchema>;
 
+/** What a person may change on their own profile. Role, campus, status and email are admin-only. */
+export const profileSelfUpdateSchema = z.object({
+  full_name: z.string().trim().min(2, 'Name is too short').max(80),
+  phone: optionalText(24).refine(
+    (v) => v == null || /^\+?[0-9][0-9 ]{6,18}$/.test(v),
+    'Use digits, spaces and an optional + (e.g. +91 98470 12345)',
+  ),
+  phone_is_whatsapp: z.boolean(),
+  bio: optionalText(280),
+  remove_photo: z.boolean(),
+});
+
+export type ProfileSelfUpdateInput = z.infer<typeof profileSelfUpdateSchema>;
+
 export const appSettingsUpdateSchema = z.object({
   require_approval_for_core_team_meetings: z.boolean(),
 });
