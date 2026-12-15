@@ -16,6 +16,7 @@ import {
 import { getTodayIST } from '@/lib/dates';
 import { canManageEventsRole, type Campus, type EventWithCampus, type SessionUser } from '@/lib/types';
 import { Avatar } from './Avatar';
+import { InstallApp } from './InstallApp';
 import { NeedsYou, type NeedItem } from './NeedsYou';
 import { QuickActions, type QuickAction } from './QuickActions';
 import { WeekList } from './WeekList';
@@ -178,6 +179,8 @@ export async function RoleHome({ session, campuses, demo }: { session: SessionUs
       <div className="pt-16">
         <QuickActions title={t('actionsTitle')} actions={actions} />
       </div>
+
+      <InstallApp />
     </div>
   );
 }

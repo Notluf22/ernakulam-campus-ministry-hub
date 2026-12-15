@@ -5,6 +5,7 @@ import { SignOutButton } from '@/components/portal/SignOutButton';
 import { resolveProfilePhotoUrl } from '@/lib/data';
 import type { SessionUser } from '@/lib/types';
 import { Avatar } from './Avatar';
+import { InstallApp } from './InstallApp';
 
 export async function PendingAccess({ session, demo }: { session: SessionUser; demo: boolean }) {
   const [t, tMe, photoUrl] = await Promise.all([
@@ -47,6 +48,8 @@ export async function PendingAccess({ session, demo }: { session: SessionUser; d
           </div>
         )}
       </section>
+
+      <InstallApp />
     </div>
   );
 }

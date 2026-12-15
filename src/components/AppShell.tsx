@@ -17,7 +17,7 @@ import {
   UserIcon,
   WifiOffIcon,
 } from './Icons';
-import type { BeforeInstallPromptEvent } from './PwaRegister';
+import { INSTALL_PROMPT_EVENT, getDeferredInstallPrompt, promptInstall } from './PwaRegister';
 import { useTheme } from './ThemeProvider';
 
 export interface AppShellProps {
@@ -44,7 +44,7 @@ export function AppShell({
   const { theme, toggleTheme } = useTheme();
 
   const [isOffline, setIsOffline] = useState(false);
-  const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [canInstall, setCanInstall] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -58,19 +58,12 @@ export function AppShell({
     };
   }, []);
 
+  // One shared install prompt (kept by PwaRegister), also used by the Me home's install card.
   useEffect(() => {
-    const handleBeforeInstall = (event: Event) => {
-      event.preventDefault();
-      setInstallEvent(event as BeforeInstallPromptEvent);
-    };
-    const handleAppInstalled = () => setInstallEvent(null);
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
-    window.addEventListener('appinstalled', handleAppInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
-      window.removeEventListener('appinstalled', handleAppInstalled);
-    };
+    const sync = () => setCanInstall(getDeferredInstallPrompt() !== null);
+    sync();
+    window.addEventListener(INSTALL_PROMPT_EVENT, sync);
+    return () => window.removeEventListener(INSTALL_PROMPT_EVENT, sync);
   }, []);
 
   async function handleDemoRoleChange(nextRole: DemoRole) {
@@ -85,12 +78,7 @@ export function AppShell({
   }
 
   async function handleInstallClick() {
-    if (!installEvent) return;
-    await installEvent.prompt();
-    const choice = await installEvent.userChoice;
-    if (choice.outcome === 'accepted') {
-      setInstallEvent(null);
-    }
+    await promptInstall();
   }
 
   const isEventsActive = pathname.startsWith('/events');
@@ -201,7 +189,7 @@ export function AppShell({
               </span>
             )}
 
-            {installEvent && (
+            {canInstall && (
               <button
                 type="button"
                 onClick={handleInstallClick}

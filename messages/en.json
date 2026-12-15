@@ -513,5 +513,12 @@
     "newKicker": "Coordinator portal",
     "editKicker": "Coordinator portal",
     "backToCoordinator": "Coordinator portal"
+  },
+  "install": {
+    "title": "Put it on your home screen",
+    "body": "Open it like any other app, full screen, with your week and what needs you one tap away.",
+    "iosBody": "In Safari, tap the Share button, then Add to Home Screen. It opens full screen like any other app.",
+    "button": "Install app",
+    "notNow": "Not now"
   }
 }
