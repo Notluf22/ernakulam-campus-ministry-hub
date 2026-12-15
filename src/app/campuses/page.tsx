@@ -1,4 +1,5 @@
 // Campuses: headline beside three taped instant prints, then the searchable directory.
+import { SplitWords, afterWords } from '@/components/motion/SplitWords';
 import { Suspense, type CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -120,17 +121,22 @@ async function CampusesDirectoryLoader() {
 export default async function CampusesPage() {
   const [tCampuses, campuses] = await Promise.all([getTranslations('campuses'), listCampuses()]);
 
+  // Load sequence: the count rises word by word while the three prints are dealt onto the paper.
+  const heroCount = tCampuses('heroCount', { count: campuses.length });
+  const tailStart = afterWords(heroCount, 60);
+  const at = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
+
   return (
     <div className="space-y-8 sm:space-y-10">
       <header className="grid items-center gap-10 pt-6 pb-4 sm:pt-12 lg:grid-cols-[1.15fr_1fr]">
         <div className="min-w-0">
-          <h1 className="display rise text-[clamp(56px,8.6vw,136px)]">
-            {tCampuses('heroCount', { count: campuses.length })}
-            <span className="text-[var(--red)]">.</span>
+          <h1 className="display text-[clamp(56px,8.6vw,136px)]">
+            <SplitWords text={heroCount} start={60} />
+            <span className="in inline-block text-[var(--red)]" style={at(tailStart)}>.</span>
             <br />
-            {tCampuses('heroTail')}
+            <SplitWords text={tCampuses('heroTail')} start={tailStart} />
           </h1>
-          <p className="mt-7 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]">
+          <p className="in mt-7 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]" style={at(tailStart + 200)}>
             {tCampuses('heroIntro')}
           </p>
         </div>
@@ -145,7 +151,8 @@ export default async function CampusesPage() {
               spot={spot}
               caption={tCampuses(`prints.${i}`)}
               rotate={PRINTS[i].rotate}
-              style={PRINTS[i].style}
+              className="hero-drop"
+              style={{ ...PRINTS[i].style, ...at(250 + i * 140) }}
             />
           ))}
         </div>

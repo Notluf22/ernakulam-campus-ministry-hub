@@ -1,4 +1,6 @@
 // Mass & Prayer: title torn open over a church photo, Divine Blizz and PrayerBank, three steps, why we link out.
+import type { CSSProperties } from 'react';
+import { SplitWords, afterWords } from '@/components/motion/SplitWords';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
@@ -28,9 +30,14 @@ export default async function MassAndPrayerPage() {
           bottomHeight={200}
           seed={11}
           top={
-            <h1 className="display rise text-[clamp(64px,11.5vw,184px)]">
-              {tMass('title')}
-              <span className="text-[var(--red)]">.</span>
+            <h1 className="display text-[clamp(64px,11.5vw,184px)]">
+              <SplitWords text={tMass('title')} start={60} step={70} />
+              <span
+                className="in inline-block text-[var(--red)]"
+                style={{ '--d': `${afterWords(tMass('title'), 60, 70) + 150}ms` } as CSSProperties}
+              >
+                .
+              </span>
             </h1>
           }
           bottom={
@@ -74,7 +81,7 @@ export default async function MassAndPrayerPage() {
       </section>
 
       <section className="grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_2fr]">
-        <h2 className="display text-[clamp(44px,5vw,76px)]">{tMass('howItWorksTitle')}</h2>
+        <h2 className="display reveal text-[clamp(44px,5vw,76px)]">{tMass('howItWorksTitle')}</h2>
         <div>
           <ol className="m-0 list-none border-t border-[var(--ink)] p-0">
             {steps.map((step, i) => (
@@ -95,7 +102,7 @@ export default async function MassAndPrayerPage() {
           <div className="mx-auto flex max-w-6xl flex-wrap items-end gap-12">
             <div className="min-w-0 flex-[999_1_560px]">
               <h2 className="text-[15px] font-semibold text-[var(--film-muted)]">{tMass('noteTitle')}</h2>
-              <p className="slab mt-6 text-[clamp(28px,3.8vw,56px)] leading-[1.12]">
+              <p className="slab reveal mt-6 text-[clamp(28px,3.8vw,56px)] leading-[1.12]">
                 &ldquo;{tMass('noteQuote')}&rdquo;
               </p>
             </div>

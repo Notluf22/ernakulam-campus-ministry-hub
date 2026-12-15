@@ -63,7 +63,7 @@ export function EventCard({
   return (
     <Link
       href={`/events/${event.id}`}
-      className={`cv-card group grid grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-2 border-b border-[var(--border)] px-1 py-5 transition-colors hover:bg-[var(--surface-muted)] sm:grid-cols-[92px_1fr_auto_auto] sm:gap-x-6 sm:px-3 ${
+      className={`cv-card group relative grid grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-2 border-b border-[var(--border)] px-1 py-5 transition-colors duration-200 before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:origin-top before:scale-y-0 before:bg-[var(--red)] before:transition-transform before:duration-200 before:ease-[var(--ease-editorial)] hover:bg-[var(--surface-muted)] hover:before:scale-y-100 sm:grid-cols-[92px_1fr_auto_auto] sm:gap-x-6 sm:px-3 ${
         isCancelled ? 'opacity-75' : ''
       }`}
     >
@@ -93,7 +93,7 @@ export function EventCard({
           {isCancelled && <span className="text-[var(--red)]">{labels.cancelledBadge}</span>}
         </p>
         <h3
-          className={`display mt-1.5 text-[26px] leading-[0.95] sm:text-[34px] ${
+          className={`display mt-1.5 text-[26px] leading-[0.95] transition-transform duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-1.5 sm:text-[34px] ${
             isCancelled ? 'line-through decoration-[var(--red)] decoration-2' : ''
           }`}
         >
@@ -114,7 +114,7 @@ export function EventCard({
       </div>
 
       {event.poster_url ? (
-        <div className="relative col-start-3 row-start-1 hidden h-[84px] w-[68px] rotate-2 overflow-hidden bg-[var(--print)] p-1.5 shadow-[0_6px_14px_rgba(0,0,0,0.18)] transition-transform group-hover:rotate-0 sm:block">
+        <div className="relative col-start-3 row-start-1 hidden h-[84px] w-[68px] rotate-2 overflow-hidden bg-[var(--print)] p-1.5 shadow-[0_6px_14px_rgba(0,0,0,0.18)] transition-[rotate,translate] duration-200 ease-[var(--ease-editorial)] group-hover:-translate-y-1 group-hover:rotate-0 sm:block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={event.poster_url}
@@ -130,7 +130,7 @@ export function EventCard({
 
       <span
         aria-hidden="true"
-        className="col-start-3 row-start-1 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--bg)] transition-transform group-hover:translate-x-1 sm:col-start-4"
+        className="col-start-3 row-start-1 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--bg)] transition-[translate,background-color] duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-1 group-hover:bg-[var(--red)] sm:col-start-4"
       >
         →
       </span>

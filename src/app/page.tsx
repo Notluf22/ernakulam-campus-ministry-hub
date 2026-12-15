@@ -1,4 +1,5 @@
 // Home: hero collage, ticker, the rip, quote, the public events feed, gatherings, campus prayer, contact sheet.
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import {
@@ -16,6 +17,7 @@ import { HalftoneBackdrop, PhotoStrip } from '@/components/photo/Pieces';
 import { RipBand } from '@/components/photo/RipBand';
 import { Stamp } from '@/components/photo/Stamp';
 import { TornPhoto } from '@/components/photo/TornPhoto';
+import { SplitWords, afterWords } from '@/components/motion/SplitWords';
 import { EventTicker } from '@/components/public/EventTicker';
 import { EventsFeedClient } from '@/components/public/EventsFeedClient';
 
@@ -69,24 +71,28 @@ export default async function HomePage() {
     : 0;
   const countLabel = String(upcomingPublic.length).padStart(2, '0');
   const ripText = 'display text-[clamp(56px,8vw,128px)]';
+  // Load sequence: words rise, then the copy, while the print drops, the stamp lands and the note is written.
+  const headline = tLanding('headline');
+  const wordsDone = afterWords(headline, 80);
+  const at = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
   return (
     <div className="space-y-0">
       {/* Hero: headline beside a torn-out photo and a spinning stamp */}
       <header className="grid items-center gap-10 pt-6 pb-14 sm:pt-12 lg:grid-cols-[1.1fr_1fr] lg:pb-20">
         <div className="min-w-0">
-          <p className="text-[15px] font-semibold text-[var(--muted)]">
+          <p className="in text-[15px] font-semibold text-[var(--muted)]" style={at(0)}>
             {tLanding('kicker')} <span className="text-[var(--red)]">{'//'}</span>{' '}
             {tLanding('campusCount', { count: campuses.length })}
           </p>
-          <h1 className="display rise mt-6 text-[clamp(56px,8.4vw,128px)]">
-            {tLanding('headline')}
-            <span className="text-[var(--red)]">.</span>
+          <h1 className="display mt-6 text-[clamp(56px,8.4vw,128px)]">
+            <SplitWords text={headline} start={80} />
+            <span className="in inline-block text-[var(--red)]" style={at(wordsDone + 200)}>.</span>
           </h1>
-          <p className="mt-8 max-w-[40ch] text-lg leading-relaxed text-[var(--muted)]">
+          <p className="in mt-8 max-w-[40ch] text-lg leading-relaxed text-[var(--muted)]" style={at(wordsDone)}>
             {tLanding('intro')}
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div className="in mt-7 flex flex-wrap items-center gap-x-7 gap-y-3" style={at(wordsDone + 90)}>
             <a href="#events" className="btn">
               {tLanding('ctaEvents')}
               <span className="opacity-70">({countLabel})</span>
@@ -103,22 +109,30 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="relative h-[440px] min-w-0 sm:h-[560px]">
-          <TornPhoto
-            spot={PHOTOS.home.hero}
-            seed={7}
-            rotate={2.5}
-            priority
-            style={{ top: 16, right: 0, width: '88%', height: '78%' }}
-          />
-          <Stamp
-            spot={PHOTOS.home.selfie}
-            ring={tLanding('stampRing')}
-            size={190}
-            style={{ left: 0, bottom: 0 }}
-          />
+          <div className="hero-drop absolute inset-0" style={at(150)}>
+            <TornPhoto
+              spot={PHOTOS.home.hero}
+              seed={7}
+              rotate={2.5}
+              priority
+              style={{ top: 16, right: 0, width: '88%', height: '78%' }}
+            />
+          </div>
+          <div
+            className="hero-slap pointer-events-none absolute inset-0"
+            style={{ ...at(750), '--origin': '95px calc(100% - 95px)' } as CSSProperties}
+          >
+            <Stamp
+              spot={PHOTOS.home.selfie}
+              ring={tLanding('stampRing')}
+              size={190}
+              style={{ left: 0, bottom: 0 }}
+            />
+          </div>
           <p
             aria-hidden="true"
-            className="hand absolute right-2 bottom-4 m-0 -rotate-6 text-[30px] sm:text-[34px]"
+            className="hand hero-write absolute right-2 bottom-4 m-0 -rotate-6 text-[30px] sm:text-[34px]"
+            style={at(1250)}
           >
             {tLanding('heroNote')}
           </p>
@@ -150,7 +164,7 @@ export default async function HomePage() {
       </div>
 
       <section className="flex flex-wrap items-end gap-8 py-20 sm:py-32">
-        <p className="slab m-0 flex-[999_1_560px] text-[clamp(34px,5.2vw,80px)] leading-[1.04] text-balance">
+        <p className="slab reveal m-0 flex-[999_1_560px] text-[clamp(34px,5.2vw,80px)] leading-[1.04] text-balance">
           {tLanding('quote')}
         </p>
         <p className="m-0 flex-[1_1_240px] leading-relaxed text-[var(--muted)]">
@@ -161,7 +175,7 @@ export default async function HomePage() {
       {/* Public Gatherings & Celebrations Feed */}
       <section id="events" className="scroll-mt-24 space-y-6 pb-24">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--ink)] pb-5">
-          <h2 className="display text-[clamp(44px,6vw,88px)]">{tEvents('title')}</h2>
+          <h2 className="display reveal text-[clamp(44px,6vw,88px)]">{tEvents('title')}</h2>
           <p className="text-[15px] font-semibold text-[var(--muted)]">
             <span className="text-[var(--red)]">{'//'}</span> {countLabel} {tEvents('upcoming')}
           </p>
@@ -178,9 +192,9 @@ export default async function HomePage() {
 
       {/* What happens at a gathering, beside a photo-booth strip */}
       <section className="flex flex-wrap items-center gap-14 pb-24 sm:pb-32">
-        <PhotoStrip spots={PHOTOS.home.strip} caption={tLanding('stripCaption')} />
+        <PhotoStrip spots={PHOTOS.home.strip} caption={tLanding('stripCaption')} className="drift" />
         <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-8">
-          <h2 className="display text-[clamp(40px,5vw,72px)]">{tLanding('gatheringsTitle')}</h2>
+          <h2 className="display reveal text-[clamp(40px,5vw,72px)]">{tLanding('gatheringsTitle')}</h2>
           <ol className="m-0 list-none space-y-7 p-0">
             {GATHERING_STEPS.map((key, i) => (
               <li key={key} className="flex items-baseline gap-5">
@@ -214,7 +228,7 @@ export default async function HomePage() {
                 {tLanding('prayerHeading')} <span className="text-[var(--red-on-film)]">{'//'}</span>{' '}
                 {tLanding('prayerHeadingTail')}
               </h2>
-              <blockquote className="slab mt-6 text-[clamp(26px,3.4vw,48px)] leading-[1.15] text-pretty">
+              <blockquote className="slab reveal mt-6 text-[clamp(26px,3.4vw,48px)] leading-[1.15] text-pretty">
                 &ldquo;{tLanding('prayerBody')}&rdquo;
               </blockquote>
               <p className="mt-6 text-[var(--film-muted)]">{tLanding('prayerClosing')}</p>

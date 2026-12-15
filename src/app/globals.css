@@ -1,5 +1,6 @@
 /* Design tokens and shared styles for the "Paper & ink" look: paper, black ink, red marks. */
 @import "tailwindcss";
+@import "./motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -221,8 +222,9 @@ body {
   font-size: 15px;
   text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity 200ms ease, scale 120ms var(--ease-editorial);
 }
+.btn:active { scale: 0.97; }
 .btn:hover { opacity: 0.86; }
 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 .btn-ghost { background: transparent; color: var(--ink); }
@@ -287,19 +289,4 @@ body {
 .pill-interactive {
   transition: background-color 220ms var(--ease-editorial), color 220ms var(--ease-editorial),
     border-color 220ms var(--ease-editorial), transform 220ms var(--ease-editorial);
-}
-
-/* ---------- Motion: one entrance, used on page headlines ---------- */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: none; }
-}
-.rise,
-.editorial-in { animation: rise 0.8s var(--ease-editorial) both; }
-
-@keyframes ticker { to { transform: translateX(-50%); } }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

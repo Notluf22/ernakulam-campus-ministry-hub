@@ -7,3 +7,22 @@
 .paperBottom { padding: 0 var(--gutter) 48px; align-items: flex-end; }
 .content { width: 100%; max-width: var(--max); margin: 0 auto; pointer-events: auto; }
 .note { position: absolute; right: clamp(20px, 6vw, 96px); transform: rotate(-4deg); }
+.photoLayer { position: absolute; inset: 0; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes ripTop { from { translate: 0 var(--close); } }
+    @keyframes ripBottom { from { translate: 0 calc(var(--close) * -1); } }
+    @keyframes ripPhoto { from { scale: 1.18; } }
+    .band { view-timeline: --rip block; }
+    .topPiece, .bottomPiece, .photoLayer {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --rip;
+      animation-range: entry 30% cover 55%;
+    }
+    .topPiece { animation-name: ripTop; }
+    .bottomPiece { animation-name: ripBottom; }
+    .photoLayer { animation-name: ripPhoto; animation-range: cover; }
+  }
+}

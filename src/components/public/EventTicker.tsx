@@ -13,7 +13,7 @@ export function EventTicker({ events }: { events: EventWithCampus[] }) {
       aria-hidden="true"
       className="bleed overflow-hidden border-y border-[var(--ink)] bg-[var(--surface-muted)] py-4"
     >
-      <div className="display flex w-max animate-[ticker_70s_linear_infinite] gap-7 text-[clamp(30px,3.6vw,52px)] whitespace-nowrap">
+      <div className="display flex w-max animate-[ticker_70s_linear_infinite] motion-reduce:animate-none gap-7 text-[clamp(30px,3.6vw,52px)] whitespace-nowrap">
         {[...loop, ...loop].map((t, i) => (
           <span key={i} className="flex gap-7">
             {t}

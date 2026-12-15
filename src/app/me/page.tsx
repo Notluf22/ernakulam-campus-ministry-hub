@@ -1,4 +1,6 @@
 // Me: sign-in for team members, then their role, campuses, team meetings and portal shortcuts.
+import type { CSSProperties } from 'react';
+import { SplitWords, afterWords } from '@/components/motion/SplitWords';
 import Link from 'next/link';
 import { PhotoStrip } from '@/components/photo/Pieces';
 import { PHOTOS } from '@/lib/photos';
@@ -70,9 +72,14 @@ export default async function MePage() {
       <div className="pb-8">
         <header className="flex flex-wrap items-end justify-between gap-10 border-b border-[var(--ink)] pt-4 pb-12 sm:pt-10">
           <div className="min-w-0 flex-[1_1_480px]">
-            <h1 className="display rise text-[clamp(64px,11vw,168px)]">
-              {tMe('title')}
-              <span className="text-[var(--red)]">.</span>
+            <h1 className="display text-[clamp(64px,11vw,168px)]">
+              <SplitWords text={tMe('title')} start={60} step={70} />
+              <span
+                className="in inline-block text-[var(--red)]"
+                style={{ '--d': `${afterWords(tMe('title'), 60, 70) + 150}ms` } as CSSProperties}
+              >
+                .
+              </span>
             </h1>
             <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]">
               {tMe('portalIntro')}
@@ -81,7 +88,15 @@ export default async function MePage() {
               {tMe('browseEvents')} <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <PhotoStrip spots={PHOTOS.team} caption={tMe('stripCaption')} rotate={3} frameHeight={110} width={190} />
+          <PhotoStrip
+            spots={PHOTOS.team}
+            caption={tMe('stripCaption')}
+            rotate={3}
+            frameHeight={110}
+            width={190}
+            className="hero-drop"
+            style={{ '--d': '300ms' } as CSSProperties}
+          />
         </header>
 
         <section aria-labelledby="sign-in-heading" className="grid gap-8 pt-10 lg:grid-cols-[1fr_1.2fr]">

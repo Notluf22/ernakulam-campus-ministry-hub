@@ -1,0 +1,85 @@
+/* Motion: one load sequence per page, scroll-linked photo pieces, small hovers. Reduced motion keeps fades only. */
+
+/* ---------- Load sequence ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes word-up { from { transform: translateY(105%); } }
+@keyframes drop {
+  from { opacity: 0; translate: 0 -40px; rotate: -5deg; scale: 1.06; }
+}
+@keyframes slap {
+  0% { opacity: 0; scale: 1.5; rotate: -14deg; }
+  60% { opacity: 1; scale: 0.96; rotate: 2deg; }
+  100% { opacity: 1; scale: 1; rotate: 0deg; }
+}
+@keyframes write {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% -10% -20% 0); }
+}
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+.rise,
+.editorial-in { animation: rise 0.8s var(--ease-editorial) both; }
+
+/* Element joins the sequence at --d. */
+.in { animation: rise 700ms var(--ease-editorial) var(--d, 0ms) both; }
+
+/* Headline words slide up out of their own line. */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word > span {
+  display: inline-block;
+  animation: word-up 800ms var(--ease-editorial) var(--d, 0ms) both;
+}
+
+/* Hero photo pieces: the print drops onto the paper, the stamp is slapped on, the note is written. */
+.hero-drop { animation: drop 1000ms var(--ease-editorial) var(--d, 150ms) both; }
+.hero-slap {
+  animation: slap 650ms var(--ease-editorial) var(--d, 700ms) both;
+  transform-origin: var(--origin, center);
+}
+.hero-write { animation: write 900ms var(--ease-editorial) var(--d, 1200ms) both; }
+
+/* ---------- Scroll-linked (browsers with scroll timelines; others stay still) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes reveal { from { opacity: 0; translate: 0 56px; } }
+    @keyframes drift {
+      from { translate: 0 var(--drift, 48px); }
+      to { translate: 0 calc(var(--drift, 48px) * -1); }
+    }
+
+    /* Section headings and quotes rise in as they enter. */
+    .reveal {
+      animation: reveal var(--ease-editorial) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Prints float at their own pace against the page. */
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+/* ---------- Reduced motion: keep fades, drop movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .editorial-in, .in, .hero-drop, .hero-slap, .split-word > span { animation-name: fade; }
+  .hero-write { animation: none; }
+  .btn:active { scale: none; }
+  *, *::before, *::after {
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+}
