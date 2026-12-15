@@ -34,7 +34,7 @@ export default async function EventOpenGraphImage({
             flexDirection: 'column',
             justifyContent: 'space-between',
             padding: '64px',
-            background: '#FAF8F5',
+            background: '#eceae6',
             color: '#1F1E1B',
             fontFamily: 'sans-serif',
           }}
@@ -53,7 +53,7 @@ export default async function EventOpenGraphImage({
                 fontSize: '20px',
                 fontWeight: 700,
                 letterSpacing: '0.14em',
-                color: '#24352F',
+                color: '#111111',
               }}
             >
               JESUS YOUTH · ERNAKULAM
@@ -92,7 +92,7 @@ export default async function EventOpenGraphImage({
             }}
           >
             <span>EVENTS · MASS & PRAYER · CAMPUSES</span>
-            <span style={{ color: '#24352F', fontWeight: 700 }}>↗</span>
+            <span style={{ color: '#d7261e', fontWeight: 700 }}>↗</span>
           </div>
         </div>
       ),
@@ -121,7 +121,7 @@ export default async function EventOpenGraphImage({
       ? 'CELEBRATION'
       : 'PRAYER GATHERING';
 
-  const badgeBg = isCancelled ? '#BE123C' : '#24352F';
+  const badgeBg = isCancelled ? '#BE123C' : '#111111';
 
   return new ImageResponse(
     (
@@ -133,7 +133,7 @@ export default async function EventOpenGraphImage({
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '56px 64px',
-          background: '#FAF8F5',
+          background: '#eceae6',
           color: '#1F1E1B',
           fontFamily: 'sans-serif',
         }}
@@ -154,7 +154,7 @@ export default async function EventOpenGraphImage({
               fontSize: '20px',
               fontWeight: 700,
               letterSpacing: '0.12em',
-              color: '#24352F',
+              color: '#111111',
             }}
           >
             JESUS YOUTH ERNAKULAM CAMPUS MINISTRY
@@ -166,7 +166,7 @@ export default async function EventOpenGraphImage({
               padding: '10px 24px',
               borderRadius: '999px',
               background: badgeBg,
-              color: '#FAF8F5',
+              color: '#eceae6',
               fontSize: '18px',
               fontWeight: 700,
               letterSpacing: '0.1em',
@@ -225,7 +225,7 @@ export default async function EventOpenGraphImage({
             </span>
             <span
               style={{
-                color: '#24352F',
+                color: '#111111',
                 fontSize: '18px',
                 fontWeight: 600,
                 letterSpacing: '0.08em',

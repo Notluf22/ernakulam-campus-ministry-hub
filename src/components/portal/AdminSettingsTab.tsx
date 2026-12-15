@@ -46,7 +46,7 @@ export function AdminSettingsTab({ settings }: AdminSettingsTabProps) {
 
   return (
     <div className="space-y-5">
-      <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+      <h2 className="display text-[30px] sm:text-[36px]">
         {tAdmin('settingsTitle')}
       </h2>
 

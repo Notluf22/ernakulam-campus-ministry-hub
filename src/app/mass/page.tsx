@@ -1,8 +1,11 @@
+// Mass & Prayer: title torn open over a church photo, Divine Blizz and PrayerBank, three steps, why we link out.
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { SparkPrayerIcon } from '@/components/Icons';
+import { HalftoneBackdrop } from '@/components/photo/Pieces';
+import { RipBand } from '@/components/photo/RipBand';
 import { DivineBlissCard } from '@/components/public/DivineBlissCard';
+import { PHOTOS } from '@/lib/photos';
 
 export const metadata: Metadata = {
   title: 'Mass & Prayer',
@@ -11,133 +14,100 @@ export const metadata: Metadata = {
 };
 
 export default async function MassAndPrayerPage() {
-  const [tMass, tNav] = await Promise.all([
-    getTranslations('mass'),
-    getTranslations('nav'),
-  ]);
-
+  const tMass = await getTranslations('mass');
   const steps = [tMass('step1'), tMass('step2'), tMass('step3')];
 
   return (
-    <div className="space-y-8 sm:space-y-12">
-      {/* Serene Editorial Hero */}
-      <header className="editorial-in border-b border-[var(--border)] pt-6 pb-8 sm:pt-12 sm:pb-12">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-3">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-              Divine Blizz · Ernakulam
-            </p>
-            <h1 className="text-4xl leading-[0.98] font-semibold tracking-[-0.035em] text-[var(--ink)] sm:text-6xl">
+    <div>
+      <div className="bleed -mt-6">
+        <RipBand
+          spot={PHOTOS.mass.church}
+          label={tMass('title')}
+          height={620}
+          topHeight={320}
+          bottomHeight={200}
+          seed={11}
+          top={
+            <h1 className="display rise text-[clamp(64px,11.5vw,184px)]">
               {tMass('title')}
+              <span className="text-[var(--red)]">.</span>
             </h1>
-          </div>
-
-          <p className="max-w-sm text-[15px] leading-relaxed text-[var(--muted)] sm:text-base lg:text-right">
-            {tMass('subtitle')}
-          </p>
-        </div>
-      </header>
-
-      {/* Divine Blizz Smart Deep-Link Card (NO custom Mass timings directory!) */}
-      <DivineBlissCard />
-
-      {/* PrayerBank Intercession & Intentions Card */}
-      <section className="editorial-in rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm sm:p-10">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[var(--ink)] uppercase">
-              <SparkPrayerIcon className="h-3.5 w-3.5" />
-              <span>Intercession &amp; Intentions</span>
-            </div>
-
-            <h2 className="text-2xl leading-tight font-semibold tracking-[-0.025em] text-[var(--ink)] sm:text-4xl">
-              PrayerBank
-            </h2>
-
-            <p className="text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
-              Share prayer requests, intercede for fellow students, and lift up campus intentions together.
+          }
+          bottom={
+            <p className="ml-auto max-w-[44ch] text-lg leading-relaxed text-[var(--muted)]">
+              {tMass('intro')}
             </p>
-          </div>
+          }
+          note={
+            <p
+              aria-hidden="true"
+              className="hand m-0 text-[32px] !text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]"
+            >
+              {tMass('ripNote')}
+            </p>
+          }
+        />
+      </div>
 
-          <div className="w-full lg:w-auto lg:min-w-[290px]">
+      <section className="mt-12 grid border-t border-[var(--ink)] lg:grid-cols-[1.15fr_1fr]">
+        <DivineBlissCard />
+        <article className="flex min-w-0 flex-col gap-4 border-t border-[var(--border)] py-10 lg:border-t-0 lg:border-l lg:pl-12">
+          <p className="text-[15px] font-bold">
+            <span className="text-[var(--red)]">{'//'}</span> {tMass('bankKicker')}
+          </p>
+          <h2 className="display text-[clamp(44px,4.8vw,72px)]">PrayerBank</h2>
+          <p className="max-w-[46ch] text-[17px] leading-relaxed text-[var(--muted)]">
+            {tMass('bankBody')}
+          </p>
+          <div className="mt-2">
             <a
               href="https://prayerbank.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[54px] w-full items-center justify-between gap-4 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-[var(--accent-ink)] transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
+              className="btn btn-ghost"
             >
-              <span>Open PrayerBank</span>
-              <span
-                className="text-base transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              >
-                ↗
-              </span>
+              {tMass('openPrayerBank')}
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </div>
+        </article>
       </section>
 
-      {/* Info Band */}
-      <div className="grid grid-cols-1 gap-10 border-t border-[var(--border)] pt-8 lg:grid-cols-12 lg:gap-12">
-        {/* Quick Guide Steps */}
-        <section className="space-y-5 lg:col-span-7">
-          <h2 className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-            {tMass('howItWorksTitle')}
-          </h2>
-
-          <ol className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-            {steps.map((step, index) => (
-              <li key={index} className="flex items-baseline gap-5 py-4">
-                <span className="text-xs font-semibold tracking-[0.12em] text-[var(--muted)]">
-                  {String(index + 1).padStart(2, '0')}
+      <section className="grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_2fr]">
+        <h2 className="display text-[clamp(44px,5vw,76px)]">{tMass('howItWorksTitle')}</h2>
+        <div>
+          <ol className="m-0 list-none border-t border-[var(--ink)] p-0">
+            {steps.map((step, i) => (
+              <li key={i} className="flex items-baseline gap-7 border-b border-[var(--border)] py-6">
+                <span aria-hidden="true" className="display w-12 shrink-0 text-[56px] text-[var(--red)]">
+                  {i + 1}
                 </span>
-                <span className="text-[15px] leading-relaxed text-[var(--ink)]">
-                  {step}
-                </span>
+                <p className="m-0 text-lg leading-relaxed">{step}</p>
               </li>
             ))}
           </ol>
+          <p className="mt-6 text-[15px] leading-relaxed text-[var(--muted)]">{tMass('dailyReadingTip')}</p>
+        </div>
+      </section>
 
-          <p className="text-sm leading-relaxed text-[var(--muted)]">
-            {tMass('dailyReadingTip')}
-          </p>
-        </section>
-
-        {/* Why Divine Blizz + Campus Prayer CTA */}
-        <aside className="space-y-8 lg:col-span-5">
-          <div className="space-y-2.5">
-            <h2 className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-              {tMass('noteTitle')}
-            </h2>
-            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
-              {tMass('noteBody')}
-            </p>
-          </div>
-
-          <div className="space-y-4 border-t border-[var(--border)] pt-6">
-            <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
-              {tMass('prayerIntentionsTitle')}
-            </h2>
-            <p className="text-[15px] leading-relaxed text-[var(--muted)]">
-              {tMass('prayerIntentionsBody')}
-            </p>
-            <div>
-              <Link
-                href="/"
-                className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
-              >
-                <span>{tNav('events')}</span>
-                <span
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                >
-                  ↗
-                </span>
+      <div className="bleed">
+        <HalftoneBackdrop spot={PHOTOS.mass.altar}>
+          <div className="mx-auto flex max-w-6xl flex-wrap items-end gap-12">
+            <div className="min-w-0 flex-[999_1_560px]">
+              <h2 className="text-[15px] font-semibold text-[var(--film-muted)]">{tMass('noteTitle')}</h2>
+              <p className="slab mt-6 text-[clamp(28px,3.8vw,56px)] leading-[1.12]">
+                &ldquo;{tMass('noteQuote')}&rdquo;
+              </p>
+            </div>
+            <div className="flex flex-[1_1_280px] flex-col items-start gap-4">
+              <h3 className="display text-[34px]">{tMass('prayerIntentionsTitle')}</h3>
+              <p className="leading-relaxed text-[var(--film-muted)]">{tMass('prayerIntentionsBody')}</p>
+              <Link href="/campuses" className="btn btn-light">
+                {tMass('prayWithUs')}
               </Link>
             </div>
           </div>
-        </aside>
+        </HalftoneBackdrop>
       </div>
     </div>
   );

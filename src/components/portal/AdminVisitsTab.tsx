@@ -261,7 +261,7 @@ export function AdminVisitsTab({
       {/* Header & Summary Strip */}
       <div className="space-y-4">
         <div className="space-y-1">
-          <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <h2 className="display text-[30px] sm:text-[36px]">
             {tVisits('title')}
           </h2>
           <p className="text-xs leading-relaxed text-[var(--muted)]">
@@ -271,7 +271,7 @@ export function AdminVisitsTab({
 
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3">
-            <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+            <p className="text-xs font-medium text-[var(--muted)]">
               {tVisits('summaryUpcoming')}
             </p>
             <p className="mt-1 text-2xl font-semibold tracking-tight text-[var(--ink)] tabular-nums">
@@ -286,7 +286,7 @@ export function AdminVisitsTab({
                   summary.needsVisitor > 0 ? 'bg-amber-500' : 'bg-emerald-500'
                 }`}
               />
-              <p className="truncate text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+              <p className="truncate text-xs font-medium text-[var(--muted)]">
                 {tVisits('summaryNeedsVisitor')}
               </p>
             </div>
@@ -298,7 +298,7 @@ export function AdminVisitsTab({
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3">
             <div className="flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <p className="truncate text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+              <p className="truncate text-xs font-medium text-[var(--muted)]">
                 {tVisits('summaryConfirmed')}
               </p>
             </div>
@@ -535,7 +535,7 @@ export function AdminVisitsTab({
                     className="rounded-xl border border-[var(--accent)] bg-[var(--surface-muted)] p-4 space-y-3.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink)]">
+                      <span className="text-[13px] font-medium text-[var(--ink)]">
                         {tVisits('assignVisitor')}
                       </span>
                       <button

@@ -1,4 +1,5 @@
 'use client';
+// Campus directory: tier tabs, area/CCT filters, search, then campuses grouped by tier.
 
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -151,10 +152,10 @@ export function CampusesDirectoryClient({
   return (
     <div className="space-y-8">
       {/* Control Bar */}
-      <section className="space-y-4 border-b border-[var(--border)] pb-6">
+      <section className="space-y-4">
         {/* Tier Filter Pills */}
         <div
-          className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-0.5"
+          className="-mx-1 flex items-center gap-x-6 overflow-x-auto border-y border-[var(--ink)] px-1 py-1.5"
           role="tablist"
           aria-label={tCampuses('categoryLabel')}
         >
@@ -181,16 +182,10 @@ export function CampusesDirectoryClient({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedTier(tab.id)}
-                className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
-                  active
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-                }`}
+                className="chip shrink-0"
               >
                 <span>{tab.label}</span>
-                <span className={active ? 'text-[11px] opacity-80' : 'text-[11px] opacity-75'}>
-                  ({tab.count})
-                </span>
+                <span className="text-[13px] opacity-70">({tab.count})</span>
               </button>
             );
           })}
@@ -207,7 +202,7 @@ export function CampusesDirectoryClient({
                 id="campus-area-filter"
                 value={selectedArea}
                 onChange={(e) => setSelectedArea(e.target.value)}
-                className="min-h-[44px] w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] focus:border-[var(--accent)] focus:outline-none"
+                className="min-h-[44px] w-full rounded-full border border-[var(--ink)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--ink)] focus:outline-none"
               >
                 <option value="all">{tCampuses('allAreas')}</option>
                 {areas.map((area) => (
@@ -251,7 +246,7 @@ export function CampusesDirectoryClient({
               onChange={(e) => setSearch(e.target.value)}
               placeholder={tCampuses('searchPlaceholder')}
               aria-label={tCampuses('searchPlaceholder')}
-              className="min-h-[44px] w-full rounded-full border border-[var(--border)] bg-[var(--surface)] py-2 pr-10 pl-10 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-[44px] w-full rounded-full border border-[var(--ink)] bg-[var(--surface)] py-2 pr-10 pl-10 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none"
             />
             {search && (
               <button
@@ -266,13 +261,13 @@ export function CampusesDirectoryClient({
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+        <div aria-live="polite" className="flex items-center justify-between text-sm font-semibold text-[var(--muted)]">
           <span>{tCampuses('campusCount', { count: filteredCampuses.length })}</span>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={clearAllFilters}
-              className="underline underline-offset-4 transition-colors hover:text-[var(--ink)]"
+              className="min-h-[40px] text-[var(--red)] underline underline-offset-4"
             >
               {tCommon('clearFilters')}
             </button>
@@ -282,29 +277,23 @@ export function CampusesDirectoryClient({
 
       {/* Campus Directory */}
       {filteredCampuses.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] px-6 py-14 text-center">
-          <p className="text-xs font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-            00
+        <div className="py-14">
+          <p className="slab text-3xl text-[var(--ink)] sm:text-4xl">{tCampuses('emptyTitle')}</p>
+          <p className="mt-3 max-w-md text-[17px] leading-relaxed text-[var(--muted)]">
+            {tCampuses('emptyBody')}
           </p>
-          <p className="mt-2 text-sm font-semibold text-[var(--ink)]">
-            {tEvents('noEventsTitle')}
-          </p>
-          <button
-            type="button"
-            onClick={clearAllFilters}
-            className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--accent)] px-6 py-2 text-xs font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
-          >
+          <button type="button" onClick={clearAllFilters} className="btn mt-6">
             {tCommon('clearFilters')}
           </button>
         </div>
       ) : showGroupedSections ? (
         <div className="space-y-12">
           <section className="space-y-5">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <h2 className="text-xs font-semibold tracking-[0.14em] text-[var(--ink)] uppercase">
+            <div className="flex items-end justify-between border-b border-[var(--ink)] pb-3">
+              <h2 className="display text-[clamp(34px,4vw,52px)]">
                 {tCampuses('tierCoreTeam')}
               </h2>
-              <span className="text-xs font-semibold text-[var(--muted)]">
+              <span className="display text-[34px] text-[var(--red)]">
                 {String(coreCampuses.length).padStart(2, '0')}
               </span>
             </div>
@@ -322,11 +311,11 @@ export function CampusesDirectoryClient({
           </section>
 
           <section className="space-y-5">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <h2 className="text-xs font-semibold tracking-[0.14em] text-[var(--ink)] uppercase">
+            <div className="flex items-end justify-between border-b border-[var(--ink)] pb-3">
+              <h2 className="display text-[clamp(34px,4vw,52px)]">
                 {tCampuses('tierJyPresence')}
               </h2>
-              <span className="text-xs font-semibold text-[var(--muted)]">
+              <span className="display text-[34px] text-[var(--red)]">
                 {String(jyPresenceCampuses.length).padStart(2, '0')}
               </span>
             </div>

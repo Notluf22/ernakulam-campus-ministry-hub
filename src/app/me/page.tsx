@@ -1,4 +1,7 @@
+// Me: sign-in for team members, then their role, campuses, team meetings and portal shortcuts.
 import Link from 'next/link';
+import { PhotoStrip } from '@/components/photo/Pieces';
+import { PHOTOS } from '@/lib/photos';
 import { getTranslations } from 'next-intl/server';
 import {
   AlertIcon,
@@ -64,81 +67,49 @@ export default async function MePage() {
   // 1. Signed-out / Public Student view
   if (!session) {
     return (
-      <div className="space-y-10 pb-8">
-        <header className="border-b border-[var(--border)] pt-4 pb-8 sm:pt-8">
-          <div className="mb-4 flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/icons/jy-logo.png"
-              alt="Jesus Youth"
-              width={28}
-              height={28}
-              className="h-7 w-7 object-contain dark:invert"
-            />
-            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-              Jesus Youth · Ernakulam Campus Ministry
-            </span>
+      <div className="pb-8">
+        <header className="flex flex-wrap items-end justify-between gap-10 border-b border-[var(--ink)] pt-4 pb-12 sm:pt-10">
+          <div className="min-w-0 flex-[1_1_480px]">
+            <h1 className="display rise text-[clamp(64px,11vw,168px)]">
+              {tMe('title')}
+              <span className="text-[var(--red)]">.</span>
+            </h1>
+            <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]">
+              {tMe('portalIntro')}
+            </p>
+            <Link href="/#events" className="link mt-3">
+              {tMe('browseEvents')} <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-[var(--ink)] sm:text-5xl">
-            {tMe('title')}
-          </h1>
+          <PhotoStrip spots={PHOTOS.team} caption={tMe('stripCaption')} rotate={3} frameHeight={110} width={190} />
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm lg:col-span-7 space-y-6">
-            <div className="space-y-2">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-                {tMe('signInTitle')}
-              </p>
-              <p className="text-[15px] leading-relaxed text-[var(--muted)]">
-                {tMe('signInBody')}
-              </p>
-            </div>
+        <section aria-labelledby="sign-in-heading" className="grid gap-8 pt-10 lg:grid-cols-[1fr_1.2fr]">
+          <div className="space-y-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icons/jy-logo.png" alt="" width={48} height={48} className="h-12 w-12 object-contain dark:invert" />
+            <h2 id="sign-in-heading" className="display text-[clamp(32px,3.2vw,46px)]">
+              {tMe('signInTitle')}
+            </h2>
+            <p className="max-w-[44ch] text-[17px] leading-relaxed text-[var(--muted)]">{tMe('signInBody')}</p>
+          </div>
 
-            {!demo ? (
-              <div className="max-w-sm">
-                <SignInButton />
-              </div>
-            ) : (
-              <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-4">
-                <div className="space-y-1">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-                    {tCommon('demoMode')}
-                  </p>
-                  <p className="text-xs leading-relaxed text-[var(--muted)]">
-                    {tCommon('demoBanner')}
-                  </p>
-                </div>
-                <DemoRoleQuickPicker currentRole={demoRole} />
-              </div>
-            )}
-          </section>
-
-          <Link
-            href="/"
-            className="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-6 transition-colors hover:border-[var(--accent)] lg:col-span-5"
-          >
-            <div className="space-y-2">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-                {tEvents('visibilityPublic')}
-              </p>
-              <h2 className="text-xl font-semibold tracking-tight text-[var(--ink)]">
-                {tEvents('title')}
-              </h2>
-              <p className="text-sm leading-relaxed text-[var(--muted)]">
-                {tEvents('subtitle')}
-              </p>
+          {!demo ? (
+            <div className="max-w-sm self-end">
+              <SignInButton />
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
-              <span className="text-xs font-medium text-[var(--ink)]">
-                {tCommon('viewAll')}
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--ink)] transition-all duration-200 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]">
-                ↗
-              </span>
+          ) : (
+            <div className="space-y-4 border-t border-[var(--ink)] pt-5">
+              <div className="space-y-1">
+                <p className="text-sm font-bold">
+                  <span className="text-[var(--red)]">{'//'}</span> {tCommon('demoMode')}
+                </p>
+                <p className="text-sm leading-relaxed text-[var(--muted)]">{tCommon('demoBanner')}</p>
+              </div>
+              <DemoRoleQuickPicker currentRole={demoRole} />
             </div>
-          </Link>
-        </div>
+          )}
+        </section>
       </div>
     );
   }
@@ -158,10 +129,10 @@ export default async function MePage() {
       <div className="space-y-8 pb-8">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pt-4 pb-6 sm:pt-8">
           <div className="space-y-2">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+            <p className="text-[13px] font-medium text-[var(--muted)]">
               {tMe('signedInAs')}
             </p>
-            <h1 className="text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-[var(--ink)] sm:text-5xl">
+            <h1 className="display rise text-[clamp(52px,8vw,112px)]">
               {tMe('title')}
             </h1>
           </div>
@@ -230,11 +201,11 @@ export default async function MePage() {
               height={22}
               className="h-5 w-5 object-contain dark:invert"
             />
-            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+            <span className="text-[13px] font-medium text-[var(--muted)]">
               Jesus Youth · Ernakulam Campus Ministry
             </span>
           </div>
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-[var(--ink)] sm:text-5xl">
+          <h1 className="display rise text-[clamp(52px,8vw,112px)]">
             {tMe('title')}
           </h1>
         </div>
@@ -275,7 +246,7 @@ export default async function MePage() {
 
         {canManage && managedCampuses.length > 0 && (
           <div className="mt-5 border-t border-[var(--border)] pt-4">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+            <p className="text-[13px] font-medium text-[var(--muted)]">
               {tMe('managedCampuses')}
             </p>
             <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -302,7 +273,7 @@ export default async function MePage() {
 
       {/* Portal Navigation Cards */}
       <section className="space-y-4">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+        <p className="text-[13px] font-medium text-[var(--muted)]">
           {tMe('quickActions')}
         </p>
 
@@ -313,7 +284,7 @@ export default async function MePage() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-indigo-600 dark:text-indigo-400">
                   <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
                   Ernakulam Team Only
                 </span>
@@ -337,7 +308,7 @@ export default async function MePage() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] opacity-75">
+                  <span className="text-[13px] font-medium opacity-75">
                     {tMe('coordinatorPortal')}
                   </span>
                   <p className="text-base font-semibold tracking-tight">
@@ -359,7 +330,7 @@ export default async function MePage() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+                  <span className="text-[13px] font-medium text-[var(--muted)]">
                     {tMe('roleCoordinator')}
                   </span>
                   <p className="text-base font-semibold tracking-tight text-[var(--ink)]">
@@ -384,7 +355,7 @@ export default async function MePage() {
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+                    <span className="text-[13px] font-medium text-[var(--muted)]">
                       {tMe('roleAdmin')}
                     </span>
                     {pendingEvents.length > 0 && (
@@ -415,7 +386,7 @@ export default async function MePage() {
         <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
           <div className="flex items-center gap-2">
             <LockIcon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+            <h2 className="display text-[30px] sm:text-[36px]">
               {tMe('coreTeamMeetingsTitle')}
             </h2>
           </div>
@@ -446,7 +417,7 @@ export default async function MePage() {
                       {tEvents('privateBadge')}
                     </span>
                     {ev.campus && (
-                      <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--muted)]">
+                      <span className="text-[13px] font-medium text-[var(--muted)]">
                         {getLocalizedCampusName(ev.campus, 'en')}
                       </span>
                     )}

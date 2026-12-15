@@ -63,10 +63,10 @@ export default async function CoreTeamPage() {
             <LockIcon className="h-5 w-5" />
           </div>
           <div className="space-y-2">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">
+            <p className="text-[13px] font-medium text-indigo-600 dark:text-indigo-400">
               Ernakulam Campus Team &amp; Ministry Admin Only
             </p>
-            <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">
+            <h1 className="display text-[clamp(40px,6vw,72px)]">
               {tMe('coreTeamMeetingsTitle')}
             </h1>
             <p className="text-sm leading-relaxed text-[var(--muted)]">
@@ -142,11 +142,11 @@ export default async function CoreTeamPage() {
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-indigo-700 dark:text-indigo-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3 py-1 text-[13px] font-medium text-indigo-700 dark:text-indigo-300">
               <LockIcon className="h-3 w-3" />
               Ernakulam Campus Team &amp; Ministry Admin Only
             </span>
-            <h1 className="text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-[var(--ink)] sm:text-5xl">
+            <h1 className="display rise text-[clamp(52px,8vw,112px)]">
               Core Team Space
             </h1>
           </div>
@@ -169,7 +169,7 @@ export default async function CoreTeamPage() {
       {/* Upcoming Core Team Meetings */}
       <section className="space-y-4">
         <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-          <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <h2 className="display text-[30px] sm:text-[36px]">
             {tMe('coreTeamMeetingsTitle')} · {tEvents('upcoming')} ·{' '}
             {String(upcomingMeetings.length).padStart(2, '0')}
           </h2>
@@ -197,7 +197,7 @@ export default async function CoreTeamPage() {
       {/* Recent / Past Core Team Meetings */}
       {recentMeetings.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <h2 className="display text-[30px] sm:text-[36px]">
             {tEvents('past')} · {String(recentMeetings.length).padStart(2, '0')}
           </h2>
           <div className="grid gap-4 opacity-80 md:grid-cols-2">

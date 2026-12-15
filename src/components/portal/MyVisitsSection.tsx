@@ -127,14 +127,14 @@ export function MyVisitsSection({ assignments }: MyVisitsSectionProps) {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <CalendarIcon className="h-4 w-4 text-[var(--ink)]" />
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+            <h2 className="display text-[30px] sm:text-[36px]">
               {tVisits('myVisitsTitle')} ·{' '}
               {String(upcomingAssignments.length).padStart(2, '0')}
             </h2>
           </div>
           <p className="text-xs text-[var(--muted)]">{tVisits('myVisitsSubtitle')}</p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-indigo-700 dark:text-indigo-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">
           <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
           {tVisits('privateBadge')}
         </span>
@@ -219,7 +219,7 @@ export function MyVisitsSection({ assignments }: MyVisitsSectionProps) {
                 <div className="space-y-1">
                   <label
                     htmlFor={`visit-note-${assignment.id}`}
-                    className="block text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]"
+                    className="block text-[13px] font-medium text-[var(--muted)]"
                   >
                     {tVisits('notesLabel')}
                   </label>

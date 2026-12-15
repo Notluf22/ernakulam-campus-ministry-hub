@@ -32,19 +32,58 @@
     "installApp": "Install app",
     "installPrompt": "Add Jesus Youth Ernakulam Campus Ministry to your home screen for quick offline access.",
     "demoMode": "Demo Mode",
-    "demoBanner": "Local demo mode active — switch roles below to preview all portals."
+    "demoBanner": "Local demo mode active — switch roles below to preview all portals.",
+    "placeName": "Ernakulam"
   },
   "landing": {
     "badge": "Jesus Youth · Ernakulam",
     "heroTitle": "Jesus Youth Ernakulam Campus Ministry",
     "heroSubtitle": "Gatherings, celebrations, and fellowship across 48 campuses in Ernakulam.",
-    "prayerHeading": "Campus Prayer",
+    "prayerHeading": "Our campus prayer",
     "prayerBody": "Oh Lord, let the campuses be filled with young missionaries blessed with the love of the Father, the grace of Christ, and the anointing of the Holy Spirit.",
     "prayerClosing": "Holy Mary, intercede for us. Amen.",
-    "ctaEvents": "Upcoming Events",
-    "ctaCampuses": "Explore Campuses",
+    "ctaEvents": "See this week's plans",
+    "ctaCampuses": "Find your campus",
     "ctaMass": "Mass & Prayer",
-    "coreTeamLink": "Core Team Space"
+    "coreTeamLink": "Core Team Space",
+    "kicker": "Jesus Youth Ernakulam Campus Ministry",
+    "campusCount": "{count} campuses",
+    "headline": "Faith on campus is a group project",
+    "intro": "Gatherings, celebrations and fellowship across Ernakulam campuses. Come for one. Stay for the people.",
+    "stampRing": "JESUS YOUTH // ERNAKULAM // CAMPUS MINISTRY //",
+    "heroNote": "that could be you",
+    "ripTop": "Come for one",
+    "ripBottom": "Stay for the people",
+    "quote": "“Nobody figures out college alone. Turns out, nobody figures out God alone either.”",
+    "quoteNote": "That's the whole idea. Find the people on your campus who are asking the same questions, and ask them together.",
+    "gatheringsTitle": "What even happens at a gathering?",
+    "stripCaption": "one gathering, four moments",
+    "gatherings": {
+      "praise": {
+        "title": "Praise",
+        "body": "Songs you'll still be humming in class tomorrow. Singing voice optional."
+      },
+      "worship": {
+        "title": "Worship",
+        "body": "The quiet part. Phones face down, just you and God for a bit."
+      },
+      "scripture": {
+        "title": "Scripture sharing",
+        "body": "One passage, a few honest takes. Nobody's grading you."
+      },
+      "fellowship": {
+        "title": "Fellowship",
+        "body": "Stay back for chai and real conversations. Social battery recharges, promise."
+      }
+    },
+    "prayerHeadingTail": "pray it with us",
+    "prayerAsk": "Need prayers? Ask. Want to pray for someone? Also ask.",
+    "openPrayerBank": "Open PrayerBank",
+    "framesTitle": "Last semester",
+    "framesTitleTail": "in frames",
+    "framesNote": "circled one = you, next sem?",
+    "massLink": "Mass between classes?",
+    "massLinkTail": "Find timings with Divine Blizz"
   },
   "nav": {
     "events": "Events",
@@ -63,7 +102,7 @@
     "offline": "Offline"
   },
   "events": {
-    "title": "Campus Events",
+    "title": "This week's stops",
     "subtitle": "Gatherings, celebrations & fellowship across Ernakulam campuses",
     "today": "Today",
     "thisWeek": "This Week",
@@ -87,9 +126,9 @@
     "shareWhatsApp": "Share on WhatsApp",
     "getDirections": "Directions",
     "contact": "Contact",
-    "noEventsTitle": "No matching events yet",
-    "noEventsBody": "Try selecting another campus or date range, or check back soon for upcoming gatherings.",
-    "resetFilters": "Show all upcoming events",
+    "noEventsTitle": "Quiet week here.",
+    "noEventsBody": "Nothing matches these filters. Try another campus or date, or see everything coming up.",
+    "resetFilters": "Show everything coming up",
     "viewDetails": "View details",
     "eventDetails": "Event Details",
     "when": "Date & Time",
@@ -99,17 +138,22 @@
     "recurrenceMonthly": "Repeats monthly",
     "coreTeamOnlyNotice": "Visible only to verified Jesus Youth Ernakulam team members.",
     "downloadIcs": "Download .ics",
-    "posterAlt": "Event poster"
+    "posterAlt": "Event poster",
+    "calendarView": "Calendar",
+    "listView": "List",
+    "viewMode": "View",
+    "searchPlaceholder": "Search events…",
+    "openPoster": "Open the full poster"
   },
   "mass": {
     "title": "Mass & Prayer",
     "subtitle": "Find nearby Holy Mass timings & daily prayers via Divine Blizz",
-    "heroTitle": "Holy Mass Timings Near You",
+    "heroTitle": "Mass timings near you",
     "heroSubtitle": "Use the Divine Blizz app for live, accurate Catholic Mass timings across Ernakulam churches, daily liturgy, and prayers.",
     "openDivineBliss": "Open Divine Blizz App",
     "getOnPlayStore": "Get on Google Play",
     "getOnAppStore": "Get on App Store",
-    "howItWorksTitle": "Quick Guide",
+    "howItWorksTitle": "Three taps. That's it.",
     "step1": "Tap 'Open Divine Blizz App' — if installed on Android, it opens directly.",
     "step2": "If not yet installed, you'll be taken straight to the official store listing.",
     "step3": "Search any Ernakulam parish or check nearby Mass timings anytime.",
@@ -117,12 +161,19 @@
     "prayerIntentionsBody": "Join our weekly campus prayer gatherings across Ernakulam colleges for praise, worship, Scripture sharing, and fellowship.",
     "dailyReadingTip": "Tip: Keep Divine Blizz installed alongside EKM JY Hub for daily readings and Mass schedules during college weeks.",
     "noteTitle": "Why we link to Divine Blizz",
-    "noteBody": "Parish Mass schedules change seasonally. Linking directly to Divine Blizz ensures students always get up-to-date church timings without stale listings."
+    "noteBody": "Parish Mass schedules change seasonally. Linking directly to Divine Blizz ensures students always get up-to-date church timings without stale listings.",
+    "intro": "Labs, deadlines, internals. Here's how to find Holy Mass near you, and keep praying through the week anyway.",
+    "ripNote": "5 mins from campus?",
+    "bankKicker": "Intercession and intentions",
+    "bankBody": "Share prayer requests, intercede for fellow students, and lift up campus intentions together.",
+    "openPrayerBank": "Open PrayerBank",
+    "noteQuote": "Parish timings change with the seasons. So we link you straight to the people who keep them updated.",
+    "prayWithUs": "Find a gathering on your campus"
   },
   "campuses": {
     "title": "Ernakulam Campuses",
     "subtitle": "Active Jesus Youth fellowships across Ernakulam colleges",
-    "searchPlaceholder": "Search college or area...",
+    "searchPlaceholder": "MEC, Aluva, St. Teresa's…",
     "weeklyGathering": "Weekly Gathering",
     "coreMeeting": "Core Team Meeting",
     "scheduleTbd": "Schedule to be announced",
@@ -150,12 +201,23 @@
     "coreMeetingTimeLabel": "Core Meeting Time",
     "contactPersonLabel": "Campus Contact Name",
     "contactPhoneLabel": "Contact Phone (Private — Team Only)",
-    "cctResponsibleLabel": "CCT Responsible (Private — Team Only)"
+    "cctResponsibleLabel": "CCT Responsible (Private — Team Only)",
+    "heroCount": "{count} campuses",
+    "heroTail": "One of them's yours.",
+    "heroIntro": "Active Jesus Youth fellowships across Ernakulam colleges. Some have a core team meeting every week; the rest have JY folks ready to say hi.",
+    "printsLabel": "Photos from campus gatherings",
+    "prints": {
+      "0": "MEC, Thursdays",
+      "1": "CUSAT, Wednesdays",
+      "2": "St. Teresa's, Mondays"
+    },
+    "emptyTitle": "Hmm, no campus by that name.",
+    "emptyBody": "Try the short name, like MEC or CUSAT, or clear the filters."
   },
   "me": {
     "title": "My Portal",
-    "signInTitle": "Team Member Sign In",
-    "signInBody": "Students can browse all public events without signing in. Sign in with your invited Google account if you are a Core Team member, Campus Coordinator, or Admin.",
+    "signInTitle": "Team member sign in",
+    "signInBody": "Use the Google account you were invited with.",
     "signInWithGoogle": "Continue with Google",
     "signOut": "Sign out",
     "signedInAs": "Signed in as",
@@ -180,7 +242,10 @@
     "demoRolePublic": "Public Student",
     "demoRoleCoreTeam": "Core Team",
     "demoRoleCoordinator": "Coordinator",
-    "demoRoleAdmin": "Admin"
+    "demoRoleAdmin": "Admin",
+    "portalIntro": "For Core Team members, Campus Coordinators and Admins. Just here for the events? You don't need to sign in.",
+    "browseEvents": "Browse this week's stops",
+    "stripCaption": "the people behind it"
   },
   "coordinator": {
     "title": "Coordinator Portal",
@@ -341,6 +406,12 @@
     "validationFailed": "Please check the highlighted fields and try again.",
     "imageTooLarge": "Image is too large. Please choose a file under 5 MB.",
     "invalidImageType": "Only JPG, PNG, or WebP images are supported.",
-    "networkError": "Network unavailable. Check your connection and try again."
+    "networkError": "Network unavailable. Check your connection and try again.",
+    "notFoundKicker": "Jesus Youth // Ernakulam",
+    "notFoundTitle": "This stop isn't on the map.",
+    "notFoundAction": "See what's coming up"
+  },
+  "footer": {
+    "line": "Gatherings, celebrations and fellowship across Ernakulam campuses."
   }
 }

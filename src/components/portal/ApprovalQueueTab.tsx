@@ -120,7 +120,7 @@ export function ApprovalQueueTab({
 
   return (
     <div className="space-y-5">
-      <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+      <h2 className="display text-[30px] sm:text-[36px]">
         {tAdmin('pendingQueue')} · {String(pendingEvents.length).padStart(2, '0')}
       </h2>
 

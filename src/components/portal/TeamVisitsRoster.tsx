@@ -148,7 +148,7 @@ export function TeamVisitsRoster({
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+            <h2 className="display text-[30px] sm:text-[36px]">
               {tVisits('rosterTitle')} · {String(upcomingEvents.length).padStart(2, '0')}
             </h2>
             <span className="inline-flex items-center gap-1 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-medium text-indigo-700 dark:text-indigo-300">

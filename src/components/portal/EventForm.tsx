@@ -307,7 +307,7 @@ export function EventForm({
           <CheckIcon className="h-5 w-5" />
         </div>
         <div className="space-y-2">
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <p className="text-[13px] font-medium text-[var(--muted)]">
             {isApproved ? tEvents('statusApproved') : tEvents('statusPending')}
           </p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">
@@ -363,7 +363,7 @@ export function EventForm({
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-5 space-y-2.5">
           <label
             htmlFor="duplicate-select"
-            className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]"
+            className="flex items-center gap-2 text-[13px] font-medium text-[var(--muted)]"
           >
             <CopyIcon className="h-3.5 w-3.5" />
             {tCoord('duplicatePrevious')}
@@ -399,7 +399,7 @@ export function EventForm({
       {/* Event Type, Visibility Clarity & Campus */}
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-5">
         <div className="space-y-3">
-          <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <span className="block text-[13px] font-medium text-[var(--muted)]">
             {tCoord('formType')}
           </span>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -675,7 +675,7 @@ export function EventForm({
       {/* Recurrence (Create mode only) */}
       {mode === 'create' && (
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-3.5">
-          <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <span className="flex items-center gap-2 text-[13px] font-medium text-[var(--muted)]">
             <RepeatIcon className="h-3.5 w-3.5" />
             {tCoord('formRecurrence')}
           </span>

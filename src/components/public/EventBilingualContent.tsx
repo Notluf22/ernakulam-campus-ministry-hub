@@ -1,3 +1,4 @@
+// Event title and description; English first, Malayalam when English is missing.
 import type { Locale } from '@/i18n/locale';
 
 interface EventBilingualContentProps {
@@ -25,15 +26,15 @@ export function EventBilingualContent({
   return (
     <div className="space-y-5">
       <h1
-        className={`text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-5xl ${
-          isCancelled ? 'line-through decoration-rose-500/80 decoration-2' : ''
+        className={`display rise text-[clamp(48px,7vw,104px)] ${
+          isCancelled ? 'line-through decoration-[var(--red)] decoration-4' : ''
         }`}
       >
         {activeTitle}
       </h1>
 
       {activeDescription && (
-        <p className="whitespace-pre-line text-[15px] leading-relaxed text-[var(--muted)] sm:text-lg">
+        <p className="whitespace-pre-line text-[17px] leading-relaxed text-[var(--ink)] sm:text-lg">
           {activeDescription}
         </p>
       )}

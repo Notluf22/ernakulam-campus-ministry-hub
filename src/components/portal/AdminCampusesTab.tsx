@@ -211,7 +211,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+        <h2 className="display text-[30px] sm:text-[36px]">
           {tAdmin('campusesTitle')} · {String(campuses.length).padStart(2, '0')}
         </h2>
         <button
@@ -467,7 +467,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
 
             {/* Private Team-Only Fields Box */}
             <div className="sm:col-span-2 rounded-xl border border-indigo-500/25 bg-indigo-500/5 p-4 space-y-3.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-indigo-700 dark:text-indigo-300">
+              <div className="flex items-center gap-1.5 text-[13px] font-medium text-indigo-700 dark:text-indigo-300">
                 <LockIcon className="h-3.5 w-3.5" />
                 <span>{tCampuses('teamDirectoryTitle')}</span>
               </div>
@@ -576,7 +576,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
         </form>
       )}
 
-      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)] tabular-nums">
+      <p className="text-[13px] font-medium text-[var(--muted)] tabular-nums">
         {String(filteredCampuses.length).padStart(2, '0')} /{' '}
         {String(campuses.length).padStart(2, '0')}
       </p>

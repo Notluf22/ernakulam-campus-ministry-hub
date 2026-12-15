@@ -1,4 +1,5 @@
-import { Suspense } from 'react';
+// Campuses: headline beside three taped instant prints, then the searchable directory.
+import { Suspense, type CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import {
@@ -9,6 +10,14 @@ import {
 } from '@/lib/data';
 import { isActiveTeamRole, type Campus } from '@/lib/types';
 import { CampusesDirectoryClient } from '@/components/public/CampusesDirectoryClient';
+import { Polaroid } from '@/components/photo/Pieces';
+import { PHOTOS } from '@/lib/photos';
+
+const PRINTS: { style: CSSProperties; rotate: number }[] = [
+  { style: { left: 0, top: 40 }, rotate: -6 },
+  { style: { left: '27%', top: 0, zIndex: 2 }, rotate: 3 },
+  { style: { right: 0, top: 120 }, rotate: -2 },
+];
 
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +40,7 @@ function sanitizeCampusForPublic(campus: Campus): Campus {
 function CampusesDirectorySkeleton() {
   return (
     <div className="space-y-8" role="status" aria-busy="true">
-      <div className="animate-pulse space-y-4 border-b border-[var(--border)] pb-6">
+      <div className="animate-pulse space-y-4 pb-6">
         <div className="flex gap-2 overflow-hidden">
           <div className="h-11 w-36 shrink-0 rounded-full bg-[var(--surface-muted)]" />
           <div className="h-11 w-44 shrink-0 rounded-full bg-[var(--surface-muted)]/70" />
@@ -47,7 +56,7 @@ function CampusesDirectorySkeleton() {
         {Array.from({ length: 6 }).map((_, idx) => (
           <div
             key={idx}
-            className="animate-pulse overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm"
+            className="animate-pulse overflow-hidden border border-[var(--border)] bg-[var(--surface)]"
             aria-hidden="true"
           >
             <div className="space-y-4 p-5 sm:p-6">
@@ -109,24 +118,36 @@ async function CampusesDirectoryLoader() {
 }
 
 export default async function CampusesPage() {
-  const tCampuses = await getTranslations('campuses');
+  const [tCampuses, campuses] = await Promise.all([getTranslations('campuses'), listCampuses()]);
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      <header className="editorial-in border-b border-[var(--border)] pt-6 pb-8 sm:pt-12 sm:pb-12">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-3">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-              {tCampuses('activeCampuses')} · Ernakulam
-            </p>
-            <h1 className="text-4xl leading-[0.98] font-semibold tracking-[-0.035em] text-[var(--ink)] sm:text-6xl">
-              Campuses
-            </h1>
-          </div>
-
-          <p className="max-w-sm text-[15px] leading-relaxed text-[var(--muted)] sm:text-base lg:text-right">
-            {tCampuses('subtitle')}
+      <header className="grid items-center gap-10 pt-6 pb-4 sm:pt-12 lg:grid-cols-[1.15fr_1fr]">
+        <div className="min-w-0">
+          <h1 className="display rise text-[clamp(56px,8.6vw,136px)]">
+            {tCampuses('heroCount', { count: campuses.length })}
+            <span className="text-[var(--red)]">.</span>
+            <br />
+            {tCampuses('heroTail')}
+          </h1>
+          <p className="mt-7 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]">
+            {tCampuses('heroIntro')}
           </p>
+        </div>
+        <div
+          role="group"
+          aria-label={tCampuses('printsLabel')}
+          className="relative h-[430px] min-w-0 origin-top-left max-sm:scale-[0.8] sm:h-[470px]"
+        >
+          {PHOTOS.campuses.map((spot, i) => (
+            <Polaroid
+              key={spot.label}
+              spot={spot}
+              caption={tCampuses(`prints.${i}`)}
+              rotate={PRINTS[i].rotate}
+              style={PRINTS[i].style}
+            />
+          ))}
         </div>
       </header>
 

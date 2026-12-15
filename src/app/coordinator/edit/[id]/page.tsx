@@ -45,7 +45,7 @@ export default async function EditCoordinatorEventPage({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink)]">
             <LockIcon className="h-5 w-5" />
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">
+          <h1 className="display text-[clamp(40px,6vw,72px)]">
             {tCoord('editEvent')}
           </h1>
           <p className="text-sm text-[var(--muted)]">
@@ -75,7 +75,7 @@ export default async function EditCoordinatorEventPage({
         </div>
         <section className="mx-auto max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center shadow-sm space-y-4">
           <AlertIcon className="mx-auto h-9 w-9 text-[var(--muted)]" />
-          <h1 className="text-xl font-semibold text-[var(--ink)]">
+          <h1 className="display text-[40px]">
             {tErrors('notFound')}
           </h1>
           <Link
@@ -106,7 +106,7 @@ export default async function EditCoordinatorEventPage({
         </div>
         <section className="mx-auto max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center shadow-sm space-y-4">
           <LockIcon className="mx-auto h-9 w-9 text-rose-600 dark:text-rose-400" />
-          <h1 className="text-xl font-semibold text-[var(--ink)]">
+          <h1 className="display text-[40px]">
             {tErrors('forbidden')}
           </h1>
         </section>
@@ -129,10 +129,10 @@ export default async function EditCoordinatorEventPage({
           ← {tCoord('title')}
         </Link>
         <div className="space-y-2">
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <p className="text-[13px] font-medium text-[var(--muted)]">
             {tCoord('title')}
           </p>
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-[var(--ink)] sm:text-5xl">
+          <h1 className="display rise text-[clamp(52px,8vw,112px)]">
             {tCoord('editEvent')}
           </h1>
         </div>

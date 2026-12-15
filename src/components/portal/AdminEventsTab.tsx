@@ -122,7 +122,7 @@ export function AdminEventsTab({ events, campuses }: AdminEventsTabProps) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)] tabular-nums">
+        <p className="text-[13px] font-medium text-[var(--muted)] tabular-nums">
           {tEvents('title')} · {String(filtered.length).padStart(2, '0')} /{' '}
           {String(events.length).padStart(2, '0')}
         </p>

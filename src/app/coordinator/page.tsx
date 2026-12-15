@@ -44,7 +44,7 @@ export default async function CoordinatorPage({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink)]">
             <LockIcon className="h-5 w-5" />
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">
+          <h1 className="display text-[clamp(40px,6vw,72px)]">
             {tCoord('title')}
           </h1>
           <p className="text-sm text-[var(--muted)]">
@@ -95,10 +95,10 @@ export default async function CoordinatorPage({
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+            <p className="text-[13px] font-medium text-[var(--muted)]">
               {tCoord('myEvents')} · {String(events.length).padStart(2, '0')}
             </p>
-            <h1 className="text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-[var(--ink)] sm:text-5xl">
+            <h1 className="display rise text-[clamp(52px,8vw,112px)]">
               {tCoord('title')}
             </h1>
           </div>

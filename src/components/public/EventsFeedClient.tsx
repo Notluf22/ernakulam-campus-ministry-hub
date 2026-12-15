@@ -1,4 +1,5 @@
 'use client';
+// Public events: view toggle, campus/type/date filters, search, then the list of stops or the month calendar.
 
 import Link from 'next/link';
 import { useDeferredValue, useMemo, useState } from 'react';
@@ -138,10 +139,10 @@ export function EventsFeedClient({
       {isTeamMember && (
         <Link
           href="/core-team"
-          className="group flex min-h-[58px] items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] px-5 py-3.5 transition-all duration-200 hover:border-[var(--accent)]"
+          className="group flex min-h-[58px] items-center justify-between gap-4 border border-[var(--ink)] bg-[var(--surface)] px-5 py-3.5 transition-colors hover:bg-[var(--surface-muted)]"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--bg)]">
               <LockIcon className="h-4 w-4" />
             </span>
             <div className="min-w-0">
@@ -156,7 +157,7 @@ export function EventsFeedClient({
 
           <div className="flex shrink-0 items-center gap-2.5">
             {coreTeamCount > 0 && (
-              <span className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-full bg-indigo-600 px-2.5 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-[#14171A]">
+              <span className="display inline-flex h-7 min-w-[28px] items-center justify-center rounded-full bg-[var(--red)] px-2.5 text-base text-white">
                 {String(coreTeamCount).padStart(2, '0')}
               </span>
             )}
@@ -173,42 +174,34 @@ export function EventsFeedClient({
       {/* Clean Filter & Control Bar */}
       <section
         aria-label={tCommon('filter')}
-        className="space-y-4 border-b border-[var(--border)] pb-6"
+        className="space-y-4"
       >
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             {/* List / Calendar Toggle */}
             <div
-              className="inline-flex items-center gap-1.5"
+              className="inline-flex items-center gap-4 pr-3"
               role="tablist"
-              aria-label="View mode"
+              aria-label={tEvents('viewMode')}
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'list'}
                 onClick={() => setViewMode('list')}
-                className={`min-h-[44px] rounded-full px-4 text-xs font-semibold tracking-[0.04em] transition-all duration-200 ${
-                  viewMode === 'list'
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-                }`}
+                className="chip"
               >
-                {tEvents('upcoming')}
+                {tEvents('listView')}
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'calendar'}
                 onClick={() => setViewMode('calendar')}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold tracking-[0.04em] transition-all duration-200 ${
-                  viewMode === 'calendar'
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-                }`}
+                className="chip"
               >
                 <CalendarIcon className="h-3.5 w-3.5" />
-                <span>Calendar</span>
+                <span>{tEvents('calendarView')}</span>
               </button>
             </div>
 
@@ -221,7 +214,7 @@ export function EventsFeedClient({
                 id="campus-filter"
                 value={selectedCampusId}
                 onChange={(e) => setSelectedCampusId(e.target.value)}
-                className="min-h-[44px] w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] focus:border-[var(--accent)] focus:outline-none"
+                className="min-h-[44px] w-full rounded-full border border-[var(--ink)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--ink)] focus:outline-none"
               >
                 <option value="all">{tEvents('allCampuses')}</option>
                 {campuses.map((campus) => (
@@ -240,9 +233,9 @@ export function EventsFeedClient({
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={`${tCommon('search')} events...`}
+              placeholder={tEvents('searchPlaceholder')}
               aria-label={tCommon('search')}
-              className="min-h-[44px] w-full rounded-full border border-[var(--border)] bg-[var(--surface)] py-2 pr-10 pl-10 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-[44px] w-full rounded-full border border-[var(--ink)] bg-[var(--surface)] py-2 pr-10 pl-10 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none"
             />
             {search && (
               <button
@@ -258,9 +251,9 @@ export function EventsFeedClient({
         </div>
 
         {/* Type Pills + Date Range Tabs */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-y border-[var(--ink)] py-2 sm:flex-row sm:items-center sm:justify-between">
           <div
-            className="flex flex-wrap items-center gap-1.5"
+            className="flex flex-wrap items-center gap-x-5"
             role="group"
             aria-label={tEvents('allTypes')}
           >
@@ -272,11 +265,7 @@ export function EventsFeedClient({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedType(opt.id)}
-                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
-                    active
-                      ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                      : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-                  }`}
+                  className="chip"
                 >
                   <span>{opt.label}</span>
                 </button>
@@ -287,7 +276,7 @@ export function EventsFeedClient({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-[38px] items-center gap-1 px-2.5 text-xs font-medium text-[var(--muted)] underline underline-offset-4 transition-colors hover:text-[var(--ink)]"
+                className="inline-flex min-h-[40px] items-center gap-1 text-sm font-medium text-[var(--red)] underline underline-offset-4"
               >
                 <XIcon className="h-3 w-3" />
                 <span>{tCommon('clearFilters')}</span>
@@ -297,7 +286,7 @@ export function EventsFeedClient({
 
           {viewMode === 'list' && (
             <div
-              className="-mx-1 flex items-center gap-1 overflow-x-auto px-1 pb-0.5"
+              className="-mx-1 flex items-center gap-x-4 overflow-x-auto px-1"
               role="group"
               aria-label={tEvents('when')}
             >
@@ -309,11 +298,7 @@ export function EventsFeedClient({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setDateRange(opt.id)}
-                    className={`min-h-[36px] shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                      active
-                        ? 'bg-[var(--surface-muted)] font-semibold text-[var(--ink)] ring-1 ring-[var(--border)]'
-                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                    }`}
+                    className="chip shrink-0"
                   >
                     {opt.label}
                   </button>
@@ -335,28 +320,25 @@ export function EventsFeedClient({
           todayLabel={tEvents('today')}
         />
       ) : listEvents.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] px-6 py-14 text-center">
-          <p className="text-xs font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-            00
-          </p>
-          <h2 className="mt-2 text-lg font-semibold text-[var(--ink)]">
+        <div className="py-14">
+          <h2 className="slab text-3xl text-[var(--ink)] sm:text-4xl">
             {tEvents('noEventsTitle')}
           </h2>
-          <p className="mx-auto mt-1.5 max-w-sm text-[15px] leading-relaxed text-[var(--muted)]">
+          <p className="mt-3 max-w-md text-[17px] leading-relaxed text-[var(--muted)]">
             {tEvents('noEventsBody')}
           </p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--accent)] px-6 py-2.5 text-xs font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+              className="btn mt-6"
             >
               {tEvents('resetFilters')}
             </button>
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2" aria-live="polite">
+        <div className="border-t border-[var(--ink)]" aria-live="polite">
           {listEvents.map((event) => (
             <EventCard key={event.id} event={event} labels={cardLabels} />
           ))}

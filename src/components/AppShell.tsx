@@ -1,4 +1,5 @@
 'use client';
+// Site chrome: masthead, desktop and mobile navigation, offline/install/theme controls, demo role switcher, footer.
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -39,6 +40,7 @@ export function AppShell({
   const tNav = useTranslations('nav');
   const tHeader = useTranslations('header');
   const tMe = useTranslations('me');
+  const tFooter = useTranslations('footer');
   const { theme, toggleTheme } = useTheme();
 
   const [isOffline, setIsOffline] = useState(false);
@@ -136,36 +138,33 @@ export function AppShell({
   ];
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
-      {/* Warm, Calm Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md">
+    <div className="relative z-[1] flex min-h-dvh flex-col text-[var(--ink)]">
+      {/* Masthead */}
+      <header className="sticky top-0 z-40 border-b border-[var(--ink)] bg-[var(--bg)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8 sm:py-3 lg:px-10">
           {/* Left: JY Emblem + Two-line Brand */}
           <Link
             href="/"
-            className="group flex min-h-[44px] items-center gap-2.5 rounded-full pr-2 transition-opacity hover:opacity-85"
+            className="group flex min-h-[44px] items-center gap-2.5 pr-2"
+            aria-label={tCommon('appName')}
           >
             <img
               src="/icons/jy-logo.png"
-              alt="Jesus Youth Ernakulam Campus Ministry"
+              alt=""
               width={34}
               height={34}
               className="h-[34px] w-[34px] shrink-0 object-contain dark:invert"
             />
-            <span className="flex flex-col">
-              <span className="text-sm font-semibold leading-tight tracking-tight text-[var(--ink)] sm:text-[15px]">
-                {tCommon('shortName')}
-              </span>
-              <span className="text-[11px] font-medium leading-tight text-[var(--muted)]">
-                {tCommon('tagline')}
-              </span>
+            <span className="display text-[19px] whitespace-nowrap sm:text-[22px]" aria-hidden="true">
+              {tCommon('shortName')} <span className="text-[var(--red)]">{'//'}</span>{' '}
+              <span className="hidden min-[380px]:inline">{tCommon('placeName')}</span>
             </span>
           </Link>
 
           {/* Center/Right: Desktop Pill Navigation */}
           <nav
             aria-label="Desktop navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-6 md:flex"
           >
             {navItems.map((item) => (
               <Link
@@ -173,12 +172,17 @@ export function AppShell({
                 href={item.href}
                 prefetch={true}
                 aria-current={item.active ? 'page' : undefined}
-                className={`pill-interactive inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 text-sm font-medium active:scale-[0.97] ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 text-[15px] ${
                   item.active
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]'
+                    ? 'font-bold text-[var(--ink)]'
+                    : 'font-medium text-[var(--muted)] hover:text-[var(--ink)]'
                 }`}
               >
+                {item.active && (
+                  <span aria-hidden="true" className="font-bold text-[var(--red)]">
+                    {'//'}
+                  </span>
+                )}
                 {item.label}
               </Link>
             ))}
@@ -188,7 +192,7 @@ export function AppShell({
           <div className="flex items-center gap-2">
             {isOffline && (
               <span
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--ink)]"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-1 text-[13px] font-medium text-[var(--ink)]"
                 role="status"
               >
                 <WifiOffIcon className="h-3.5 w-3.5" />
@@ -211,7 +215,7 @@ export function AppShell({
             <button
               type="button"
               onClick={toggleTheme}
-              className="pill-interactive inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-muted)] active:scale-[0.97]"
+              className="pill-interactive inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--surface-muted)]"
               aria-label={tHeader('toggleTheme')}
               title={theme === 'dark' ? tHeader('lightMode') : tHeader('darkMode')}
             >
@@ -235,7 +239,7 @@ export function AppShell({
         {isDemo && (
           <div className="border-t border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 sm:px-4 lg:px-6">
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+              <span className="text-[13px] font-medium text-[var(--muted)]">
                 {tCommon('demoMode')} · {tMe('demoSwitcherTitle')}
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -271,16 +275,30 @@ export function AppShell({
       </header>
 
       {/* Main Content Container */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-8 md:pb-16 lg:px-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-16 sm:px-8 lg:px-10">
         {children}
       </main>
+
+      <footer className="border-t border-[var(--ink)] px-4 pt-12 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-8 md:pb-12 lg:px-10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
+          <p className="display text-[clamp(40px,7vw,96px)]">
+            {tCommon('shortName')} <span className="text-[var(--red)]">{'//'}</span>
+            <br />
+            {tCommon('placeName')}
+          </p>
+          <div className="space-y-1 text-sm text-[var(--muted)]">
+            <p className="font-semibold text-[var(--ink)]">{tCommon('tagline')}</p>
+            <p>{tFooter('line')}</p>
+          </div>
+        </div>
+      </footer>
 
       {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Primary navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--bg)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ink)] bg-[var(--bg)] pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-2.5 py-2">
+        <div className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-2.5 pb-1.5">
           {navItems.map((item) => (
             <MobileNavTab
               key={item.href}
@@ -312,10 +330,10 @@ function MobileNavTab({
       href={href}
       prefetch={true}
       aria-current={active ? 'page' : undefined}
-      className={`pill-interactive flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5 text-[11px] font-medium active:scale-[0.97] ${
+      className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 border-t-[3px] px-2 pt-1.5 text-[11px] ${
         active
-          ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-          : 'text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]'
+          ? 'border-[var(--red)] font-bold text-[var(--ink)]'
+          : 'border-transparent font-medium text-[var(--muted)] hover:text-[var(--ink)]'
       }`}
     >
       {icon}

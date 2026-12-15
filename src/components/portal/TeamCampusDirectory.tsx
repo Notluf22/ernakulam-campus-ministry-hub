@@ -88,7 +88,7 @@ export function TeamCampusDirectory({ campuses }: TeamCampusDirectoryProps) {
       <div className="space-y-1 border-b border-[var(--border)] pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <LockIcon className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-          <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <h2 className="display text-[30px] sm:text-[36px]">
             {tCampuses('teamDirectoryTitle')} · {String(campuses.length).padStart(2, '0')}
           </h2>
         </div>
@@ -164,7 +164,7 @@ export function TeamCampusDirectory({ campuses }: TeamCampusDirectoryProps) {
         </div>
       </div>
 
-      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)] tabular-nums">
+      <p className="text-[13px] font-medium text-[var(--muted)] tabular-nums">
         {String(filtered.length).padStart(2, '0')} / {String(campuses.length).padStart(2, '0')}
       </p>
 

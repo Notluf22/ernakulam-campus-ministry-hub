@@ -106,7 +106,7 @@ export function AdminUsersTab({
 
       {/* Invite Form */}
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-4">
-        <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+        <h2 className="display text-[30px] sm:text-[36px]">
           {tAdmin('invitesTitle')}
         </h2>
 
@@ -186,7 +186,7 @@ export function AdminUsersTab({
       {/* Pending Invites */}
       {pendingInvites.length > 0 && (
         <section className="space-y-3">
-          <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <h3 className="text-[13px] font-medium text-[var(--muted)]">
             {tAdmin('pendingInvites')} · {String(pendingInvites.length).padStart(2, '0')}
           </h3>
           <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
@@ -224,7 +224,7 @@ export function AdminUsersTab({
 
       {/* Active Team Members */}
       <section className="space-y-3">
-        <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+        <h3 className="text-[13px] font-medium text-[var(--muted)]">
           {tAdmin('usersTitle')} · {String(profiles.length).padStart(2, '0')}
         </h3>
         <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
@@ -345,7 +345,7 @@ function ProfileRowEditor({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
-          <label className="block text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+          <label className="block text-[13px] font-medium text-[var(--muted)]">
             {tAdmin('changeRole')}
           </label>
           <select
@@ -362,7 +362,7 @@ function ProfileRowEditor({
         </div>
 
         <div className="space-y-1">
-          <label className="block text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+          <label className="block text-[13px] font-medium text-[var(--muted)]">
             {tAdmin('changeCampus')}
           </label>
           <select
@@ -383,7 +383,7 @@ function ProfileRowEditor({
       {/* Multi-campus chips for Coordinators */}
       {role === 'coordinator' && (
         <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-3.5">
-          <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+          <p className="text-[13px] font-medium text-[var(--muted)]">
             {tMe('managedCampuses')}
           </p>
           <div className="flex flex-wrap gap-1.5">

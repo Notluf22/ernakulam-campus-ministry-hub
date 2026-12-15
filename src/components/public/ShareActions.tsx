@@ -1,4 +1,5 @@
 'use client';
+// Event actions: directions, WhatsApp share, calendar, call the contact, copy link.
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -54,7 +55,7 @@ export function ShareActions({ event, siteUrl }: ShareActionsProps) {
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex min-h-[50px] w-full items-center justify-between gap-3 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+          className="btn w-full justify-between"
         >
           <span className="inline-flex items-center gap-2.5">
             <MapPinIcon className="h-4 w-4 shrink-0" />
@@ -74,20 +75,20 @@ export function ShareActions({ event, siteUrl }: ShareActionsProps) {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+        className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[var(--ink)] px-6 py-3 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
       >
         <span className="inline-flex items-center gap-2.5">
           <ShareIcon className="h-4 w-4 shrink-0" />
           <span>{tEvents('shareWhatsApp')}</span>
         </span>
-        <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
+        <span className="text-[var(--red)]" aria-hidden="true">→</span>
       </a>
 
       {/* Add to Calendar (.ics download) */}
       <a
         href={icsUrl}
         download
-        className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+        className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[var(--ink)] px-6 py-3 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
       >
         <span className="inline-flex items-center gap-2.5">
           <CalendarIcon className="h-4 w-4 shrink-0" />
@@ -102,7 +103,7 @@ export function ShareActions({ event, siteUrl }: ShareActionsProps) {
       {cleanPhone && (
         <a
           href={`tel:${cleanPhone}`}
-          className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+          className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[var(--ink)] px-6 py-3 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
         >
           <span className="inline-flex min-w-0 items-center gap-2.5">
             <PhoneIcon className="h-4 w-4 shrink-0" />
@@ -122,7 +123,7 @@ export function ShareActions({ event, siteUrl }: ShareActionsProps) {
       <button
         type="button"
         onClick={handleCopyLink}
-        className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-6 py-3 text-sm font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)]"
+        className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full border border-[var(--ink)] px-6 py-3 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
       >
         <span className="inline-flex items-center gap-2.5">
           {copied ? (

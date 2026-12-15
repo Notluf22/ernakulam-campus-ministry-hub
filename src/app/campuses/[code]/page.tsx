@@ -1,3 +1,4 @@
+// One campus: big short name, details (team-only rows when allowed), maps/contact actions, upcoming events.
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -134,46 +135,45 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
       <div className="flex items-center justify-between pt-2">
         <Link
           href="/campuses"
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+          className="link"
         >
           <span aria-hidden="true">←</span>
           <span>{tCampuses('title')}</span>
         </Link>
 
         <span
-          className={`inline-flex items-center rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.12em] uppercase ${
-            isCoreTeamCampus
-              ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-              : 'border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--muted)]'
+          className={`inline-flex items-center gap-1 text-sm font-bold ${
+            isCoreTeamCampus ? 'text-[var(--ink)]' : 'text-[var(--muted)]'
           }`}
         >
+          {isCoreTeamCampus && <span className="text-[var(--red)]">{'//'}</span>}
           {tierLabel}
         </span>
       </div>
 
       {/* Campus Hero */}
-      <section className="editorial-in border-b border-[var(--border)] pb-8 sm:pb-12">
+      <section className="border-b border-[var(--ink)] pb-8 sm:pb-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-7">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-              {campus.short_name} · {campus.area}
+            <p className="display rise text-[clamp(80px,14vw,200px)]">
+              {campus.short_name}
+              <span className="text-[var(--red)]">.</span>
             </p>
-            <h1 className="text-3xl leading-[1.06] font-semibold tracking-[-0.035em] text-[var(--ink)] sm:text-5xl">
-              {primaryName}
-            </h1>
+            <h1 className="slab text-[clamp(24px,3vw,40px)] leading-[1.1]">{primaryName}</h1>
+            <p className="text-[15px] font-semibold text-[var(--muted)]">{campus.area}</p>
           </div>
 
           <div className="space-y-5 lg:col-span-5">
             <dl className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
               <div className="flex items-baseline justify-between gap-4 py-3.5">
-                <dt className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+                <dt className="text-[13px] font-semibold text-[var(--muted)]">
                   {tCampuses('area')}
                 </dt>
                 <dd className="text-sm font-medium text-[var(--ink)]">{campus.area}</dd>
               </div>
 
               <div className="flex items-baseline justify-between gap-4 py-3.5">
-                <dt className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+                <dt className="text-[13px] font-semibold text-[var(--muted)]">
                   {tCampuses('weeklyGathering')}
                 </dt>
                 <dd className="text-right text-sm font-medium text-[var(--ink)]">
@@ -183,7 +183,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
 
               {campus.contact_person && (
                 <div className="flex items-baseline justify-between gap-4 py-3.5">
-                  <dt className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+                  <dt className="text-[13px] font-semibold text-[var(--muted)]">
                     {tCampuses('contactPerson')}
                   </dt>
                   <dd className="text-right text-sm font-medium text-[var(--ink)]">
@@ -194,7 +194,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
 
               {coreSchedule && (
                 <div className="flex items-baseline justify-between gap-4 py-3.5 text-indigo-700 dark:text-indigo-300">
-                  <dt className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  <dt className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
                     <LockIcon className="h-3 w-3" />
                     <span>{tCampuses('coreMeetingSchedule')}</span>
                   </dt>
@@ -204,7 +204,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
 
               {cctResponsible && (
                 <div className="flex items-baseline justify-between gap-4 py-3.5 text-indigo-700 dark:text-indigo-300">
-                  <dt className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  <dt className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
                     <LockIcon className="h-3 w-3" />
                     <span>{tCampuses('cctResponsible')}</span>
                   </dt>
@@ -216,7 +216,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
 
               {privatePhone && (
                 <div className="flex items-baseline justify-between gap-4 py-3.5 text-indigo-700 dark:text-indigo-300">
-                  <dt className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  <dt className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
                     <LockIcon className="h-3 w-3" />
                     <span>{tCampuses('contactPhone')}</span>
                   </dt>
@@ -233,7 +233,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
                   href={campus.maps_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-[50px] w-full items-center justify-between gap-3 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+                  className="btn w-full justify-between"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <MapPinIcon className="h-4 w-4 shrink-0" />
@@ -252,7 +252,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={phoneLinks.telHref}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+                    className="btn btn-ghost"
                   >
                     <PhoneIcon className="h-3.5 w-3.5 shrink-0" />
                     <span>{tCampuses('callContact')}</span>
@@ -261,9 +261,8 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
                     href={phoneLinks.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+                    className="btn btn-ghost"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
                     <span>{tCampuses('whatsappContact')}</span>
                   </a>
                 </div>
@@ -275,26 +274,21 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
 
       {/* Upcoming Events at This Campus */}
       <section className="space-y-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-            {tCampuses('upcomingEvents')}
-          </h2>
-          <span className="text-xs font-semibold text-[var(--ink)]">
+        <div className="flex items-end justify-between border-b border-[var(--ink)] pb-4">
+          <h2 className="display text-[clamp(36px,5vw,64px)]">{tCampuses('upcomingEvents')}</h2>
+          <span className="display text-[40px] text-[var(--red)]">
             {String(upcomingEvents.length).padStart(2, '0')}
           </span>
         </div>
 
         {upcomingEvents.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] px-6 py-14 text-center">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-              00
-            </p>
-            <p className="mt-2 text-[15px] text-[var(--muted)]">
+          <div className="py-10">
+            <p className="max-w-md text-[17px] leading-relaxed text-[var(--muted)]">
               {tCampuses('noUpcomingEvents')}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div>
             {upcomingEvents.map((event) => (
               <EventCard
                 key={event.id}
