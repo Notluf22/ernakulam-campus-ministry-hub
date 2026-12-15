@@ -3,11 +3,11 @@ import { getTranslations } from 'next-intl/server';
 import {
   CalendarIcon,
   ClockIcon,
-  LockIcon,
   MapPinIcon,
-  PlusIcon,
   RepeatIcon,
 } from '@/components/Icons';
+import { PortalGate } from '@/components/portal/PortalGate';
+import { PortalHeader } from '@/components/portal/PortalHeader';
 import { SignInButton } from '@/components/portal/SignInButton';
 import { TeamCampusDirectory } from '@/components/portal/TeamCampusDirectory';
 import { TeamVisitsRoster } from '@/components/portal/TeamVisitsRoster';
@@ -32,11 +32,11 @@ import {
 export const dynamic = 'force-dynamic';
 
 export default async function CoreTeamPage() {
-  const [tMe, tEvents, tCommon, tErrors, session] = await Promise.all([
+  const [tMe, tEvents, tErrors, tPortal, session] = await Promise.all([
     getTranslations('me'),
     getTranslations('events'),
-    getTranslations('common'),
     getTranslations('errors'),
+    getTranslations('portal'),
     getCurrentSession(),
   ]);
 
@@ -48,51 +48,13 @@ export default async function CoreTeamPage() {
   // Strict server-side authorization gate for public & unassigned users
   if (!isAuthorized) {
     return (
-      <div className="space-y-8 pb-8">
-        <div>
-          <Link
-            href="/me"
-            className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
-          >
-            ← {tCommon('back')}
-          </Link>
-        </div>
-
-        <section className="mx-auto max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center shadow-sm space-y-5">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-indigo-500/25 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-            <LockIcon className="h-5 w-5" />
-          </div>
-          <div className="space-y-2">
-            <p className="text-[13px] font-medium text-indigo-600 dark:text-indigo-400">
-              Ernakulam Campus Team &amp; Ministry Admin Only
-            </p>
-            <h1 className="display text-[clamp(40px,6vw,72px)]">
-              {tMe('coreTeamMeetingsTitle')}
-            </h1>
-            <p className="text-sm leading-relaxed text-[var(--muted)]">
-              {session ? tMe('unassignedBody') : tEvents('coreTeamOnlyNotice')}
-            </p>
-            {!session && (
-              <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
-                {tErrors('unauthorized')}
-              </p>
-            )}
-          </div>
-
-          <div className="mx-auto max-w-xs pt-2">
-            {!session && !demo ? (
-              <SignInButton />
-            ) : (
-              <Link
-                href="/me"
-                className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[var(--accent)] px-6 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90"
-              >
-                {tMe('title')}
-              </Link>
-            )}
-          </div>
-        </section>
-      </div>
+      <PortalGate
+        title={tPortal('coreTitle')}
+        message={session ? tMe('unassignedBody') : tEvents('coreTeamOnlyNotice')}
+        note={session ? undefined : tErrors('unauthorized')}
+        back={{ href: '/me', label: tPortal('backHome') }}
+        action={!session && !demo ? <SignInButton /> : undefined}
+      />
     );
   }
 
@@ -118,44 +80,29 @@ export default async function CoreTeamPage() {
 
   const canManage = canManageEventsRole(session!.profile.role, session!.profile.is_active);
 
-  return (
-    <div className="space-y-10 pb-8">
-      {/* Header */}
-      <header className="space-y-5 border-b border-[var(--border)] pt-2 pb-8 sm:pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/me"
-            className="inline-flex min-h-[38px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
-          >
-            ← {tMe('title')}
-          </Link>
-          {canManage && (
-            <Link
-              href="/coordinator/new?type=core_team_meeting"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-medium text-[var(--accent-ink)] shadow-xs transition-opacity hover:opacity-90"
-            >
-              <PlusIcon className="h-4 w-4" />
-              {tMe('createEvent')}
-            </Link>
-          )}
-        </div>
+  const coveredIds = new Set(
+    visitAssignments.filter((a) => a.status !== 'declined').map((a) => a.event_id),
+  );
+  const uncovered = upcomingApprovedGatherings.filter((ev) => !coveredIds.has(ev.id)).length;
+  const myVisits = visitAssignments.filter(
+    (a) => a.assignee_profile_id === session!.id && a.status !== 'declined' && (a.event?.event_date ?? '') >= today,
+  ).length;
 
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3 py-1 text-[13px] font-medium text-indigo-700 dark:text-indigo-300">
-              <LockIcon className="h-3 w-3" />
-              Ernakulam Campus Team &amp; Ministry Admin Only
-            </span>
-            <h1 className="display rise text-[clamp(52px,8vw,112px)]">
-              Core Team Space
-            </h1>
-          </div>
-          <p className="max-w-sm text-xs leading-relaxed text-[var(--muted)]">
-            Private Core Team Meetings, Campus Visit Roster, and the Campus Contacts &amp;
-            CCT Directory — hidden from public students.
-          </p>
-        </div>
-      </header>
+  return (
+    <div className="space-y-10 pb-24">
+      <PortalHeader
+        back={{ href: '/me', label: tPortal('backHome') }}
+        privateNote={tPortal('teamOnly')}
+        title={tPortal('coreTitle')}
+        intro={tPortal('coreIntro')}
+        action={canManage ? { href: '/coordinator/new?type=core_team_meeting', label: tPortal('planMeeting') } : undefined}
+        stats={[
+          { label: tPortal('statMeetings'), value: upcomingMeetings.length },
+          { label: tPortal('statToCover'), value: uncovered, attention: uncovered > 0 },
+          { label: tPortal('statMyVisits'), value: myVisits },
+          { label: tPortal('statCampusesShort'), value: campuses.length },
+        ]}
+      />
 
       {/* Campus Visit Roster (Team-only coverage for upcoming gatherings) */}
       <TeamVisitsRoster

@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { AlertIcon, CheckIcon, LockIcon, PlusIcon } from '@/components/Icons';
+import { AlertIcon, CheckIcon } from '@/components/Icons';
+import { PortalGate } from '@/components/portal/PortalGate';
+import { PortalHeader } from '@/components/portal/PortalHeader';
 import { CoordinatorEventList } from '@/components/portal/CoordinatorEventList';
 import {
   getCurrentSession,
   listCampuses,
   listCoordinatorEvents,
 } from '@/lib/data';
+import { getTodayIST } from '@/lib/dates';
 import { canManageEventsRole } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -16,12 +19,13 @@ export default async function CoordinatorPage({
 }: {
   searchParams: Promise<{ updated?: string }>;
 }) {
-  const [params, tCoord, tMe, tCommon, tErrors, session] = await Promise.all([
+  const [params, tCoord, tMe, tCommon, tErrors, tPortal, session] = await Promise.all([
     searchParams,
     getTranslations('coordinator'),
     getTranslations('me'),
     getTranslations('common'),
     getTranslations('errors'),
+    getTranslations('portal'),
     getCurrentSession(),
   ]);
 
@@ -31,35 +35,11 @@ export default async function CoordinatorPage({
 
   if (!isAllowed || !session) {
     return (
-      <div className="space-y-8 pb-8">
-        <div>
-          <Link
-            href="/me"
-            className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
-          >
-            ← {tMe('title')}
-          </Link>
-        </div>
-        <section className="mx-auto max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center shadow-sm space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink)]">
-            <LockIcon className="h-5 w-5" />
-          </div>
-          <h1 className="display text-[clamp(40px,6vw,72px)]">
-            {tCoord('title')}
-          </h1>
-          <p className="text-sm text-[var(--muted)]">
-            {session ? tErrors('forbidden') : tErrors('unauthorized')}
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/me"
-              className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--accent)] px-6 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90"
-            >
-              {tMe('title')}
-            </Link>
-          </div>
-        </section>
-      </div>
+      <PortalGate
+        title={tCoord('title')}
+        message={session ? tErrors('forbidden') : tErrors('unauthorized')}
+        back={{ href: '/me', label: tPortal('backHome') }}
+      />
     );
   }
 
@@ -73,40 +53,33 @@ export default async function CoordinatorPage({
       ? allCampuses
       : allCampuses.filter((c) => session.managedCampusIds.includes(c.id));
 
+  const today = getTodayIST();
+  const upcoming = events.filter((e) => e.event_date >= today);
+  const sentBack = events.filter((e) => e.status === 'rejected').length;
+  const roleLabel = session.profile.role === 'admin' ? tMe('roleAdmin') : tMe('roleCoordinator');
+
   return (
-    <div className="space-y-8 pb-8">
-      <header className="space-y-5 border-b border-[var(--border)] pt-2 pb-8 sm:pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/me"
-            className="inline-flex min-h-[38px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
-          >
-            ← {tMe('title')}
-          </Link>
-
-          <Link
-            href="/coordinator/new"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-medium text-[var(--accent-ink)] shadow-xs transition-opacity hover:opacity-90"
-          >
-            <PlusIcon className="h-4 w-4" />
-            <span>Post Event &amp; Poster</span>
-          </Link>
-        </div>
-
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
-            <p className="text-[13px] font-medium text-[var(--muted)]">
-              {tCoord('myEvents')} · {String(events.length).padStart(2, '0')}
-            </p>
-            <h1 className="display rise text-[clamp(52px,8vw,112px)]">
-              {tCoord('title')}
-            </h1>
-          </div>
-          <p className="max-w-xs text-xs leading-relaxed text-[var(--muted)]">
-            {tCoord('subtitle')}
-          </p>
-        </div>
-      </header>
+    <div className="space-y-10 pb-24">
+      <PortalHeader
+        back={{ href: '/me', label: tPortal('backHome') }}
+        kicker={
+          <>
+            {roleLabel} <span className="text-[var(--red)]">{'//'}</span>{' '}
+            {session.profile.role === 'admin'
+              ? tPortal('adminKicker')
+              : managedCampuses.map((c) => c.short_name).join(', ') || '—'}
+          </>
+        }
+        title={tCoord('title')}
+        intro={tPortal('coordIntro')}
+        action={{ href: '/coordinator/new', label: tPortal('postEvent') }}
+        stats={[
+          { label: tPortal('statLive'), value: upcoming.filter((e) => e.status === 'approved').length },
+          { label: tPortal('statWaiting'), value: upcoming.filter((e) => e.status === 'pending').length },
+          { label: tPortal('statSentBack'), value: sentBack, attention: sentBack > 0 },
+          { label: tPortal('statPast'), value: events.length - upcoming.length },
+        ]}
+      />
 
       {params.updated === '1' && (
         <div

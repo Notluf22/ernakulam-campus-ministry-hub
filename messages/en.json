@@ -487,5 +487,31 @@
     "pendingWhileYouWait": "While you wait, add your phone so an admin can reach you.",
     "needProfilePhone": "Add a phone number so your team can reach you.",
     "needProfilePhoto": "Add a photo so your team knows who's who."
+  },
+  "portal": {
+    "backHome": "My home",
+    "postEvent": "Post an event",
+    "planMeeting": "Plan a meeting",
+    "teamOnly": "Team and admins only",
+    "adminKicker": "All campuses",
+    "adminIntro": "Approve what coordinators post, manage people and invites, and keep campus details current.",
+    "statPending": "Waiting for you",
+    "statEvents": "Events",
+    "statCampuses": "Campuses",
+    "statPeople": "People",
+    "coordIntro": "Post gatherings, celebrations and meetings for your campuses. An admin approves them before they go live.",
+    "statLive": "Live",
+    "statWaiting": "With an admin",
+    "statSentBack": "Sent back",
+    "statPast": "Past",
+    "coreTitle": "Core Team Space",
+    "coreIntro": "Private meetings, who is visiting which gathering, and campus contacts. Never shown to the public.",
+    "statMeetings": "Meetings ahead",
+    "statToCover": "Gatherings to cover",
+    "statMyVisits": "Your visits",
+    "statCampusesShort": "Campuses",
+    "newKicker": "Coordinator portal",
+    "editKicker": "Coordinator portal",
+    "backToCoordinator": "Coordinator portal"
   }
 }
