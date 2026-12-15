@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Ernakulam Campus Ministry Hub">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="55%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="106" fill="url(#bg)"/>
+  <!-- Subtle halo ring -->
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#fef3c7" stroke-opacity="0.22" stroke-width="8"/>
+  <!-- Campus arch / open community base -->
+  <path d="M134 368 C134 298 188 256 256 256 C324 256 378 298 378 368" fill="none" stroke="#fde68a" stroke-width="18" stroke-linecap="round" opacity="0.88"/>
+  <!-- Radiant cross -->
+  <rect x="240" y="118" width="32" height="224" rx="16" fill="#fffbeb"/>
+  <rect x="170" y="182" width="172" height="32" rx="16" fill="#fffbeb"/>
+  <!-- Spirit flame crown -->
+  <path d="M256 70 C274 92 282 110 272 128 C267 136 261 138 256 138 C251 138 245 136 240 128 C230 110 238 92 256 70 Z" fill="url(#flame)"/>
+  <!-- Warm accent base line -->
+  <line x1="170" y1="390" x2="342" y2="390" stroke="#fef3c7" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+</svg>

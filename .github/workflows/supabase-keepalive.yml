@@ -1,0 +1,91 @@
+# Supabase Free-Tier Keep-Alive Workflow
+# -----------------------------------------------------------------------------
+# Why this exists:
+#   Supabase free-tier projects automatically pause after 7 consecutive days of
+#   zero database activity. During college exam breaks or summer vacations,
+#   campus ministry traffic can briefly dip to zero.
+#
+# How it works:
+#   Every 4 days at 04:00 UTC (09:30 IST), GitHub Actions sends a lightweight
+#   GET request to `${{ secrets.APP_URL }}/api/health`, which executes a minimal
+#   read query against Supabase so the project stays active year-round at $0.
+#
+# Setup (one-time, 30 seconds):
+#   1. Open your GitHub repository -> Settings -> Secrets and variables -> Actions
+#   2. Click "New repository secret"
+#   3. Name:  APP_URL
+#   4. Value: https://your-production-domain.vercel.app  (no trailing slash)
+#   5. Optional: Run this workflow manually once via Actions -> "Supabase Keep-Alive"
+#      -> "Run workflow" to confirm a 200 OK response.
+
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Run every 4 days at 04:00 UTC (09:30 IST) — comfortably under the 7-day pause window
+    - cron: '0 4 */4 * *'
+  workflow_dispatch:
+
+# Minimal permissions (read-only) — this workflow never modifies the repository
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: true
+
+jobs:
+  ping-health:
+    name: Ping /api/health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Validate APP_URL secret
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "::warning::APP_URL secret is not configured yet. Add APP_URL in GitHub Settings -> Secrets and variables -> Actions (e.g. https://your-app.vercel.app) to enable Supabase keep-alive."
+            exit 0
+          fi
+
+      - name: Call /api/health with graceful retry
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            exit 0
+          fi
+
+          # Strip any accidental trailing slash from APP_URL
+          BASE_URL="${APP_URL%/}"
+          HEALTH_URL="${BASE_URL}/api/health"
+
+          echo "Pinging ${HEALTH_URL}..."
+
+          # Retry up to 4 times with 10s delay to ride out cold starts or transient network blips
+          HTTP_STATUS=$(curl \
+            --silent \
+            --show-error \
+            --location \
+            --retry 4 \
+            --retry-delay 10 \
+            --retry-all-errors \
+            --connect-timeout 15 \
+            --max-time 30 \
+            --output /tmp/health-response.json \
+            --write-out "%{http_code}" \
+            "${HEALTH_URL}")
+
+          echo "HTTP status: ${HTTP_STATUS}"
+          echo "Response body:"
+          cat /tmp/health-response.json
+          echo ""
+
+          if [ "${HTTP_STATUS}" -lt 200 ] || [ "${HTTP_STATUS}" -ge 300 ]; then
+            echo "::error::Health check returned non-2xx status (${HTTP_STATUS}). Check Vercel deployment and Supabase connection."
+            exit 1
+          fi
+
+          echo "Supabase keep-alive ping succeeded."

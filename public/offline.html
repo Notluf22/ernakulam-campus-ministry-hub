@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>Offline · Jesus Youth Ernakulam Campus Ministry</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F2EEE7;
+      --ink: #1F1E1B;
+      --muted: #5E5A53;
+      --border: #E5DFD5;
+      --accent: #24352F;
+      --accent-ink: #FAF8F5;
+      --shadow: 0 2px 12px rgba(31, 30, 27, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131517;
+        --surface: #1B1E21;
+        --surface-muted: #24282C;
+        --ink: #ECE9E2;
+        --muted: #A3A098;
+        --border: #2C3036;
+        --accent: #E5DFD3;
+        --accent-ink: #14171A;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .brand-logo {
+        filter: invert(1);
+      }
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .desc {
+      margin: 0 0 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+    }
+
+    .status-note {
+      margin-top: 20px;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="badge" aria-live="polite">
+      <span aria-hidden="true">&#9679;</span>
+      <span>Offline</span>
+    </div>
+
+    <div class="icon-wrap">
+      <img
+        src="/icons/jy-logo.png"
+        alt="Jesus Youth Ernakulam Campus Ministry"
+        width="68"
+        height="68"
+        class="brand-logo"
+      />
+    </div>
+
+    <h1>You're currently offline</h1>
+
+    <p class="desc">
+      Check your mobile data or Wi-Fi connection. Any public events you opened earlier remain available offline, and updates will load automatically once you reconnect.
+    </p>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" onclick="window.location.reload()">
+        Try Again
+      </button>
+      <a class="btn btn-secondary" href="/">
+        Back to Events
+      </a>
+    </div>
+
+    <p id="reconnect-status" class="status-note" aria-live="polite">
+      Jesus Youth Ernakulam Campus Ministry
+    </p>
+  </main>
+
+  <script>
+    window.addEventListener('online', function () {
+      var note = document.getElementById('reconnect-status');
+      if (note) {
+        note.textContent = 'Connection restored! Reloading...';
+      }
+      setTimeout(function () {
+        window.location.reload();
+      }, 450);
+    });
+  </script>
+</body>
+</html>

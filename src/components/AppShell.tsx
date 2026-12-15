@@ -1,0 +1,325 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState, useTransition, type ReactNode } from 'react';
+import type { DemoRole, UserRole } from '@/lib/types';
+import {
+  CalendarIcon,
+  CampusIcon,
+  DownloadIcon,
+  MoonIcon,
+  ShieldIcon,
+  SparkPrayerIcon,
+  SunIcon,
+  UserIcon,
+  WifiOffIcon,
+} from './Icons';
+import type { BeforeInstallPromptEvent } from './PwaRegister';
+import { useTheme } from './ThemeProvider';
+
+export interface AppShellProps {
+  children: ReactNode;
+  userRole: UserRole | null;
+  userName?: string | null;
+  isDemo: boolean;
+  demoRole: DemoRole;
+}
+
+export function AppShell({
+  children,
+  userRole,
+  isDemo,
+  demoRole,
+}: AppShellProps) {
+  const pathname = usePathname() || '/';
+  const router = useRouter();
+  const tCommon = useTranslations('common');
+  const tNav = useTranslations('nav');
+  const tHeader = useTranslations('header');
+  const tMe = useTranslations('me');
+  const { theme, toggleTheme } = useTheme();
+
+  const [isOffline, setIsOffline] = useState(false);
+  const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    const syncOnline = () => setIsOffline(!navigator.onLine);
+    syncOnline();
+    window.addEventListener('online', syncOnline);
+    window.addEventListener('offline', syncOnline);
+    return () => {
+      window.removeEventListener('online', syncOnline);
+      window.removeEventListener('offline', syncOnline);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      setInstallEvent(event as BeforeInstallPromptEvent);
+    };
+    const handleAppInstalled = () => setInstallEvent(null);
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  async function handleDemoRoleChange(nextRole: DemoRole) {
+    await fetch('/api/demo-role', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: nextRole }),
+    });
+    startTransition(() => {
+      router.refresh();
+    });
+  }
+
+  async function handleInstallClick() {
+    if (!installEvent) return;
+    await installEvent.prompt();
+    const choice = await installEvent.userChoice;
+    if (choice.outcome === 'accepted') {
+      setInstallEvent(null);
+    }
+  }
+
+  const isEventsActive = pathname === '/' || pathname.startsWith('/events');
+  const isMassActive = pathname.startsWith('/mass');
+  const isCampusesActive = pathname.startsWith('/campuses');
+  const isMeActive =
+    pathname.startsWith('/me') ||
+    pathname.startsWith('/core-team') ||
+    pathname.startsWith('/coordinator') ||
+    pathname.startsWith('/admin');
+
+  const fourthTabHref = userRole === 'admin' ? '/admin' : '/me';
+  const fourthTabLabel = userRole === 'admin' ? tNav('admin') : tNav('me');
+
+  const navItems = [
+    {
+      href: '/',
+      active: isEventsActive,
+      label: tNav('events'),
+      icon: <CalendarIcon className="h-[18px] w-[18px]" />,
+    },
+    {
+      href: '/mass',
+      active: isMassActive,
+      label: tNav('mass'),
+      icon: <SparkPrayerIcon className="h-[18px] w-[18px]" />,
+    },
+    {
+      href: '/campuses',
+      active: isCampusesActive,
+      label: tNav('campuses'),
+      icon: <CampusIcon className="h-[18px] w-[18px]" />,
+    },
+    {
+      href: fourthTabHref,
+      active: isMeActive,
+      label: fourthTabLabel,
+      icon:
+        userRole === 'admin' ? (
+          <ShieldIcon className="h-[18px] w-[18px]" />
+        ) : (
+          <UserIcon className="h-[18px] w-[18px]" />
+        ),
+    },
+  ];
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
+      {/* Warm, Calm Sticky Header */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-8 sm:py-3 lg:px-10">
+          {/* Left: JY Emblem + Two-line Brand */}
+          <Link
+            href="/"
+            className="group flex min-h-[44px] items-center gap-2.5 rounded-full pr-2 transition-opacity hover:opacity-85"
+          >
+            <img
+              src="/icons/jy-logo.png"
+              alt="Jesus Youth Ernakulam Campus Ministry"
+              width={34}
+              height={34}
+              className="h-[34px] w-[34px] shrink-0 object-contain dark:invert"
+            />
+            <span className="flex flex-col">
+              <span className="text-sm font-semibold leading-tight tracking-tight text-[var(--ink)] sm:text-[15px]">
+                {tCommon('shortName')}
+              </span>
+              <span className="text-[11px] font-medium leading-tight text-[var(--muted)]">
+                {tCommon('tagline')}
+              </span>
+            </span>
+          </Link>
+
+          {/* Center/Right: Desktop Pill Navigation */}
+          <nav
+            aria-label="Desktop navigation"
+            className="hidden items-center gap-1 md:flex"
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={true}
+                aria-current={item.active ? 'page' : undefined}
+                className={`pill-interactive inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 text-sm font-medium active:scale-[0.97] ${
+                  item.active
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Far Right: Offline Status, Install CTA, Light/Dark Theme Toggle */}
+          <div className="flex items-center gap-2">
+            {isOffline && (
+              <span
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--ink)]"
+                role="status"
+              >
+                <WifiOffIcon className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{tHeader('offline')}</span>
+              </span>
+            )}
+
+            {installEvent && (
+              <button
+                type="button"
+                onClick={handleInstallClick}
+                className="pill-interactive inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-ink)] hover:opacity-90 active:scale-[0.97]"
+                title={tCommon('installApp')}
+              >
+                <DownloadIcon className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{tCommon('installApp')}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="pill-interactive inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-muted)] active:scale-[0.97]"
+              aria-label={tHeader('toggleTheme')}
+              title={theme === 'dark' ? tHeader('lightMode') : tHeader('darkMode')}
+            >
+              {theme === 'dark' ? (
+                <SunIcon className="h-4 w-4" />
+              ) : (
+                <MoonIcon className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Calm Offline Banner */}
+        {isOffline && (
+          <div className="border-t border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-center text-xs font-medium text-[var(--ink)]">
+            {tCommon('offlineBanner')}
+          </div>
+        )}
+
+        {/* Dev / Local Demo Mode Role Switcher */}
+        {isDemo && (
+          <div className="border-t border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 sm:px-4 lg:px-6">
+              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+                {tCommon('demoMode')} · {tMe('demoSwitcherTitle')}
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    { id: 'public', label: tMe('demoRolePublic') },
+                    { id: 'core_team', label: tMe('demoRoleCoreTeam') },
+                    { id: 'coordinator', label: tMe('demoRoleCoordinator') },
+                    { id: 'admin', label: tMe('demoRoleAdmin') },
+                  ] as const
+                ).map((item) => {
+                  const active = demoRole === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      disabled={isPending}
+                      onClick={() => handleDemoRoleChange(item.id)}
+                      className={`pill-interactive min-h-[32px] rounded-full px-3 py-1 text-xs font-medium ${
+                        active
+                          ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                          : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)]'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Main Content Container */}
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-8 md:pb-16 lg:px-10">
+        {children}
+      </main>
+
+      {/* Mobile Bottom Tab Bar */}
+      <nav
+        aria-label="Primary navigation"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--bg)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-2.5 py-2">
+          {navItems.map((item) => (
+            <MobileNavTab
+              key={item.href}
+              href={item.href}
+              active={item.active}
+              label={item.label}
+              icon={item.icon}
+            />
+          ))}
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+function MobileNavTab({
+  href,
+  active,
+  label,
+  icon,
+}: {
+  href: string;
+  active: boolean;
+  label: string;
+  icon: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      prefetch={true}
+      aria-current={active ? 'page' : undefined}
+      className={`pill-interactive flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5 text-[11px] font-medium active:scale-[0.97] ${
+        active
+          ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+          : 'text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]'
+      }`}
+    >
+      {icon}
+      <span className="max-w-full truncate leading-tight">{label}</span>
+    </Link>
+  );
+}
