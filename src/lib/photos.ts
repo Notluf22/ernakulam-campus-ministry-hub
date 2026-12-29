@@ -7,35 +7,42 @@ const spot = (label: string, alt: string, src?: string): PhotoSpot => ({ label, 
 
 export const PHOTOS = {
   home: {
-    hero: spot('Campus gathering photo', 'Students at a Jesus Youth campus gathering'),
-    selfie: spot('Group selfie', 'A Jesus Youth group selfie'),
-    rip: spot('Wide worship photo', 'Students worshipping together'),
+    hero: spot('Campus Meet', 'Hundreds of students at Campus Meet, sitting behind the giant campus meet letters', '/photos/campus-meet.jpg'),
+    selfie: spot('Group selfie', 'A group selfie of students at a church doorway', '/photos/group-selfie.jpg'),
+    rip: spot('Hall gathering', 'Students gathered in a hall, smiling and giving thumbs up', '/photos/hall-gathering.jpg'),
     strip: [
-      spot('Praise photo', 'Praise at a campus gathering'),
-      spot('Worship photo', 'Quiet worship at a campus gathering'),
-      spot('Scripture sharing photo', 'Students sharing Scripture'),
-      spot('Fellowship photo', 'Students talking over chai'),
+      spot('Hall gathering', 'Students gathered together in a campus hall', '/photos/hall-gathering.jpg'),
+      spot('Adoration', 'Students kneeling in adoration before the monstrance', '/photos/adoration.jpg'),
+      spot('College steps', 'Students and sisters sitting together on college steps', '/photos/college-steps.jpg'),
+      spot('Campus lawn', 'A campus prayer group outside their college', '/photos/campus-lawn.jpg'),
     ],
-    prayer: spot('Adoration or candle photo', 'Candles during adoration'),
-    frames: Array.from({ length: 8 }, (_, i) =>
-      spot(`Photo ${i + 1}`, `Campus ministry photo ${i + 1}`),
-    ),
+    prayer: spot('Adoration', 'Students kneeling in adoration before the monstrance', '/photos/adoration.jpg'),
+    frames: [
+      spot('Campus Meet', 'Students at Campus Meet', '/photos/campus-meet.jpg'),
+      spot('Campus lawn', 'A campus prayer group outside their college', '/photos/campus-lawn.jpg'),
+      spot('Hall gathering', 'Students gathered in a campus hall', '/photos/hall-gathering.jpg'),
+      spot('Chapel group', 'Students in front of a chapel', '/photos/chapel-group.jpg'),
+      spot('Adoration', 'Students in adoration', '/photos/adoration.jpg'),
+      spot('Group selfie', 'A group selfie at a church doorway', '/photos/group-selfie.jpg'),
+      spot('College steps', 'Students and sisters on college steps', '/photos/college-steps.jpg'),
+      spot('Core team', 'The core team sitting on a staircase', '/photos/core-team-stairs.jpg'),
+    ],
   },
   /** Three instant prints on /campuses; captions live in messages (campuses.prints). */
   campuses: [
-    spot('Campus photo 1', 'A Jesus Youth campus gathering'),
-    spot('Campus photo 2', 'A Jesus Youth campus gathering'),
-    spot('Campus photo 3', 'A Jesus Youth campus gathering'),
+    spot('Campus lawn', 'A campus prayer group outside their college', '/photos/campus-lawn.jpg'),
+    spot('Hall gathering', 'Students gathered in a campus hall', '/photos/hall-gathering.jpg'),
+    spot('College steps', 'Students and sisters sitting on college steps', '/photos/college-steps.jpg'),
   ],
   mass: {
-    church: spot('Church interior photo', 'Inside a church in Ernakulam'),
-    altar: spot('Candlelight or altar photo', 'Candles near the altar'),
+    church: spot('Chapel group', 'Students gathered in front of a chapel with a crucifix inside', '/photos/chapel-group.jpg'),
+    altar: spot('Adoration', 'Candles beside the monstrance during adoration', '/photos/adoration.jpg'),
   },
   /** Shown on an event page when the event has no poster. */
-  eventFallback: spot('Event photo', 'A previous campus celebration'),
+  eventFallback: spot('Campus Meet', 'Students at a previous Campus Meet', '/photos/campus-meet.jpg'),
   team: [
-    spot('Team photo 1', 'Campus ministry team'),
-    spot('Team photo 2', 'Campus ministry team'),
-    spot('Team photo 3', 'Campus ministry team'),
+    spot('Core team', 'The campus ministry team sitting on a staircase', '/photos/core-team-stairs.jpg'),
+    spot('Group selfie', 'Campus ministry team members in a group selfie', '/photos/group-selfie.jpg'),
+    spot('Chapel group', 'Campus ministry team in front of a chapel', '/photos/chapel-group.jpg'),
   ],
 } as const;

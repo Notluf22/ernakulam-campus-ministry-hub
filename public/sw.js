@@ -301,7 +301,7 @@ self.addEventListener('fetch', (event) => {
 
   // 4. Immutable fonts & icons: Cache-First with background cache fill
   const isImmutableAsset =
-    pathname.startsWith('/fonts/') || pathname.startsWith('/icons/');
+    pathname.startsWith('/fonts/') || pathname.startsWith('/icons/') || pathname.startsWith('/photos/');
 
   if (isImmutableAsset) {
     event.respondWith(

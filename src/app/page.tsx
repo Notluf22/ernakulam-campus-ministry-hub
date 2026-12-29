@@ -71,7 +71,7 @@ export default async function HomePage() {
               seed={7}
               rotate={2.5}
               priority
-              style={{ top: 16, right: 0, width: '88%', height: '78%' }}
+              style={{ top: 40, right: 0, width: '92%', aspectRatio: '16 / 10' }}
             />
           </div>
           <div
