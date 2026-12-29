@@ -1,4 +1,4 @@
-// Mass & Prayer: title torn open over a church photo, Divine Blizz and PrayerBank, three steps, why we link out.
+// Mass & Prayer: title torn open over a church photo, Mass-times apps (Divine Blizz + Catholic Mass Times), Converge, PrayerBank, three steps, why we link out.
 import type { CSSProperties } from 'react';
 import { SplitWords, afterWords } from '@/components/motion/SplitWords';
 import type { Metadata } from 'next';
@@ -6,13 +6,14 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { HalftoneBackdrop } from '@/components/photo/Pieces';
 import { RipBand } from '@/components/photo/RipBand';
+import { ConvergeCard } from '@/components/public/ConvergeCard';
 import { DivineBlissCard } from '@/components/public/DivineBlissCard';
 import { PHOTOS } from '@/lib/photos';
 
 export const metadata: Metadata = {
   title: 'Mass & Prayer',
   description:
-    'Find nearby Catholic Holy Mass timings via Divine Blizz and share prayer intentions on PrayerBank across Ernakulam campuses.',
+    'Find nearby Catholic Holy Mass timings via Divine Blizz (Android) or Catholic Mass Times (iOS), track your spiritual journey on Jesus Youth Converge, and share prayer intentions on PrayerBank.',
 };
 
 export default async function MassAndPrayerPage() {
@@ -56,8 +57,14 @@ export default async function MassAndPrayerPage() {
         />
       </div>
 
-      <section className="mt-12 grid border-t border-[var(--ink)] lg:grid-cols-[1.15fr_1fr]">
+      {/* Mass timings hero band: Divine Blizz (Android) + Catholic Mass Times (iOS) */}
+      <section className="mt-12 border-t border-[var(--ink)]">
         <DivineBlissCard />
+      </section>
+
+      {/* Companion prayer & spiritual journey apps: Jesus Youth Converge + PrayerBank */}
+      <section className="grid border-y border-[var(--border)] lg:grid-cols-2">
+        <ConvergeCard />
         <article className="flex min-w-0 flex-col gap-4 border-t border-[var(--border)] py-10 lg:border-t-0 lg:border-l lg:pl-12">
           <p className="text-[15px] font-bold">
             <span className="text-[var(--red)]">{'//'}</span> {tMass('bankKicker')}

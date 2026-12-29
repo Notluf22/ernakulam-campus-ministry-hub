@@ -21,7 +21,6 @@ export function ContactSheet({ spots, title, note }: { spots: readonly PhotoSpot
                 {i === CIRCLED ? <CircleMark /> : null}
                 <div className={s.clip}><Photo spot={spot} dark /></div>
               </div>
-              <figcaption className={s.num}>{i + 12}A</figcaption>
             </figure>
           ))}
         </div>

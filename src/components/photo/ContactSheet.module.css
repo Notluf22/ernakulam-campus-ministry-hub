@@ -1,12 +1,11 @@
-/* Contact sheet: dark film band, sprocket rows, frame numbers. */
+/* Contact sheet: dark film band, sprocket rows. */
 .sheet { background: var(--film); color: var(--film-ink); padding: clamp(80px, 10vw, 140px) var(--gutter); overflow-x: clip; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .note { margin: 0; color: var(--red-on-film); font-size: 34px; transform: rotate(-3deg); }
 .sprockets { margin: 36px 0 18px; height: 14px; background: repeating-linear-gradient(90deg, var(--photo-empty) 0 14px, transparent 14px 30px); }
 .sheet .sprockets:last-child { margin: 18px 0 0; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 22px 18px; }
-.cell { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+.cell { margin: 0; }
 .frame { position: relative; aspect-ratio: 3 / 2; }
 .clip { position: absolute; inset: 0; overflow: hidden; }
-.num { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--film-muted); }
 .mark { position: absolute; pointer-events: none; z-index: 2; inset: -14px -18px; width: calc(100% + 36px); height: calc(100% + 28px); }

@@ -1,4 +1,4 @@
-// Events: every public stop with search, campus, type and date filters, as a list or a month calendar.
+// Events: every public stop with search, campus and date filters, as a list or a month calendar.
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';

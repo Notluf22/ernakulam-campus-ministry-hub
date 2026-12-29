@@ -1,5 +1,5 @@
 'use client';
-// Public events: view toggle, campus/type/date filters, search, then the list of stops or the month calendar.
+// Public events: view toggle, campus/date filters, search, then the list of stops or the month calendar.
 
 import Link from 'next/link';
 import { useDeferredValue, useMemo, useState } from 'react';
@@ -9,7 +9,6 @@ import { matchesDateRange } from '@/lib/dates';
 import {
   getLocalizedCampusName,
   type Campus,
-  type EventType,
   type EventWithCampus,
 } from '@/lib/types';
 import {
@@ -24,7 +23,6 @@ import { MonthCalendar } from './MonthCalendar';
 
 export type ViewMode = 'list' | 'calendar';
 type DateRangeFilter = 'upcoming' | 'today' | 'week' | 'month' | 'past';
-type TypeFilter = 'all' | Extract<EventType, 'gathering' | 'celebration'>;
 
 interface EventsFeedClientProps {
   events: EventWithCampus[];
@@ -52,7 +50,6 @@ export function EventsFeedClient({
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
   const [selectedCampusId, setSelectedCampusId] = useState<string>('all');
-  const [selectedType, setSelectedType] = useState<TypeFilter>('all');
   const [dateRange, setDateRange] = useState<DateRangeFilter>('upcoming');
 
   const cardLabels: EventCardLabels = useMemo(
@@ -76,9 +73,6 @@ export function EventsFeedClient({
       if (selectedCampusId !== 'all' && ev.campus_id !== selectedCampusId) {
         return false;
       }
-      if (selectedType !== 'all' && ev.event_type !== selectedType) {
-        return false;
-      }
       if (q) {
         const haystack = [
           ev.title_en,
@@ -97,7 +91,7 @@ export function EventsFeedClient({
       }
       return true;
     });
-  }, [events, selectedCampusId, selectedType, deferredSearch]);
+  }, [events, selectedCampusId, deferredSearch]);
 
   const listEvents = useMemo(() => {
     const filtered = baseFilteredEvents.filter((ev) =>
@@ -112,21 +106,13 @@ export function EventsFeedClient({
   const hasActiveFilters =
     search.trim().length > 0 ||
     selectedCampusId !== 'all' ||
-    selectedType !== 'all' ||
     (viewMode === 'list' && dateRange !== 'upcoming');
 
   function resetFilters() {
     setSearch('');
     setSelectedCampusId('all');
-    setSelectedType('all');
     setDateRange('upcoming');
   }
-
-  const typeOptions: Array<{ id: TypeFilter; label: string }> = [
-    { id: 'all', label: tEvents('allTypes') },
-    { id: 'celebration', label: tEvents('typeCelebration') },
-    { id: 'gathering', label: tEvents('typeGathering') },
-  ];
 
   const dateRangeOptions: Array<{ id: DateRangeFilter; label: string }> = [
     { id: 'upcoming', label: tEvents('upcoming') },
@@ -158,7 +144,7 @@ export function EventsFeedClient({
         </Link>
       )}
 
-      {/* Toolbar: search, campus and view on one ruled line; type and date chips beneath. */}
+      {/* Toolbar: search, campus and view on one ruled line; date chips beneath. */}
       <section aria-label={tCommon('filter')}>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-[var(--ink)]">
           <label className="-mb-px flex min-w-0 flex-[1_1_320px] items-center gap-3 border-b-2 border-transparent transition-colors focus-within:border-[var(--red)]">
@@ -229,19 +215,28 @@ export function EventsFeedClient({
           </div>
         </div>
 
-        <div className="flex flex-col gap-1 border-b border-[var(--border)] py-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-5" role="group" aria-label={tEvents('allTypes')}>
-            {typeOptions.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                aria-pressed={selectedType === opt.id}
-                onClick={() => setSelectedType(opt.id)}
-                className="chip"
+        {(viewMode === 'list' || hasActiveFilters) && (
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-[var(--border)] py-2">
+            {viewMode === 'list' && (
+              <div
+                className="-mx-1 flex items-center gap-x-5 overflow-x-auto px-1"
+                role="group"
+                aria-label={tEvents('when')}
               >
-                {opt.label}
-              </button>
-            ))}
+                {dateRangeOptions.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={dateRange === opt.id}
+                    onClick={() => setDateRange(opt.id)}
+                    className="chip shrink-0"
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {hasActiveFilters && (
               <button
                 type="button"
@@ -253,27 +248,7 @@ export function EventsFeedClient({
               </button>
             )}
           </div>
-
-          {viewMode === 'list' && (
-            <div
-              className="-mx-1 flex items-center gap-x-4 overflow-x-auto px-1"
-              role="group"
-              aria-label={tEvents('when')}
-            >
-              {dateRangeOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={dateRange === opt.id}
-                  onClick={() => setDateRange(opt.id)}
-                  className="chip shrink-0"
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        )}
       </section>
 
       {/* Main Gallery Grid or Month Calendar */}

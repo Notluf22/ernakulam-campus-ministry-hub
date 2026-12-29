@@ -10,11 +10,28 @@ import {
 export const DEFAULT_DIVINE_BLISS_PACKAGE = 'com.dmf.radiomercy.missionis';
 export const DEFAULT_DIVINE_BLISS_PLAY_URL =
   'https://play.google.com/store/apps/details?id=com.dmf.radiomercy.missionis&pcampaignid=web_share';
+export const DEFAULT_DIVINE_BLISS_APPSTORE_URL =
+  'https://apps.apple.com/in/app/catholic-mass-times/id789923520';
+
+export const DEFAULT_CONVERGE_PACKAGE = 'org.jesusyouth.jyevents';
+export const DEFAULT_CONVERGE_PLAY_URL =
+  'https://play.google.com/store/apps/details?id=org.jesusyouth.jyevents';
+export const DEFAULT_CONVERGE_APPSTORE_URL =
+  'https://apps.apple.com/in/app/converge/id6738051981';
+export const DEFAULT_CONVERGE_WEB_URL = 'https://jyconverge.com';
 
 export interface DivineBlissLinks {
   androidPackage: string;
   playStoreUrl: string;
-  appStoreUrl: string | null;
+  appStoreUrl: string;
+  androidIntentUrl: string;
+}
+
+export interface ConvergeLinks {
+  androidPackage: string;
+  playStoreUrl: string;
+  appStoreUrl: string;
+  webUrl: string;
   androidIntentUrl: string;
 }
 
@@ -26,7 +43,8 @@ export function getDivineBlissLinks(): DivineBlissLinks {
     process.env.NEXT_PUBLIC_DIVINE_BLISS_PLAY_URL?.trim() ||
     DEFAULT_DIVINE_BLISS_PLAY_URL;
   const appStoreUrl =
-    process.env.NEXT_PUBLIC_DIVINE_BLISS_APPSTORE_URL?.trim() || null;
+    process.env.NEXT_PUBLIC_DIVINE_BLISS_APPSTORE_URL?.trim() ||
+    DEFAULT_DIVINE_BLISS_APPSTORE_URL;
 
   const fallbackEncoded = encodeURIComponent(playStoreUrl);
   const androidIntentUrl = `intent://open#Intent;package=${androidPackage};S.browser_fallback_url=${fallbackEncoded};end`;
@@ -40,7 +58,8 @@ export function getDivineBlissLinks(): DivineBlissLinks {
 }
 
 /**
- * Picks the best Divine Blizz launch URL for the current browser userAgent.
+ * Picks the best Mass-times app URL for the current browser userAgent:
+ * Divine Blizz on Android, Catholic Mass Times on iOS.
  */
 export function resolveDivineBlissUrl(userAgent = ''): string {
   const links = getDivineBlissLinks();
@@ -48,10 +67,43 @@ export function resolveDivineBlissUrl(userAgent = ''): string {
   if (ua.includes('android')) {
     return links.androidIntentUrl;
   }
-  if ((ua.includes('iphone') || ua.includes('ipad') || ua.includes('ipod')) && links.appStoreUrl) {
+  if (ua.includes('iphone') || ua.includes('ipad') || ua.includes('ipod')) {
     return links.appStoreUrl;
   }
   return links.playStoreUrl;
+}
+
+export function getConvergeLinks(): ConvergeLinks {
+  const androidPackage = DEFAULT_CONVERGE_PACKAGE;
+  const playStoreUrl = DEFAULT_CONVERGE_PLAY_URL;
+  const appStoreUrl = DEFAULT_CONVERGE_APPSTORE_URL;
+  const webUrl = DEFAULT_CONVERGE_WEB_URL;
+
+  const fallbackEncoded = encodeURIComponent(playStoreUrl);
+  const androidIntentUrl = `intent://open#Intent;package=${androidPackage};S.browser_fallback_url=${fallbackEncoded};end`;
+
+  return {
+    androidPackage,
+    playStoreUrl,
+    appStoreUrl,
+    webUrl,
+    androidIntentUrl,
+  };
+}
+
+/**
+ * Picks the best Jesus Youth Converge launch URL for the current browser userAgent.
+ */
+export function resolveConvergeUrl(userAgent = ''): string {
+  const links = getConvergeLinks();
+  const ua = userAgent.toLowerCase();
+  if (ua.includes('android')) {
+    return links.androidIntentUrl;
+  }
+  if (ua.includes('iphone') || ua.includes('ipad') || ua.includes('ipod')) {
+    return links.appStoreUrl;
+  }
+  return links.webUrl;
 }
 
 /**

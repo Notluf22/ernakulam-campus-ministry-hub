@@ -1,5 +1,5 @@
 'use client';
-// Divine Blizz: opens the app on Android, otherwise the right store listing.
+// Mass timings: opens Divine Blizz on Android, Catholic Mass Times on iOS, and shows both clearly on desktop.
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -20,7 +20,7 @@ export function DivineBlissCard() {
   const tMass = useTranslations('mass');
   const links = getDivineBlissLinks();
 
-  // Safe SSR default (Play Store URL); upgraded on client to Android intent:// or iOS App Store URL
+  // Safe SSR default (desktop view showing both stores); upgraded on client for Android/iOS
   const [platform, setPlatform] = useState<Platform>('desktop');
   const [primaryUrl, setPrimaryUrl] = useState<string>(links.playStoreUrl);
 
@@ -33,35 +33,70 @@ export function DivineBlissCard() {
   const isAndroidIntent = primaryUrl.startsWith('intent://');
 
   return (
-    <article className="flex min-w-0 flex-col gap-4 py-10 lg:pr-12">
+    <article className="flex min-w-0 flex-col gap-4 py-10">
       <p className="text-[15px] font-bold">
-        <span className="text-[var(--red)]">{'//'}</span> Divine Blizz
+        <span className="text-[var(--red)]">{'//'}</span> {tMass('massAppsKicker')}
       </p>
       <h2 className="display text-[clamp(44px,4.8vw,72px)]">{tMass('heroTitle')}</h2>
-      <p className="max-w-[46ch] text-[17px] leading-relaxed text-[var(--muted)]">
+      <p className="max-w-[58ch] text-[17px] leading-relaxed text-[var(--muted)]">
         {tMass('heroSubtitle')}
       </p>
-      <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a
-          href={primaryUrl}
-          target={isAndroidIntent ? undefined : '_blank'}
-          rel={isAndroidIntent ? undefined : 'noopener noreferrer'}
-          className="btn"
-        >
-          {tMass('openDivineBliss')}
-          <span aria-hidden="true">↗</span>
-        </a>
-        {(platform === 'desktop' || platform === 'android') && (
+
+      {platform === 'android' ? (
+        <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={primaryUrl}
+            target={isAndroidIntent ? undefined : '_blank'}
+            rel={isAndroidIntent ? undefined : 'noopener noreferrer'}
+            className="btn"
+          >
+            {tMass('openDivineBliss')}
+            <span aria-hidden="true">↗</span>
+          </a>
           <a href={links.playStoreUrl} target="_blank" rel="noopener noreferrer" className="link">
             {tMass('getOnPlayStore')}
           </a>
-        )}
-        {links.appStoreUrl && (platform === 'desktop' || platform === 'ios') && (
           <a href={links.appStoreUrl} target="_blank" rel="noopener noreferrer" className="link">
-            {tMass('getOnAppStore')}
+            {tMass('catholicMassTimesIosShort')}
           </a>
-        )}
-      </div>
+        </div>
+      ) : platform === 'ios' ? (
+        <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={links.appStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+          >
+            {tMass('openCatholicMassTimes')}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href={links.playStoreUrl} target="_blank" rel="noopener noreferrer" className="link">
+            {tMass('divineBlissAndroidShort')}
+          </a>
+        </div>
+      ) : (
+        <div className="mt-2 flex flex-wrap items-center gap-4">
+          <a
+            href={links.playStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+          >
+            {tMass('divineBlissAndroid')}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={links.appStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ghost"
+          >
+            {tMass('catholicMassTimesIos')}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      )}
     </article>
   );
 }
