@@ -162,6 +162,20 @@ export const campusUpsertSchema = z.object({
   maps_url: optionalUrlSchema,
   category: campusCategorySchema.default('core_team_campus'),
   contact_person: optionalText(120),
+  welcome_note: optionalText(500),
+  whatsapp_group_url: z
+    .string()
+    .trim()
+    .max(300)
+    .refine(
+      (val) =>
+        val === '' ||
+        /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]+\/?(\?.*)?$/.test(val),
+      'Enter a valid WhatsApp group invite link (https://chat.whatsapp.com/...)',
+    )
+    .transform((val) => (val === '' ? null : val))
+    .nullable()
+    .optional(),
   gathering_day: optionalText(30),
   gathering_time: z
     .string()

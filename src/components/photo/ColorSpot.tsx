@@ -4,7 +4,19 @@
 import { useRef, type PointerEvent } from 'react';
 import s from './photo.module.css';
 
-export function ColorSpot({ src, alt, loading }: { src: string; alt: string; loading: 'eager' | 'lazy' }) {
+export function ColorSpot({
+  src,
+  alt,
+  loading,
+  fetchPriority,
+  sizes,
+}: {
+  src: string;
+  alt: string;
+  loading: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  sizes?: string;
+}) {
   const layer = useRef<HTMLImageElement>(null);
 
   const follow = (e: PointerEvent<HTMLDivElement>) => {
@@ -18,9 +30,25 @@ export function ColorSpot({ src, alt, loading }: { src: string; alt: string; loa
   return (
     <div className={s.spot} onPointerEnter={follow} onPointerMove={follow}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.img} src={src} alt={alt} loading={loading} decoding="async" />
+      <img
+        className={s.img}
+        src={src}
+        alt={alt}
+        loading={loading}
+        decoding="async"
+        fetchPriority={fetchPriority}
+        sizes={sizes}
+      />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={layer} className={`${s.imgColor} ${s.spotColor}`} src={src} alt="" loading={loading} decoding="async" />
+      <img
+        ref={layer}
+        className={`${s.imgColor} ${s.spotColor}`}
+        src={src}
+        alt=""
+        loading={loading}
+        decoding="async"
+        sizes={sizes}
+      />
     </div>
   );
 }

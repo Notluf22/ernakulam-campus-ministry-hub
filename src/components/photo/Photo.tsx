@@ -9,13 +9,22 @@ type Props = {
   spot: PhotoSpot;
   dark?: boolean;
   priority?: boolean;
+  /** Responsive sizes hint for mobile 4G bandwidth efficiency. */
+  sizes?: string;
   /** Always in colour. */
   color?: boolean;
   /** Always black and white: for photos behind text or under a tint. */
   still?: boolean;
 };
 
-export function Photo({ spot, dark = false, priority = false, color = false, still = false }: Props) {
+export function Photo({
+  spot,
+  dark = false,
+  priority = false,
+  sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
+  color = false,
+  still = false,
+}: Props) {
   if (!spot.src) {
     return (
       <div className={`${s.empty} ${dark ? s.emptyDark : ''}`} role="img" aria-label={spot.alt}>
@@ -24,7 +33,18 @@ export function Photo({ spot, dark = false, priority = false, color = false, sti
     );
   }
   const loading = priority ? 'eager' : 'lazy';
-  if (!color && !still) return <ColorSpot src={spot.src} alt={spot.alt} loading={loading} />;
+  const fetchPriority = priority ? 'high' : undefined;
+  if (!color && !still) {
+    return (
+      <ColorSpot
+        src={spot.src}
+        alt={spot.alt}
+        loading={loading}
+        fetchPriority={fetchPriority}
+        sizes={sizes}
+      />
+    );
+  }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -33,6 +53,8 @@ export function Photo({ spot, dark = false, priority = false, color = false, sti
       alt={spot.alt}
       loading={loading}
       decoding="async"
+      fetchPriority={fetchPriority}
+      sizes={sizes}
     />
   );
 }

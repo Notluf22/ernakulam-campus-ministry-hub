@@ -2,7 +2,7 @@
 // Public events: view toggle, campus/date filters, search, then the list of stops or the month calendar.
 
 import Link from 'next/link';
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@/i18n/locale';
 import { matchesDateRange } from '@/lib/dates';
@@ -20,6 +20,7 @@ import {
 } from '@/components/Icons';
 import { EventCard, type EventCardLabels } from './EventCard';
 import { MonthCalendar } from './MonthCalendar';
+import { getPinnedCampusCode, subscribePinnedCampus } from './pinned-campus';
 
 export type ViewMode = 'list' | 'calendar';
 type DateRangeFilter = 'upcoming' | 'today' | 'week' | 'month' | 'past';
@@ -44,6 +45,7 @@ export function EventsFeedClient({
 }: EventsFeedClientProps) {
   const tCommon = useTranslations('common');
   const tEvents = useTranslations('events');
+  const tCampuses = useTranslations('campuses');
   const tMe = useTranslations('me');
 
   const [viewMode, setViewMode] = useState<ViewMode>(initialView);
@@ -51,6 +53,29 @@ export function EventsFeedClient({
   const deferredSearch = useDeferredValue(search);
   const [selectedCampusId, setSelectedCampusId] = useState<string>('all');
   const [dateRange, setDateRange] = useState<DateRangeFilter>('upcoming');
+  const [pinnedCode, setPinnedCode] = useState<string | null>(null);
+
+  // Sync pinned campus from localStorage & apply optional ?campus=CODE query param on mount
+  useEffect(() => {
+    setPinnedCode(getPinnedCampusCode());
+    const params = new URLSearchParams(window.location.search);
+    const campusParam = params.get('campus')?.trim().toLowerCase();
+    if (campusParam) {
+      const matched = campuses.find(
+        (c) => c.code.toLowerCase() === campusParam || c.id.toLowerCase() === campusParam,
+      );
+      if (matched) {
+        setSelectedCampusId(matched.id);
+      }
+    }
+    return subscribePinnedCampus((next) => setPinnedCode(next));
+  }, [campuses]);
+
+  const pinnedCampus = useMemo(() => {
+    if (!pinnedCode) return null;
+    const lowered = pinnedCode.toLowerCase();
+    return campuses.find((c) => c.code.toLowerCase() === lowered) ?? null;
+  }, [campuses, pinnedCode]);
 
   const cardLabels: EventCardLabels = useMemo(
     () => ({
@@ -215,27 +240,47 @@ export function EventsFeedClient({
           </div>
         </div>
 
-        {(viewMode === 'list' || hasActiveFilters) && (
+        {(viewMode === 'list' || hasActiveFilters || pinnedCampus) && (
           <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-[var(--border)] py-2">
-            {viewMode === 'list' && (
-              <div
-                className="-mx-1 flex items-center gap-x-5 overflow-x-auto px-1"
-                role="group"
-                aria-label={tEvents('when')}
-              >
-                {dateRangeOptions.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={dateRange === opt.id}
-                    onClick={() => setDateRange(opt.id)}
-                    className="chip shrink-0"
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="-mx-1 flex items-center gap-x-5 overflow-x-auto px-1">
+              {pinnedCampus && (
+                <button
+                  type="button"
+                  aria-pressed={selectedCampusId === pinnedCampus.id}
+                  onClick={() =>
+                    setSelectedCampusId((cur) =>
+                      cur === pinnedCampus.id ? 'all' : pinnedCampus.id,
+                    )
+                  }
+                  className="chip shrink-0"
+                >
+                  <span className="text-[var(--red)]">{'//'}</span>
+                  <span>
+                    {tCampuses('myCampusFilter')} ({pinnedCampus.short_name})
+                  </span>
+                </button>
+              )}
+
+              {viewMode === 'list' && (
+                <div
+                  className="flex items-center gap-x-5"
+                  role="group"
+                  aria-label={tEvents('when')}
+                >
+                  {dateRangeOptions.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={dateRange === opt.id}
+                      onClick={() => setDateRange(opt.id)}
+                      className="chip shrink-0"
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {hasActiveFilters && (
               <button

@@ -1,8 +1,8 @@
 /* The rip: paper pieces with torn edges cast shadows onto the photo between them. */
-.band { position: relative; overflow: hidden; background: var(--film); }
+.band { position: relative; height: var(--rip-h); overflow: hidden; background: var(--film); }
 .piece { position: absolute; left: 0; right: 0; pointer-events: none; }
-.topPiece { top: 0; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
-.bottomPiece { bottom: 0; filter: drop-shadow(0 -8px 10px rgba(0, 0, 0, 0.35)); }
+.topPiece { top: 0; height: var(--rip-top); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
+.bottomPiece { bottom: 0; height: var(--rip-bottom); filter: drop-shadow(0 -8px 10px rgba(0, 0, 0, 0.35)); }
 /* The pieces start --close px toward the middle; this spare paper covers the gap that leaves at the outer edges. */
 .topPiece::before, .bottomPiece::after {
   content: ''; position: absolute; left: 0; right: 0; height: calc(var(--close) + 2px); background: var(--paper);
@@ -12,8 +12,17 @@
 .paper { position: absolute; inset: 0; background: var(--paper); padding: 56px var(--gutter) 0; display: flex; align-items: flex-start; }
 .paperBottom { padding: 0 var(--gutter) 48px; align-items: flex-end; }
 .content { width: 100%; max-width: var(--max); margin: 0 auto; pointer-events: auto; }
-.note { position: absolute; right: clamp(20px, 6vw, 96px); transform: rotate(-4deg); }
+.note { position: absolute; top: var(--rip-top); right: clamp(20px, 6vw, 96px); transform: rotate(-4deg); }
 .photoLayer { position: absolute; inset: 0; }
+
+@media (max-width: 639px) {
+  .band { height: var(--rip-h-m); --close: var(--close-m); }
+  .topPiece { height: var(--rip-top-m); }
+  .bottomPiece { height: var(--rip-bottom-m); }
+  .note { top: var(--rip-top-m); }
+  .paper { padding: 28px var(--gutter) 0; }
+  .paperBottom { padding: 0 var(--gutter) 24px; }
+}
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

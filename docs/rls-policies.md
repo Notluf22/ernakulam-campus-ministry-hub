@@ -49,6 +49,8 @@ Every table in the `public` schema has `ALTER TABLE ... ENABLE ROW LEVEL SECURIT
 | `campuses_admin_update` | `UPDATE` | `authenticated` | `USING/WITH CHECK ((select public.is_admin()))` |
 | `campuses_admin_delete` | `DELETE` | `authenticated` | `USING ((select public.is_admin()))` |
 
+> **Public Fresher Welcome Columns (`0008_campus_welcome_info.sql`):** `welcome_note` (max 500 chars via `campuses_welcome_note_length_check`) and `whatsapp_group_url` (strictly `https://chat.whatsapp.com/...` via `campuses_whatsapp_group_url_check`, blocking `wa.me` or personal phone URLs) live on `public.campuses` so freshers can see public welcome info and join fellowship groups without exposing any personal phone numbers. Writes remain admin-only via `campuses_admin_insert` / `campuses_admin_update`.
+
 ### 3.2 `public.profiles`
 
 | Policy Name | Command | Roles | Rule (`USING` / `WITH CHECK`) |
@@ -158,7 +160,7 @@ Splits sensitive campus-level ministry details away from the public `public.camp
 | `campus_internal_details_admin_delete` | `DELETE` | `authenticated` | `USING ((select public.is_admin()))` |
 
 **How Student Contact Phone Numbers & Core Meeting Times Stay Private:**
-1. **Column Separation:** `public.campuses` only stores public-safe fields (`name_en`, `name_ml`, `short_name`, `category`, `area`, `maps_url`, `gathering_day`, `gathering_time`, and public-safe first/display name `contact_person`). Migration `0006` moves legacy `campuses.core_meeting_day` values into `campus_internal_details` and clears `campuses.core_meeting_day = NULL`.
+1. **Column Separation:** `public.campuses` only stores public-safe fields (`name_en`, `name_ml`, `short_name`, `category`, `area`, `maps_url`, `gathering_day`, `gathering_time`, public-safe display name `contact_person`, `welcome_note`, and group-only `whatsapp_group_url`). Migration `0006` moves legacy `campuses.core_meeting_day` values into `campus_internal_details` and clears `campuses.core_meeting_day = NULL`.
 2. **Postgres RLS Isolation:** `contact_phone`, `core_meeting_day`, `core_meeting_time`, and `cct_responsible` live exclusively in `public.campus_internal_details`, where `SELECT` requires `(select public.is_active_team_member())` (active `core_team`, `coordinator`, or `admin`). Direct PostgREST queries from `anon` or `unassigned` JWTs return **zero rows**.
 3. **Admin-Only Mutation:** Only active `admin` profiles (`(select public.is_admin())`) can insert, update, or delete rows in `public.campus_internal_details`.
 

@@ -722,6 +722,8 @@ export async function upsertCampusAction(
       contact_person: input.contact_person,
       gathering_day: input.gathering_day,
       gathering_time: input.gathering_time,
+      welcome_note: input.welcome_note,
+      whatsapp_group_url: input.whatsapp_group_url,
       core_meeting_day: input.core_meeting_day,
       core_meeting_time: input.core_meeting_time,
       contact_phone: input.contact_phone,
@@ -745,6 +747,7 @@ export async function upsertCampusAction(
     revalidatePath('/', 'layout');
     revalidatePath('/');
     revalidatePath('/campuses');
+    revalidatePath(`/campuses/${campus.code}`);
     revalidatePath(`/campuses/${campus.code.toLowerCase()}`);
     revalidatePath('/admin');
     revalidatePath('/coordinator');

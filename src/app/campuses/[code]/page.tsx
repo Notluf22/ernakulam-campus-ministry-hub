@@ -18,6 +18,7 @@ import {
 import { LockIcon, MapPinIcon, PhoneIcon } from '@/components/Icons';
 import { buildPhoneLinks } from '@/components/public/CampusCard';
 import { EventCard, type EventCardLabels } from '@/components/public/EventCard';
+import { PinCampusButton } from '@/components/public/PinCampusButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -116,6 +117,16 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
   const cctResponsible = isTeamMember ? campus.cct_responsible?.trim() || null : null;
   const privatePhone = isTeamMember ? campus.contact_phone?.trim() || null : null;
   const phoneLinks = isTeamMember ? buildPhoneLinks(privatePhone) : null;
+
+  // Fresher welcome note (strictly public-safe: never includes private phone numbers)
+  const welcomeBody = campus.welcome_note?.trim()
+    ? campus.welcome_note.trim()
+    : gatheringSchedule && campus.contact_person?.trim()
+      ? tCampuses('firstTimeDefaultWithContact', { name: campus.contact_person.trim() })
+      : gatheringSchedule
+        ? tCampuses('firstTimeDefault')
+        : tCampuses('firstTimeNoSchedule');
+  const whatsappGroupUrl = campus.whatsapp_group_url?.trim() || null;
 
   const cardLabels: EventCardLabels = {
     typeGathering: tEvents('typeGathering'),
@@ -228,6 +239,8 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
             </dl>
 
             <div className="flex flex-col gap-2.5">
+              <PinCampusButton campusCode={campus.code} />
+
               {campus.maps_url && (
                 <a
                   href={campus.maps_url}
@@ -269,6 +282,54 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
               )}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Fresher-Friendly "First time joining?" Welcome Card */}
+      <section
+        aria-labelledby="first-time-heading"
+        className="border border-[var(--ink)] bg-[var(--surface)] p-6 sm:p-8"
+      >
+        <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div className="space-y-3">
+            <h2
+              id="first-time-heading"
+              className="text-[15px] font-bold text-[var(--ink)]"
+            >
+              <span className="text-[var(--red)]">{'//'}</span> {tCampuses('firstTimeHeading')}
+            </h2>
+            <p className="max-w-[56ch] whitespace-pre-line text-[17px] leading-relaxed text-[var(--ink)]">
+              {welcomeBody}
+            </p>
+          </div>
+
+          {(whatsappGroupUrl || campus.maps_url) && (
+            <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+              {whatsappGroupUrl && (
+                <a
+                  href={whatsappGroupUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                >
+                  <span>{tCampuses('joinWhatsappGroup')}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {campus.maps_url && (
+                <a
+                  href={campus.maps_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={whatsappGroupUrl ? 'btn btn-ghost' : 'btn'}
+                >
+                  <MapPinIcon className="h-4 w-4 shrink-0" />
+                  <span>{tCommon('openMaps')}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </section>
 

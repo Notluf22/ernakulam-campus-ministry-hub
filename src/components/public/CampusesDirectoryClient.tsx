@@ -1,12 +1,18 @@
 'use client';
 // Campus directory: tier tabs, area/CCT filters, search, then campuses grouped by tier.
 
-import { useDeferredValue, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@/i18n/locale';
 import type { Campus, CampusCategory } from '@/lib/types';
 import { LockIcon, SearchIcon, XIcon } from '@/components/Icons';
 import { CampusCard, type CampusCardLabels } from './CampusCard';
+import {
+  getPinnedCampusCode,
+  setPinnedCampusCode,
+  subscribePinnedCampus,
+} from './pinned-campus';
 
 type TierFilter = 'all' | CampusCategory;
 
@@ -39,6 +45,18 @@ export function CampusesDirectoryClient({
   const [selectedCct, setSelectedCct] = useState<string>('all');
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
+  const [pinnedCode, setPinnedCode] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPinnedCode(getPinnedCampusCode());
+    return subscribePinnedCampus((next) => setPinnedCode(next));
+  }, []);
+
+  const pinnedCampus = useMemo(() => {
+    if (!pinnedCode) return null;
+    const lowered = pinnedCode.toLowerCase();
+    return campuses.find((c) => c.code.toLowerCase() === lowered) ?? null;
+  }, [campuses, pinnedCode]);
 
   const tierCounts = useMemo(() => {
     let core = 0;
@@ -149,8 +167,39 @@ export function CampusesDirectoryClient({
   const showGroupedSections =
     selectedTier === 'all' && coreCampuses.length > 0 && jyPresenceCampuses.length > 0;
 
+  const pinnedTagLabel = tCampuses('pinnedTag');
+
   return (
     <div className="space-y-8">
+      {/* Pinned Campus Quick-Jump Strip */}
+      {pinnedCampus && (
+        <div className="flex flex-wrap items-center justify-between gap-4 border border-[var(--ink)] bg-[var(--surface)] px-5 py-4">
+          <div className="min-w-0 space-y-0.5">
+            <p className="text-xs font-bold text-[var(--ink)]">
+              <span className="text-[var(--red)]">{'//'}</span> {pinnedTagLabel}
+            </p>
+            <p className="truncate text-base font-semibold text-[var(--ink)]">
+              {pinnedCampus.short_name} — {pinnedCampus.name_en}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href={`/campuses/${encodeURIComponent(pinnedCampus.code.toLowerCase())}`}
+              className="btn"
+            >
+              {pinnedCampus.short_name} <span aria-hidden="true">→</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setPinnedCampusCode(null)}
+              className="min-h-[40px] text-xs font-semibold text-[var(--muted)] hover:text-[var(--red)]"
+            >
+              {tCampuses('unpinCampus')}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Control Bar */}
       <section className="space-y-4">
         {/* Tier Filter Pills */}
@@ -305,6 +354,8 @@ export function CampusesDirectoryClient({
                   upcomingCount={upcomingCounts[campus.id] ?? 0}
                   showTeamDetails={isTeamMember}
                   labels={cardLabels}
+                  isPinned={pinnedCampus?.id === campus.id}
+                  pinnedTagLabel={pinnedTagLabel}
                 />
               ))}
             </div>
@@ -327,6 +378,8 @@ export function CampusesDirectoryClient({
                   upcomingCount={upcomingCounts[campus.id] ?? 0}
                   showTeamDetails={isTeamMember}
                   labels={cardLabels}
+                  isPinned={pinnedCampus?.id === campus.id}
+                  pinnedTagLabel={pinnedTagLabel}
                 />
               ))}
             </div>
@@ -341,6 +394,8 @@ export function CampusesDirectoryClient({
               upcomingCount={upcomingCounts[campus.id] ?? 0}
               showTeamDetails={isTeamMember}
               labels={cardLabels}
+              isPinned={pinnedCampus?.id === campus.id}
+              pinnedTagLabel={pinnedTagLabel}
             />
           ))}
         </div>

@@ -87,7 +87,11 @@
     "nextStop": "Next stop",
     "thenAfter": "Then after that",
     "allEvents": "See every stop",
-    "seeCalendar": "Open the calendar"
+    "seeCalendar": "Open the calendar",
+    "tapPhotoHint": "Tap any photo to view in colour",
+    "closePhoto": "Close photo",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   },
   "nav": {
     "events": "Events",
@@ -228,7 +232,27 @@
       "2": "St. Teresa's, Mondays"
     },
     "emptyTitle": "Hmm, no campus by that name.",
-    "emptyBody": "Try the short name, like MEC or CUSAT, or clear the filters."
+    "emptyBody": "Try the short name, like MEC or CUSAT, or clear the filters.",
+    "pinPrompt": "Which college are you from?",
+    "pinPromptSub": "Pin your campus to see your weekly gathering right here.",
+    "pinSelectPlaceholder": "Choose your campus...",
+    "pinButton": "Pin campus",
+    "pinnedTag": "Your Campus",
+    "pinThisCampus": "Pin as my campus",
+    "pinnedAsMine": "Pinned · My campus",
+    "changeCampus": "Change",
+    "unpinCampus": "Unpin",
+    "myCampusEvents": "Campus events",
+    "myCampusFilter": "My campus",
+    "firstTimeHeading": "First time joining?",
+    "firstTimeDefault": "Drop in at our regular weekly gathering — no sign-up needed, everyone is welcome.",
+    "firstTimeDefaultWithContact": "Drop in at our regular weekly gathering — no sign-up needed. Ask for {name} when you arrive.",
+    "firstTimeNoSchedule": "This campus has an active Jesus Youth presence. Reach out or visit a nearby Ernakulam gathering anytime.",
+    "joinWhatsappGroup": "Join campus WhatsApp group",
+    "welcomeNoteLabel": "Fresher welcome note (public, optional)",
+    "welcomeNotePlaceholder": "e.g. Meet us outside the main chapel right after 4th hour — freshers are always welcome!",
+    "whatsappGroupUrlLabel": "Campus WhatsApp group invite link (public, optional)",
+    "whatsappGroupUrlPlaceholder": "https://chat.whatsapp.com/..."
   },
   "me": {
     "title": "My Portal",

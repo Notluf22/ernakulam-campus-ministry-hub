@@ -40,12 +40,16 @@ export function CampusCard({
   upcomingCount,
   showTeamDetails,
   labels,
+  isPinned = false,
+  pinnedTagLabel,
 }: {
   campus: Campus;
   locale?: Locale;
   upcomingCount: number;
   showTeamDetails: boolean;
   labels: CampusCardLabels;
+  isPinned?: boolean;
+  pinnedTagLabel?: string;
 }) {
   const campusName = getLocalizedCampusName(campus, 'en');
   const gatheringDay = formatWeekdayName(campus.gathering_day, 'en');
@@ -77,7 +81,11 @@ export function CampusCard({
   const detailHref = `/campuses/${encodeURIComponent(campus.code.toLowerCase())}`;
 
   return (
-    <article className="cv-card group flex flex-col justify-between overflow-hidden border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--ink)]">
+    <article
+      className={`cv-card group flex flex-col justify-between overflow-hidden border bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--ink)] ${
+        isPinned ? 'border-[var(--ink)]' : 'border-[var(--border)]'
+      }`}
+    >
       <Link href={detailHref} className="block flex-1 p-5 sm:p-6">
         {/* Top Row: Bold Campus Code + Tier Pill + Area + Circular Arrow */}
         <div className="flex items-start justify-between gap-3">
@@ -86,6 +94,11 @@ export function CampusCard({
               <span className="display text-[40px]">
                 {campus.short_name}
               </span>
+              {isPinned && pinnedTagLabel && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--red)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  {pinnedTagLabel}
+                </span>
+              )}
               <span
                 className={`inline-flex items-center gap-1 text-[13px] font-bold ${
                   isCoreTeamCampus ? 'text-[var(--ink)]' : 'text-[var(--muted)]'

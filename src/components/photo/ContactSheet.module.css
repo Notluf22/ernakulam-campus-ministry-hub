@@ -1,11 +1,132 @@
-/* Contact sheet: dark film band, sprocket rows. */
+/* Contact sheet: dark film band, sprocket rows, tap-to-colour Paper & Ink lightbox. */
 .sheet { background: var(--film); color: var(--film-ink); padding: clamp(80px, 10vw, 140px) var(--gutter); overflow-x: clip; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .note { margin: 0; color: var(--red-on-film); font-size: 34px; transform: rotate(-3deg); }
 .sprockets { margin: 36px 0 18px; height: 14px; background: repeating-linear-gradient(90deg, var(--photo-empty) 0 14px, transparent 14px 30px); }
 .sheet .sprockets:last-child { margin: 18px 0 0; }
+.tapHint { display: none; margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--film-muted); }
+@media (hover: none), (max-width: 767px) {
+  .tapHint { display: block; }
+}
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
 .cell { margin: 0; }
-.frame { position: relative; aspect-ratio: 3 / 2; }
+.frameBtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  aspect-ratio: 3 / 2;
+  cursor: zoom-in;
+  text-align: left;
+  transition: transform 0.25s var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.frameBtn:focus-visible { outline: 2px solid var(--red-on-film); outline-offset: 4px; }
+.frameBtn:active { transform: scale(0.985); }
 .clip { position: absolute; inset: 0; overflow: hidden; }
 .mark { position: absolute; pointer-events: none; z-index: 2; inset: -14px -18px; width: calc(100% + 36px); height: calc(100% + 28px); }
+
+/* Paper & Ink Full-Colour Lightbox */
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 32px);
+  background: rgba(15, 14, 13, 0.92);
+  backdrop-filter: blur(6px);
+}
+.lightboxPanel {
+  width: 100%;
+  max-width: 1040px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--film-ink);
+}
+.lightboxTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lightboxCounter {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--film-muted);
+}
+.lightboxStage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d0c0b;
+  overflow: hidden;
+}
+.lightboxImg {
+  display: block;
+  max-width: 100%;
+  max-height: 68dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.lightboxEmpty {
+  padding: 64px 24px;
+  font-weight: 700;
+  color: var(--film-muted);
+}
+.lightboxFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lightboxLabel {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--film-ink);
+}
+.lightboxAlt {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--film-muted);
+}
+.lightboxNav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.lightboxIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--film-ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.lightboxIconBtn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+.lightboxIconBtn:focus-visible {
+  outline: 2px solid var(--red-on-film);
+  outline-offset: 2px;
+}

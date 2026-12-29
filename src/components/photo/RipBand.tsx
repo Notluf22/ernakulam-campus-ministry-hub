@@ -14,30 +14,65 @@ type Props = {
   height?: number;
   topHeight?: number;
   bottomHeight?: number;
+  mobileHeight?: number;
+  mobileTopHeight?: number;
+  mobileBottomHeight?: number;
   note?: React.ReactNode;
   seed?: number;
 };
 
-export function RipBand({ spot, top, bottom, label, height = 720, topHeight = 300, bottomHeight = 290, note, seed = 3 }: Props) {
-  // How far each piece starts toward the middle: enough to nearly close the gap.
+export function RipBand({
+  spot,
+  top,
+  bottom,
+  label,
+  height = 720,
+  topHeight = 300,
+  bottomHeight = 290,
+  mobileHeight,
+  mobileTopHeight,
+  mobileBottomHeight,
+  note,
+  seed = 3,
+}: Props) {
+  // Desktop tear geometry
   const close = Math.max(0, (height - topHeight - bottomHeight) / 2 - 8);
+
+  // Tighter mobile geometry (<640px) so visitors reach the content below much faster
+  const mHeight = mobileHeight ?? Math.min(height, 420);
+  const scale = height > 0 ? mHeight / height : 1;
+  const mTop = mobileTopHeight ?? Math.round(topHeight * scale);
+  const mBottom = mobileBottomHeight ?? Math.round(bottomHeight * scale);
+  const mClose = Math.max(0, (mHeight - mTop - mBottom) / 2 - 6);
+
+  const vars = {
+    "--rip-h": `${height}px`,
+    "--rip-top": `${topHeight}px`,
+    "--rip-bottom": `${bottomHeight}px`,
+    "--close": `${close}px`,
+    "--rip-h-m": `${mHeight}px`,
+    "--rip-top-m": `${mTop}px`,
+    "--rip-bottom-m": `${mBottom}px`,
+    "--close-m": `${mClose}px`,
+  } as CSSProperties;
+
   return (
-    <section aria-label={label} className={s.band} style={{ height, '--close': `${close}px` } as CSSProperties}>
+    <section aria-label={label} className={s.band} style={vars}>
       <div className={s.photoLayer}>
         <Photo spot={spot} dark />
         <Dots opacity={0.45} />
       </div>
-      <div className={`${s.piece} ${s.topPiece}`} style={{ height: topHeight }}>
+      <div className={`${s.piece} ${s.topPiece}`}>
         <div className={s.paper} style={{ clipPath: tornBottom(seed) }}>
           <div className={s.content}>{top}</div>
         </div>
       </div>
-      <div className={`${s.piece} ${s.bottomPiece}`} style={{ height: bottomHeight }}>
+      <div className={`${s.piece} ${s.bottomPiece}`}>
         <div className={`${s.paper} ${s.paperBottom}`} style={{ clipPath: tornTop(seed + 1) }}>
           <div className={s.content}>{bottom}</div>
         </div>
       </div>
-      {note ? <div className={s.note} style={{ top: topHeight }}>{note}</div> : null}
+      {note ? <div className={s.note}>{note}</div> : null}
     </section>
   );
 }

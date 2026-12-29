@@ -31,6 +31,8 @@ export interface Campus {
   maps_url: string | null;
   category: CampusCategory;
   contact_person: string | null;
+  welcome_note: string | null;
+  whatsapp_group_url: string | null;
   gathering_day: string | null;
   gathering_time: string | null;
   core_meeting_day: string | null;

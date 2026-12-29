@@ -12,6 +12,7 @@ import { Stamp } from '@/components/photo/Stamp';
 import { TornPhoto } from '@/components/photo/TornPhoto';
 import { SplitWords, afterWords } from '@/components/motion/SplitWords';
 import { EventTicker } from '@/components/public/EventTicker';
+import { MyCampusPin } from '@/components/public/MyCampusPin';
 import { UpcomingPreview } from '@/components/public/UpcomingPreview';
 
 export const dynamic = 'force-dynamic';
@@ -19,9 +20,8 @@ export const dynamic = 'force-dynamic';
 const GATHERING_STEPS = ['praise', 'worship', 'scripture', 'fellowship'] as const;
 
 export default async function HomePage() {
-  const [tLanding, tEvents, feed] = await Promise.all([
+  const [tLanding, feed] = await Promise.all([
     getTranslations('landing'),
-    getTranslations('events'),
     loadPublicFeed(),
   ]);
   const { isTeamMember, campuses, upcoming: upcomingPublic } = feed;
@@ -128,7 +128,8 @@ export default async function HomePage() {
         </p>
       </section>
 
-      {/* Next stop on a taped print, the few after it, and a way to every event */}
+      {/* Pin My Campus (zero-login localStorage) + Next stops preview */}
+      <MyCampusPin campuses={campuses} upcoming={upcomingPublic} />
       <UpcomingPreview upcoming={upcomingPublic} />
 
       {/* What happens at a gathering, beside a photo-booth strip */}
@@ -200,6 +201,12 @@ export default async function HomePage() {
             </>
           }
           note={tLanding('framesNote')}
+          labels={{
+            tapHint: tLanding('tapPhotoHint'),
+            close: tLanding('closePhoto'),
+            prev: tLanding('prevPhoto'),
+            next: tLanding('nextPhoto'),
+          }}
         />
       </div>
 

@@ -35,6 +35,8 @@ interface CampusFormState {
   contact_phone: string;
   gathering_day: string;
   gathering_time: string;
+  welcome_note: string;
+  whatsapp_group_url: string;
   core_meeting_day: string;
   core_meeting_time: string;
   cct_responsible: string;
@@ -52,6 +54,8 @@ const EMPTY_FORM: CampusFormState = {
   contact_phone: '',
   gathering_day: '',
   gathering_time: '',
+  welcome_note: '',
+  whatsapp_group_url: '',
   core_meeting_day: '',
   core_meeting_time: '',
   cct_responsible: '',
@@ -164,6 +168,8 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
       contact_phone: c.contact_phone ?? '',
       gathering_day: c.gathering_day ?? '',
       gathering_time: c.gathering_time ? c.gathering_time.slice(0, 5) : '',
+      welcome_note: c.welcome_note ?? '',
+      whatsapp_group_url: c.whatsapp_group_url ?? '',
       core_meeting_day: c.core_meeting_day ?? '',
       core_meeting_time: c.core_meeting_time ? c.core_meeting_time.slice(0, 5) : '',
       cct_responsible: c.cct_responsible ?? '',
@@ -189,6 +195,8 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
         contact_phone: editing.contact_phone.trim() || null,
         gathering_day: editing.gathering_day.trim() || null,
         gathering_time: editing.gathering_time.trim() || null,
+        welcome_note: editing.welcome_note.trim() || null,
+        whatsapp_group_url: editing.whatsapp_group_url.trim() || null,
         core_meeting_day: editing.core_meeting_day.trim() || null,
         core_meeting_time: editing.core_meeting_time.trim() || null,
         cct_responsible: editing.cct_responsible.trim() || null,
@@ -461,6 +469,52 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
               />
             </div>
 
+            {/* Public Fresher Welcome Fields */}
+            <div className="space-y-1 sm:col-span-2">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="campus-welcome-note"
+                  className="block text-sm font-medium text-[var(--ink)]"
+                >
+                  {tCampuses('welcomeNoteLabel')}
+                </label>
+                <span className="text-[12px] text-[var(--muted)] tabular-nums">
+                  {editing.welcome_note.length}/500
+                </span>
+              </div>
+              <textarea
+                id="campus-welcome-note"
+                rows={2}
+                maxLength={500}
+                value={editing.welcome_note}
+                onChange={(e) =>
+                  setEditing({ ...editing, welcome_note: e.target.value })
+                }
+                placeholder={tCampuses('welcomeNotePlaceholder')}
+                className="min-h-[72px] w-full resize-y border-0 border-b border-[var(--ink)] bg-transparent px-0 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--muted)]/70 focus:border-[var(--red)] focus:outline-none rounded-none"
+              />
+            </div>
+
+            <div className="space-y-1 sm:col-span-2">
+              <label
+                htmlFor="campus-whatsapp-group-url"
+                className="block text-sm font-medium text-[var(--ink)]"
+              >
+                {tCampuses('whatsappGroupUrlLabel')}
+              </label>
+              <input
+                id="campus-whatsapp-group-url"
+                type="url"
+                maxLength={300}
+                value={editing.whatsapp_group_url}
+                onChange={(e) =>
+                  setEditing({ ...editing, whatsapp_group_url: e.target.value })
+                }
+                placeholder={tCampuses('whatsappGroupUrlPlaceholder')}
+                className={inputBase}
+              />
+            </div>
+
             {/* Private Team-Only Fields Box */}
             <div className="sm:col-span-2 border-[var(--ink)] py-4 space-y-3.5 border-t">
               <div className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink)]">
@@ -604,6 +658,16 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                   <span className="inline-flex items-center gap-1 text-[var(--ink)] text-[13px] font-semibold">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
                     CCT · {c.cct_responsible}
+                  </span>
+                )}
+                {c.welcome_note && (
+                  <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink)]">
+                    Welcome note
+                  </span>
+                )}
+                {c.whatsapp_group_url && (
+                  <span className="inline-flex items-center rounded-full border border-[var(--ink)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink)]">
+                    WhatsApp Group
                   </span>
                 )}
                 {!c.is_active && (
