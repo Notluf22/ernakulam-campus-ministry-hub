@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Alfa_Slab_One, Anton, Caveat, Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import type { ReactNode } from 'react';
@@ -8,6 +9,13 @@ import { THEME_INIT_SCRIPT, ThemeProvider } from '@/components/ThemeProvider';
 import { getCurrentSession, getDemoRole, isDemoMode } from '@/lib/data';
 import { getSiteUrl } from '@/lib/site-url';
 import './globals.css';
+
+// Anton for headlines, Alfa Slab One for quotes, Inter for reading, Caveat for handwritten notes.
+const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton', display: 'swap' });
+const alfa = Alfa_Slab_One({ weight: '400', subsets: ['latin'], variable: '--font-alfa', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const caveat = Caveat({ weight: '700', subsets: ['latin'], variable: '--font-caveat', display: 'swap' });
+const fontVars = [anton.variable, alfa.variable, inter.variable, caveat.variable].join(' ');
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -50,8 +58,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAF8F5' },
-    { media: '(prefers-color-scheme: dark)', color: '#131517' },
+    { media: '(prefers-color-scheme: light)', color: '#eceae6' },
+    { media: '(prefers-color-scheme: dark)', color: '#171614' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -68,11 +76,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   ]);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={fontVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="bg-[var(--bg)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
+      <body className="bg-[var(--bg)] text-[var(--ink)] antialiased">
+        <div aria-hidden="true" className="grain" />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider>
             <PwaRegister />

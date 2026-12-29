@@ -87,17 +87,17 @@ export function AdminUsersTab({
   };
 
   const fieldBase =
-    'min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none';
+    'min-h-[44px] w-full text-sm text-[var(--ink)] focus:border-[var(--red)] focus:outline-none border-0 border-b border-[var(--ink)] bg-transparent rounded-none px-0';
 
   return (
     <div className="space-y-8">
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+          className={`px-4 py-3 text-sm font-medium border-t border-[var(--ink)] ${
             feedback.type === 'ok'
-              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-              : 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+              ? 'border-[var(--ink)] text-[var(--ink)]'
+              : 'border-[var(--red)] text-[var(--red)]'
           }`}
         >
           {feedback.text}
@@ -105,8 +105,8 @@ export function AdminUsersTab({
       )}
 
       {/* Invite Form */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-4">
-        <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+      <section className="py-5 space-y-4 border-t border-[var(--ink)]">
+        <h2 className="display text-[clamp(36px,4.4vw,56px)]">
           {tAdmin('invitesTitle')}
         </h2>
 
@@ -115,7 +115,7 @@ export function AdminUsersTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="invite-email"
-                className="block text-xs font-medium text-[var(--ink)]"
+                className="block text-sm font-medium text-[var(--ink)]"
               >
                 {tAdmin('inviteEmail')}
               </label>
@@ -133,7 +133,7 @@ export function AdminUsersTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="invite-role"
-                className="block text-xs font-medium text-[var(--ink)]"
+                className="block text-sm font-medium text-[var(--ink)]"
               >
                 {tAdmin('inviteRole')}
               </label>
@@ -152,7 +152,7 @@ export function AdminUsersTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="invite-campus"
-                className="block text-xs font-medium text-[var(--ink)]"
+                className="block text-sm font-medium text-[var(--ink)]"
               >
                 {tAdmin('inviteCampus')}
               </label>
@@ -175,7 +175,7 @@ export function AdminUsersTab({
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             <PlusIcon className="h-4 w-4" />
             {tAdmin('sendInvite')}
@@ -186,10 +186,10 @@ export function AdminUsersTab({
       {/* Pending Invites */}
       {pendingInvites.length > 0 && (
         <section className="space-y-3">
-          <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-            {tAdmin('pendingInvites')} · {String(pendingInvites.length).padStart(2, '0')}
+          <h3 className="text-[13px] font-medium text-[var(--muted)]">
+            {tAdmin('pendingInvites')}{' '}<span className="text-[var(--red)]">{String(pendingInvites.length).padStart(2, '0')}</span>
           </h3>
-          <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+          <div className="divide-y divide-[var(--border)] border-y border-[var(--ink)]">
             {pendingInvites.map((inv) => {
               const campus = campuses.find((c) => c.id === inv.campus_id);
               return (
@@ -201,7 +201,7 @@ export function AdminUsersTab({
                     <p className="truncate text-sm font-medium text-[var(--ink)]">
                       {inv.email}
                     </p>
-                    <p className="text-xs text-[var(--muted)]">
+                    <p className="text-sm text-[var(--muted)]">
                       {roleLabels[inv.role]}
                       {campus ? ` · ${campus.short_name}` : ''}
                     </p>
@@ -210,7 +210,7 @@ export function AdminUsersTab({
                     type="button"
                     disabled={isPending}
                     onClick={() => handleRevoke(inv.id)}
-                    className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-rose-500/30 px-3.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-500/10 dark:text-rose-300"
+                    className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-[var(--red)] px-3.5 text-sm font-medium text-[var(--red)] transition-colors hover:bg-[var(--surface-muted)]"
                   >
                     <XIcon className="h-3.5 w-3.5" />
                     {tAdmin('revokeInvite')}
@@ -224,10 +224,10 @@ export function AdminUsersTab({
 
       {/* Active Team Members */}
       <section className="space-y-3">
-        <h3 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-          {tAdmin('usersTitle')} · {String(profiles.length).padStart(2, '0')}
+        <h3 className="text-[13px] font-medium text-[var(--muted)]">
+          {tAdmin('usersTitle')}{' '}<span className="text-[var(--red)]">{String(profiles.length).padStart(2, '0')}</span>
         </h3>
-        <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+        <div className="divide-y divide-[var(--border)] border-y border-[var(--ink)]">
           {profiles.map((profile) => (
             <ProfileRowEditor
               key={profile.id}
@@ -307,7 +307,7 @@ function ProfileRowEditor({
   }
 
   return (
-    <div className="p-5 space-y-4">
+    <div className="py-5 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -315,12 +315,12 @@ function ProfileRowEditor({
               {profile.full_name}
             </p>
             {isSelf && (
-              <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent-ink)]">
+              <span className="inline-flex text-sm text-[var(--accent-ink)] items-center text-[13px] font-semibold">
                 You
               </span>
             )}
           </div>
-          <p className="truncate text-xs text-[var(--muted)]">{profile.email}</p>
+          <p className="truncate text-sm text-[var(--muted)]">{profile.email}</p>
         </div>
 
         <button
@@ -328,15 +328,15 @@ function ProfileRowEditor({
           disabled={isSelf}
           onClick={() => setIsActive((v) => !v)}
           title={isSelf ? 'Cannot deactivate your own admin account' : undefined}
-          className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors disabled:opacity-50 ${
+          className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors disabled:opacity-50 ${
             isActive
-              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              ? 'border-[var(--ink)] text-[var(--ink)]'
               : 'border-[var(--border)] bg-[var(--surface-muted)] text-[var(--muted)]'
           }`}
         >
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              isActive ? 'bg-emerald-500' : 'bg-[var(--muted)]'
+              isActive ? 'bg-[var(--ink)]' : 'bg-[var(--muted)]'
             }`}
           />
           {isActive ? tAdmin('active') : tAdmin('inactive')}
@@ -345,14 +345,14 @@ function ProfileRowEditor({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
-          <label className="block text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+          <label className="block text-[13px] font-medium text-[var(--muted)]">
             {tAdmin('changeRole')}
           </label>
           <select
             value={role}
             disabled={isSelf}
             onChange={(e) => setRole(e.target.value as UserRole)}
-            className="min-h-[42px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--ink)] disabled:opacity-50"
+            className="min-h-[42px] w-full bg-[var(--bg)] px-3 text-sm font-medium text-[var(--ink)] disabled:opacity-50 border-t border-[var(--ink)]"
           >
             <option value="unassigned">{tMe('roleUnassigned')}</option>
             <option value="core_team">{tMe('roleCoreTeam')}</option>
@@ -362,13 +362,13 @@ function ProfileRowEditor({
         </div>
 
         <div className="space-y-1">
-          <label className="block text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+          <label className="block text-[13px] font-medium text-[var(--muted)]">
             {tAdmin('changeCampus')}
           </label>
           <select
             value={campusId}
             onChange={(e) => setCampusId(e.target.value)}
-            className="min-h-[42px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--ink)]"
+            className="min-h-[42px] w-full bg-[var(--bg)] px-3 text-sm font-medium text-[var(--ink)] border-t border-[var(--ink)]"
           >
             <option value="">—</option>
             {campuses.map((c) => (
@@ -382,8 +382,8 @@ function ProfileRowEditor({
 
       {/* Multi-campus chips for Coordinators */}
       {role === 'coordinator' && (
-        <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-3.5">
-          <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+        <div className="space-y-2 bg-[var(--surface-muted)] p-3.5">
+          <p className="text-[13px] font-medium text-[var(--muted)]">
             {tMe('managedCampuses')}
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -394,10 +394,10 @@ function ProfileRowEditor({
                   key={c.id}
                   type="button"
                   onClick={() => toggleManagedCampus(c.id)}
-                  className={`min-h-[34px] rounded-full border px-3 text-xs font-medium transition-colors ${
+                  className={`min-h-[34px] rounded-full border px-3 text-sm font-medium transition-colors ${
                     checked
                       ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
+                      : 'border-[var(--border)] bg-transparent text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {c.short_name}
@@ -414,7 +414,7 @@ function ProfileRowEditor({
             type="button"
             disabled={isPending}
             onClick={handleSave}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-medium text-[var(--accent-ink)] hover:opacity-90 disabled:opacity-50"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-ink)] hover:opacity-90 disabled:opacity-50"
           >
             <CheckIcon className="h-3.5 w-3.5" />
             {isPending ? tCommon('saving') : tCommon('save')}

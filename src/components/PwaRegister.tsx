@@ -1,4 +1,5 @@
 'use client';
+// Registers the service worker and keeps the browser's install prompt so an "Install app" button can show it later.
 
 import { useEffect } from 'react';
 
@@ -18,7 +19,46 @@ export function clearPrivateSwCache(): void {
   }
 }
 
+/** Fired on window when the browser offers (or withdraws) its install prompt. */
+export const INSTALL_PROMPT_EVENT = 'jy:install-prompt';
+
+let deferredPrompt: BeforeInstallPromptEvent | null = null;
+
+/** The install prompt the browser offered, if it is still usable. */
+export function getDeferredInstallPrompt(): BeforeInstallPromptEvent | null {
+  return deferredPrompt;
+}
+
+/** Shows the browser's install dialog once; the prompt can't be reused after. */
+export async function promptInstall(): Promise<'accepted' | 'dismissed' | 'unavailable'> {
+  const prompt = deferredPrompt;
+  if (!prompt) return 'unavailable';
+  deferredPrompt = null;
+  window.dispatchEvent(new Event(INSTALL_PROMPT_EVENT));
+  await prompt.prompt();
+  const { outcome } = await prompt.userChoice;
+  return outcome;
+}
+
 export function PwaRegister() {
+  useEffect(() => {
+    const onPrompt = (e: Event) => {
+      e.preventDefault(); // keep it for our own button instead of the browser mini-bar
+      deferredPrompt = e as BeforeInstallPromptEvent;
+      window.dispatchEvent(new Event(INSTALL_PROMPT_EVENT));
+    };
+    const onInstalled = () => {
+      deferredPrompt = null;
+      window.dispatchEvent(new Event(INSTALL_PROMPT_EVENT));
+    };
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
   useEffect(() => {
     if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
       return;

@@ -1,3 +1,4 @@
+// One campus in the directory: short name, tier, area, weekly gathering, contact; team-only details when allowed.
 import Link from 'next/link';
 import type { Locale } from '@/i18n/locale';
 import { formatEventTime, formatWeekdayName } from '@/lib/dates';
@@ -76,27 +77,26 @@ export function CampusCard({
   const detailHref = `/campuses/${encodeURIComponent(campus.code.toLowerCase())}`;
 
   return (
-    <article className="cv-card editorial-in group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--accent)] active:scale-[0.985]">
+    <article className="cv-card group flex flex-col justify-between overflow-hidden border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--ink)]">
       <Link href={detailHref} className="block flex-1 p-5 sm:p-6">
         {/* Top Row: Bold Campus Code + Tier Pill + Area + Circular Arrow */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-2xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
+              <span className="display text-[40px]">
                 {campus.short_name}
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] uppercase ${
-                  isCoreTeamCampus
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--muted)]'
+                className={`inline-flex items-center gap-1 text-[13px] font-bold ${
+                  isCoreTeamCampus ? 'text-[var(--ink)]' : 'text-[var(--muted)]'
                 }`}
               >
+                {isCoreTeamCampus && <span className="text-[var(--red)]">{'//'}</span>}
                 {tierLabel}
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+            <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-[var(--muted)]">
               <span>{campus.area}</span>
               {cctName && (
                 <>
@@ -111,22 +111,20 @@ export function CampusCard({
           </div>
 
           <span
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)]/60 text-sm text-[var(--ink)] transition-all duration-300 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--bg)] transition-transform duration-300 group-hover:translate-x-1"
             aria-hidden="true"
           >
-            <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              ↗
-            </span>
+            →
           </span>
         </div>
 
         {/* Full Campus Name */}
-        <h2 className="mt-4 text-base leading-snug font-medium text-[var(--ink)]">
+        <h2 className="mt-3 text-base leading-snug font-semibold text-[var(--ink)]">
           {campusName}
         </h2>
 
         {/* Schedule & Contact Details */}
-        <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3.5 text-[13px]">
+        <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3.5 text-sm">
           {(gatheringSchedule || isCoreTeamCampus) && (
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[var(--muted)]">
@@ -186,7 +184,7 @@ export function CampusCard({
         >
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              upcomingCount > 0 ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-[var(--border)]'
+              upcomingCount > 0 ? 'bg-[var(--red)]' : 'bg-[var(--border)]'
             }`}
             aria-hidden="true"
           />
@@ -200,7 +198,7 @@ export function CampusCard({
             <>
               <a
                 href={phoneLinks.telHref}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--ink)] px-3.5 py-1 text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--bg)]"
               >
                 <PhoneIcon className="h-3 w-3 shrink-0" />
                 <span>{labels.callContact}</span>
@@ -209,7 +207,7 @@ export function CampusCard({
                 href={phoneLinks.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--ink)] px-3.5 py-1 text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--bg)]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
                 <span>{labels.whatsappContact}</span>
@@ -222,7 +220,7 @@ export function CampusCard({
               href={campus.maps_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--ink)] px-3.5 py-1 text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--bg)]"
             >
               <MapPinIcon className="h-3 w-3 shrink-0" />
               <span>{labels.viewOnMaps}</span>

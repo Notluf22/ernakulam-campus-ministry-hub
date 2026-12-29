@@ -144,7 +144,7 @@ export function MonthCalendar({
             <button
               type="button"
               onClick={goToday}
-              className="mt-0.5 text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase underline underline-offset-4 transition-colors hover:text-[var(--ink)]"
+              className="mt-0.5 text-[13px] font-semibold text-[var(--muted)] underline underline-offset-4 transition-colors hover:text-[var(--ink)]"
             >
               {todayLabel}
             </button>
@@ -164,7 +164,7 @@ export function MonthCalendar({
           {weekdayHeaders.map((wd, idx) => (
             <div
               key={idx}
-              className="py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase"
+              className="py-1.5 text-[13px] font-semibold text-[var(--muted)]"
             >
               {wd}
             </div>
@@ -234,7 +234,7 @@ export function MonthCalendar({
 
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-          <h3 className="text-xs font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+          <h3 className="text-xs font-semibold text-[var(--muted)]">
             {selectedDate
               ? formatEventDate(selectedDate, 'en', { weekday: 'long', includeYear: true })
               : monthHeading}

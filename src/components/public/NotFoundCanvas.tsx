@@ -1,4 +1,5 @@
 'use client';
+// 404 page: moving the pointer leaves a trail of campus tickets behind it.
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -25,9 +26,11 @@ interface TrailItem {
 }
 
 export function NotFoundCanvas({
+  kicker,
   subtitle,
   homeLabel,
 }: {
+  kicker: string;
   subtitle: string;
   homeLabel: string;
 }) {
@@ -95,12 +98,12 @@ export function NotFoundCanvas({
               top: `${item.y}px`,
               transform: `translate(-50%, -50%) rotate(${item.rotate}deg)`,
             }}
-            className="editorial-in absolute rounded-xl border border-[var(--border)] bg-[var(--surface)]/95 px-3.5 py-2 text-left shadow-sm backdrop-blur-xs transition-opacity duration-700"
+            className="absolute border border-[var(--film)] bg-[var(--print)] px-3.5 py-2 text-left text-[var(--film)] shadow-[0_6px_14px_rgba(0,0,0,0.18)] transition-opacity duration-700"
           >
-            <p className="text-xs font-semibold tracking-[0.1em] text-[var(--ink)]">
+            <p className="display text-xl">
               {item.code}
             </p>
-            <p className="text-[10px] tracking-[0.12em] text-[var(--muted)] uppercase">
+            <p className="text-xs opacity-70">
               {item.area}
             </p>
           </div>
@@ -109,21 +112,21 @@ export function NotFoundCanvas({
 
       {/* Centered 404 */}
       <div className="relative z-10 flex max-w-lg flex-col items-center">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">
-          Jesus Youth · Ernakulam
+        <p className="text-[15px] font-semibold text-[var(--muted)]">
+          {kicker}
         </p>
 
-        <h1 className="mt-2 text-[7rem] leading-none font-semibold tracking-[-0.06em] text-[var(--ink)] sm:text-[10rem]">
-          404
+        <h1 className="display mt-2 text-[clamp(140px,26vw,280px)]">
+          4<span className="text-[var(--red)]">0</span>4
         </h1>
 
-        <p className="mt-5 text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
+        <p className="slab mt-5 text-2xl leading-snug sm:text-3xl">
           {subtitle}
         </p>
 
         <Link
-          href="/"
-          className="mt-8 inline-flex min-h-[46px] items-center justify-center rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+          href="/events"
+          className="btn mt-8"
         >
           {homeLabel}
         </Link>

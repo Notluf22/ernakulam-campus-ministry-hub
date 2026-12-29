@@ -14,10 +14,10 @@
 'use strict';
 
 const CACHE_PREFIX = 'ekm-jy-';
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v4`;
-const PAGES_CACHE = `${CACHE_PREFIX}pages-v4`;
-const PUBLIC_API_CACHE = `${CACHE_PREFIX}public-api-v4`;
-const STATIC_CACHE = `${CACHE_PREFIX}static-v4`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v5`;
+const PAGES_CACHE = `${CACHE_PREFIX}pages-v5`;
+const PUBLIC_API_CACHE = `${CACHE_PREFIX}public-api-v5`;
+const STATIC_CACHE = `${CACHE_PREFIX}static-v5`;
 
 const ACTIVE_CACHES = new Set([
   SHELL_CACHE,
@@ -301,7 +301,7 @@ self.addEventListener('fetch', (event) => {
 
   // 4. Immutable fonts & icons: Cache-First with background cache fill
   const isImmutableAsset =
-    pathname.startsWith('/fonts/') || pathname.startsWith('/icons/');
+    pathname.startsWith('/fonts/') || pathname.startsWith('/icons/') || pathname.startsWith('/photos/');
 
   if (isImmutableAsset) {
     event.respondWith(

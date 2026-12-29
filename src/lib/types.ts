@@ -48,6 +48,12 @@ export interface Profile {
   role: UserRole;
   campus_id: string | null;
   is_active: boolean;
+  /** Self-editable details (0007). Shown only to the person, admins and active team members. */
+  phone: string | null;
+  phone_is_whatsapp: boolean;
+  bio: string | null;
+  /** Path inside the private profile-photos bucket, always under "<id>/". */
+  photo_path: string | null;
   created_at: string;
   updated_at: string;
 }

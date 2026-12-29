@@ -12,7 +12,7 @@ export default function AdminLoading() {
         {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm"
+            className="py-4 border-t border-[var(--ink)]"
             aria-hidden="true"
           >
             <div className="h-3 w-20 rounded bg-[var(--surface-muted)]/70" />
@@ -28,7 +28,7 @@ export default function AdminLoading() {
         <div className="h-10 w-28 shrink-0 rounded-full bg-[var(--surface-muted)]/70" />
       </div>
 
-      <div className="animate-pulse divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+      <div className="animate-pulse divide-y divide-[var(--border)] border-y border-[var(--ink)]">
         {Array.from({ length: 4 }).map((_, idx) => (
           <div key={idx} className="flex items-center justify-between gap-4 p-5">
             <div className="space-y-2">

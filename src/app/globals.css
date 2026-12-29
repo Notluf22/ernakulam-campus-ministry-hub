@@ -1,25 +1,107 @@
+/* Design tokens and shared styles for the "Paper & ink" look: paper, black ink, red marks. */
 @import "tailwindcss";
+@import "./motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+/* Radius of the colour circle on photos (photo.module.css); registered so it can animate. */
+@property --spot-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
 
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+@font-face {
+  font-family: "Noto Sans Malayalam";
+  src: url("/fonts/noto-sans-malayalam.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC;
+}
+
+@theme {
+  --font-sans: var(--font-inter), "Noto Sans Malayalam", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-anton), "Noto Sans Malayalam", "Arial Narrow", sans-serif;
+  --font-slab: var(--font-alfa), "Noto Sans Malayalam", Georgia, serif;
+  --font-hand: var(--font-caveat), "Noto Sans Malayalam", cursive;
+
+  --color-red: var(--red);
+
+  /* Printed matter, not app cards: corners stay small. Pills (rounded-full) are untouched. */
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.5rem;
+
+  --ease-editorial: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Status colours, redrawn in the paper-and-ink palette:
+     rose = cancelled/danger (brand red), indigo = team-only (ink), emerald = approved (muted green), amber = pending (ochre). */
+  --color-rose-50: #fbeceb;
+  --color-rose-100: #f6d3d0;
+  --color-rose-200: #eeaaa5;
+  --color-rose-300: #e57d76;
+  --color-rose-400: #e0534b;
+  --color-rose-500: #d7261e;
+  --color-rose-600: #b81f18;
+  --color-rose-700: #951913;
+  --color-rose-800: #72140f;
+  --color-rose-900: #520e0b;
+  --color-rose-950: #330907;
+  --color-indigo-50: #f1f0ee;
+  --color-indigo-100: #e2e0dc;
+  --color-indigo-200: #c7c4be;
+  --color-indigo-300: #a5a19a;
+  --color-indigo-400: #7f7b74;
+  --color-indigo-500: #5c5953;
+  --color-indigo-600: #44423e;
+  --color-indigo-700: #2f2d2a;
+  --color-indigo-800: #22211f;
+  --color-indigo-900: #181716;
+  --color-indigo-950: #0f0e0d;
+  --color-emerald-50: #eef3ec;
+  --color-emerald-100: #d9e5d4;
+  --color-emerald-200: #b5cbac;
+  --color-emerald-300: #8fae83;
+  --color-emerald-400: #6c915f;
+  --color-emerald-500: #517a45;
+  --color-emerald-600: #3f6236;
+  --color-emerald-700: #314c2b;
+  --color-emerald-800: #263a21;
+  --color-emerald-900: #1b2a18;
+  --color-emerald-950: #10190e;
+  --color-amber-50: #fbf5e6;
+  --color-amber-100: #f5e7c2;
+  --color-amber-200: #ebd08a;
+  --color-amber-300: #dfb655;
+  --color-amber-400: #d29d2f;
+  --color-amber-500: #b9821c;
+  --color-amber-600: #956716;
+  --color-amber-700: #724f12;
+  --color-amber-800: #553b0e;
+  --color-amber-900: #3b290a;
+  --color-amber-950: #241906;
 }
 
 :root {
-  /* Warm Alabaster Sanctuary Palette — Light (eye-soothing, zero stark glare) */
-  --bg: #FAF8F5;
-  --surface: #FFFFFF;
-  --surface-muted: #F2EEE7;
-  --ink: #1F1E1B;
-  --muted: #5E5A53;
-  --border: #E5DFD5;
-  --accent: #24352F;
-  --accent-ink: #FAF8F5;
+  /* Light: grey-white paper, black ink, one red. */
+  --bg: #eceae6;
+  --surface: #f7f5f1;
+  --surface-muted: #e2dfd9;
+  --ink: #111111;
+  --muted: #55524d;
+  --border: #cfcbc4;
+  --accent: #111111;
+  --accent-ink: #f7f5f1;
+  --red: #d7261e;
 
-  /* Compatibility aliases for existing surface/text tokens */
+  /* Fixed in both themes: film (dark photo bands), prints (white photo paper), tape. */
+  --film: #121110;
+  --film-ink: #f2efe9;
+  --film-muted: #b8b3ab;
+  --red-on-film: #ff5a4f;
+  --print: #f7f5f1;
+  --photo-empty: #3a3835;
+
+  /* Aliases used by the photo pieces and older components. */
+  --paper: var(--bg);
+  --paper-light: var(--surface);
+  --rule: var(--border);
   --surface-base: var(--bg);
   --surface-bg: var(--bg);
   --surface-card: var(--surface);
@@ -27,34 +109,30 @@
   --border-subtle: var(--border);
   --text-primary: var(--ink);
   --text-secondary: var(--muted);
+
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 72rem;
 
   color-scheme: light;
 }
 
 .dark {
-  /* Soft Warm Charcoal Palette — Dark (gentle contrast, zero harsh #000000) */
-  --bg: #131517;
-  --surface: #1B1E21;
-  --surface-muted: #24282C;
-  --ink: #ECE9E2;
-  --muted: #A3A098;
-  --border: #2C3036;
-  --accent: #E5DFD3;
-  --accent-ink: #14171A;
-
-  /* Compatibility aliases for existing surface/text tokens */
-  --surface-base: var(--bg);
-  --surface-bg: var(--bg);
-  --surface-card: var(--surface);
-  --surface-border: var(--border);
-  --border-subtle: var(--border);
-  --text-primary: var(--ink);
-  --text-secondary: var(--muted);
+  /* Dark: the same page printed on black card. */
+  --bg: #171614;
+  --surface: #201f1c;
+  --surface-muted: #2a2825;
+  --ink: #ece8e1;
+  --muted: #a8a39a;
+  --border: #3a3733;
+  --accent: #ece8e1;
+  --accent-ink: #171614;
+  --red: #ff5a4f;
 
   color-scheme: dark;
 }
 
 html {
+  overflow-x: clip;
   font-size: 16px;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: contain;
@@ -77,86 +155,143 @@ body {
   font-size: 16px;
   line-height: 1.6;
   min-height: 100dvh;
-  overflow-x: hidden;
+  /* clip, not hidden: phones otherwise widen the page while hero pieces animate past the edge */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Paper grain over the page, under the content. */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .grain { mix-blend-mode: screen; opacity: 0.25; }
 
 /* Safe-area padding for mobile bottom tab navigation */
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* Crisp accessible focus ring */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--red);
   outline-offset: 2px;
 }
 
-/* Soft elevated sanctuary card surface */
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+/* ---------- Type ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+.slab { font-family: var(--font-slab); font-weight: 400; }
+.hand { font-family: var(--font-hand); font-weight: 700; color: var(--red); line-height: 1; }
+.red { color: var(--red); }
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--max); margin: 0 auto; }
+/* Break out of the centred <main> to the full window width. */
+.bleed {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+/* ---------- Controls ---------- */
+.btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 200ms ease, scale 120ms var(--ease-editorial);
+}
+.btn:active { scale: 0.97; }
+.btn:hover { opacity: 0.86; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--surface-muted); opacity: 1; }
+.btn-light { background: var(--film-ink); color: var(--film); border-color: var(--film-ink); }
+
+/* Text link with a red underline that draws in on hover. */
+.link {
+  text-decoration: none;
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-image: linear-gradient(var(--red), var(--red));
+  background-size: 0 2px;
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  transition: background-size 0.3s;
+}
+.link:hover { background-size: 100% 2px; }
+
+/* Chip used by filters and tabs: active one gets a red // mark. */
+.chip {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip:hover { color: var(--ink); }
+.chip[aria-pressed="true"],
+.chip[aria-selected="true"] { color: var(--ink); font-weight: 700; }
+.chip[aria-pressed="true"]::before,
+.chip[aria-selected="true"]::before { content: "//"; color: var(--red); font-weight: 700; }
+
+/* Kept for portal screens that still use these names. */
 .surface-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(31, 30, 27, 0.04);
-  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 0.375rem;
+  transition: border-color 240ms var(--ease-editorial), background-color 240ms var(--ease-editorial);
 }
+.surface-card:hover { border-color: var(--ink); }
 
-.surface-card:hover {
-  border-color: color-mix(in srgb, var(--ink) 22%, var(--border));
-}
-
-/* Allow mobile browsers to skip off-screen card layout & paint */
+/* Allow mobile browsers to skip off-screen layout & paint */
 .cv-card {
   content-visibility: auto;
-  contain-intrinsic-size: auto 220px;
+  contain-intrinsic-size: auto 120px;
 }
 
-.surface-muted {
-  background-color: var(--surface-muted);
-}
+.surface-muted { background-color: var(--surface-muted); }
+.editorial-hairline { border-color: var(--border); }
 
-.editorial-hairline {
-  border-color: var(--border);
-}
-
-/* Smooth pill interaction */
 .pill-interactive {
-  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Subtle staggered reveal */
-@keyframes editorial-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.editorial-in {
-  animation: editorial-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .editorial-in {
-    animation: none;
-  }
-
-  .pill-interactive,
-  .surface-card {
-    transition: none;
-  }
+  transition: background-color 220ms var(--ease-editorial), color 220ms var(--ease-editorial),
+    border-color 220ms var(--ease-editorial), transform 220ms var(--ease-editorial);
 }

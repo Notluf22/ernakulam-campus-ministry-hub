@@ -1,13 +1,13 @@
+// One event as a row in a list of "stops": big date, title, time and place, optional poster, arrow.
 import Link from 'next/link';
 import type { Locale } from '@/i18n/locale';
 import { formatTimeRange } from '@/lib/dates';
 import {
   getLocalizedCampusName,
-  getLocalizedDescription,
   getLocalizedTitle,
   type EventWithCampus,
 } from '@/lib/types';
-import { LockIcon, MapPinIcon, RepeatIcon } from '@/components/Icons';
+import { LockIcon, RepeatIcon } from '@/components/Icons';
 
 export interface EventCardLabels {
   typeGathering: string;
@@ -21,26 +21,12 @@ export interface EventCardLabels {
   viewDetails: string;
 }
 
-function getEditorialDateParts(dateStr: string): { monthDay: string; weekday: string } {
+export function getDateParts(dateStr: string): { day: string; weekday: string; month: string } {
   const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(Date.UTC(y || 2026, (m || 1) - 1, d || 1, 6, 30, 0));
-  const month = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    month: 'short',
-  }).format(dt);
-  const day = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    day: '2-digit',
-  }).format(dt);
-  const weekday = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    weekday: 'short',
-  }).format(dt);
-
-  return {
-    monthDay: `${month} ${day}`,
-    weekday,
-  };
+  const fmt = (o: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...o }).format(dt);
+  return { day: fmt({ day: '2-digit' }), weekday: fmt({ weekday: 'short' }), month: fmt({ month: 'short' }) };
 }
 
 export function EventCard({
@@ -54,12 +40,10 @@ export function EventCard({
   hideCampus?: boolean;
 }) {
   const title = getLocalizedTitle(event, 'en');
-  const description = getLocalizedDescription(event, 'en');
   const timeRange = formatTimeRange(event.start_time, event.end_time, 'en');
-  const dateParts = getEditorialDateParts(event.event_date);
+  const date = getDateParts(event.event_date);
   const isCancelled = event.status === 'cancelled';
-  const isPrivate =
-    event.visibility === 'core_team' || event.event_type === 'core_team_meeting';
+  const isPrivate = event.visibility === 'core_team' || event.event_type === 'core_team_meeting';
 
   const typeLabel =
     event.event_type === 'celebration'
@@ -69,134 +53,87 @@ export function EventCard({
         : labels.typeGathering;
 
   const campusLabel = event.campus ? getLocalizedCampusName(event.campus, 'en') : null;
-
-  const semanticDotClass = isCancelled
-    ? 'bg-rose-500'
-    : isPrivate
-      ? 'bg-indigo-500'
-      : event.event_type === 'celebration'
-        ? 'bg-emerald-600 dark:bg-emerald-400'
-        : 'bg-[var(--accent)]';
+  const meta = [
+    timeRange,
+    event.venue,
+    !hideCampus ? (event.campus?.short_name ?? campusLabel) : null,
+    event.contact_name,
+  ].filter(Boolean);
 
   return (
     <Link
       href={`/events/${event.id}`}
-      className={`cv-card editorial-in group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--accent)] active:scale-[0.985] ${
-        isCancelled ? 'opacity-80' : ''
+      className={`cv-card group relative grid grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-2 border-b border-[var(--border)] px-1 py-5 transition-colors duration-200 before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:origin-top before:scale-y-0 before:bg-[var(--red)] before:transition-transform before:duration-200 before:ease-[var(--ease-editorial)] hover:bg-[var(--surface-muted)] hover:before:scale-y-100 sm:grid-cols-[92px_1fr_auto_auto] sm:gap-x-6 sm:px-3 ${
+        isCancelled ? 'opacity-75' : ''
       }`}
     >
-      <div>
-        {/* Top Band: Date/Time + Campus Badge */}
-        <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-5 pt-5 pb-4">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold tracking-[0.06em] text-[var(--ink)] uppercase">
-              {dateParts.monthDay}
-            </p>
-            <p className="mt-0.5 text-[13px] text-[var(--muted)]">
-              {dateParts.weekday} · {timeRange}
-            </p>
-          </div>
-
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
-            {!hideCampus && event.campus?.short_name && (
-              <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-1 text-[11px] font-semibold tracking-[0.1em] text-[var(--ink)] uppercase">
-                {event.campus.short_name}
-              </span>
-            )}
-
-            {isPrivate && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-800 dark:border-indigo-900/70 dark:bg-indigo-950/60 dark:text-indigo-200">
-                <LockIcon className="h-3 w-3" />
-                <span>{labels.privateBadge}</span>
-              </span>
-            )}
-
-            {isCancelled && (
-              <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700 dark:border-rose-900/70 dark:bg-rose-950/60 dark:text-rose-200">
-                {labels.cancelledBadge}
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Crisp Framed Event Poster Preview */}
-        {event.poster_url && (
-          <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-muted)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={event.poster_url}
-              alt={`${labels.posterAlt}: ${title}`}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-            />
-          </div>
-        )}
-
-        {/* Main Body */}
-        <div className="space-y-3 p-5">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-            <span className="inline-flex items-center gap-1.5">
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${semanticDotClass}`}
-                aria-hidden="true"
-              />
-              <span>{typeLabel}</span>
-            </span>
-
-            {event.recurrence_rule !== 'none' && !isCancelled && (
-              <span className="inline-flex items-center gap-1 tracking-[0.1em]">
-                <RepeatIcon className="h-3 w-3" />
-                <span>
-                  {event.recurrence_rule === 'weekly'
-                    ? labels.recurrenceWeekly
-                    : labels.recurrenceMonthly}
-                </span>
-              </span>
-            )}
-          </div>
-
-          <h3
-            className={`text-xl leading-snug font-semibold tracking-[-0.02em] text-[var(--ink)] transition-opacity group-hover:opacity-85 sm:text-[1.35rem] ${
-              isCancelled ? 'line-through decoration-rose-500/80 decoration-2' : ''
-            }`}
-          >
-            {title}
-          </h3>
-
-          {description && (
-            <p className="line-clamp-2 text-[15px] leading-relaxed text-[var(--muted)]">
-              {description}
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Bottom Footer: Venue / Contact + Circular Arrow Button */}
-      <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] px-5 py-3.5">
-        <div className="min-w-0 space-y-0.5">
-          <p className="flex items-center gap-1.5 text-sm font-medium text-[var(--ink)]">
-            <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
-            <span className="truncate">{event.venue}</span>
-          </p>
-          {(!hideCampus && campusLabel) || event.contact_name ? (
-            <p className="truncate pl-5 text-xs text-[var(--muted)]">
-              {[!hideCampus ? campusLabel : null, event.contact_name]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
-          ) : null}
-        </div>
-
-        <span
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)]/60 text-sm font-medium text-[var(--ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]"
-          aria-hidden="true"
-        >
-          <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-            ↗
-          </span>
+      <div className="flex items-baseline gap-1.5 sm:flex-col sm:gap-0">
+        <span className="display text-[44px] sm:text-[58px]">{date.day}</span>
+        <span className="text-xs leading-tight font-semibold text-[var(--muted)] sm:text-[13px]">
+          {date.weekday}
+          <br className="hidden sm:inline" /> {date.month}
         </span>
       </div>
+
+      <div className="min-w-0">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-[var(--muted)]">
+          <span>{typeLabel}</span>
+          {event.recurrence_rule !== 'none' && !isCancelled && (
+            <span className="inline-flex items-center gap-1">
+              <RepeatIcon className="h-3 w-3" />
+              {event.recurrence_rule === 'weekly' ? labels.recurrenceWeekly : labels.recurrenceMonthly}
+            </span>
+          )}
+          {isPrivate && (
+            <span className="inline-flex items-center gap-1 text-[var(--ink)]">
+              <LockIcon className="h-3 w-3" />
+              {labels.privateBadge}
+            </span>
+          )}
+          {isCancelled && <span className="text-[var(--red)]">{labels.cancelledBadge}</span>}
+        </p>
+        <h3
+          className={`display mt-1.5 text-[26px] leading-[0.95] transition-transform duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-1.5 sm:text-[34px] ${
+            isCancelled ? 'line-through decoration-[var(--red)] decoration-2' : ''
+          }`}
+        >
+          {title}
+        </h3>
+        <p className="mt-2 text-[15px] text-[var(--muted)]">
+          {meta.map((part, i) => (
+            <span key={i}>
+              {i > 0 && (
+                <span aria-hidden="true" className="px-1.5 text-[var(--red)]">
+                  /
+                </span>
+              )}
+              <span className={i === 0 ? 'font-semibold text-[var(--ink)]' : ''}>{part}</span>
+            </span>
+          ))}
+        </p>
+      </div>
+
+      {event.poster_url ? (
+        <div className="relative col-start-3 row-start-1 hidden h-[84px] w-[68px] rotate-2 overflow-hidden bg-[var(--print)] p-1.5 shadow-[0_6px_14px_rgba(0,0,0,0.18)] transition-[rotate,translate] duration-200 ease-[var(--ease-editorial)] group-hover:-translate-y-1 group-hover:rotate-0 sm:block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={event.poster_url}
+            alt={`${labels.posterAlt}: ${title}`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </div>
+      ) : (
+        <span className="hidden sm:block" />
+      )}
+
+      <span
+        aria-hidden="true"
+        className="col-start-3 row-start-1 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--bg)] transition-[translate,background-color] duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-1 group-hover:bg-[var(--red)] sm:col-start-4"
+      >
+        →
+      </span>
     </Link>
   );
 }

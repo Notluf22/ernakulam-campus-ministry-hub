@@ -1,9 +1,10 @@
+// Event page: access checks, status notices, poster (or date stamp), title, details and actions.
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getCurrentSession, getEventById } from '@/lib/data';
-import { formatEventDate, formatTimeRange } from '@/lib/dates';
+import { formatEventDate, formatEventTime, formatTimeRange } from '@/lib/dates';
 import {
   getLocalizedCampusName,
   getLocalizedDescription,
@@ -14,6 +15,9 @@ import {
 import { AlertIcon, LockIcon, RepeatIcon } from '@/components/Icons';
 import { EventBilingualContent } from '@/components/public/EventBilingualContent';
 import { ShareActions } from '@/components/public/ShareActions';
+import { PosterPrint } from '@/components/photo/PosterPrint';
+import { Stamp } from '@/components/photo/Stamp';
+import { PHOTOS } from '@/lib/photos';
 
 export const dynamic = 'force-dynamic';
 
@@ -163,13 +167,14 @@ export default async function EventDetailPage({ params }: EventPageProps) {
         ? tEvents('typeCoreTeamMeeting')
         : tEvents('typeGathering');
 
-  const semanticDotClass = isCancelled
-    ? 'bg-rose-500'
-    : isPrivate
-      ? 'bg-indigo-500'
-      : event.event_type === 'celebration'
-        ? 'bg-emerald-600 dark:bg-emerald-400'
-        : 'bg-[var(--accent)]';
+  // Ring text around the date stamp, e.g. "MEC // 16 DEC // 4:45 PM //".
+  const ringUnit = [event.campus?.short_name, `${dateStamp.day} ${dateStamp.month}`, formatEventTime(event.start_time, 'en')]
+    .filter(Boolean)
+    .map((part) => `${part} // `)
+    .join('')
+    .toUpperCase();
+  // Short rings read as scattered letters, so say it twice.
+  const stampRing = ringUnit.length < 32 ? ringUnit + ringUnit : ringUnit;
 
   // Sanitize all private campus internal fields before passing to client component for non-team visitors
   const safeEventForClient: EventWithCampus = isTeam
@@ -194,15 +199,15 @@ export default async function EventDetailPage({ params }: EventPageProps) {
       {/* Clean Back Bar */}
       <div className="flex items-center justify-between pt-2">
         <Link
-          href={isPrivate ? '/core-team' : '/'}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+          href={isPrivate ? '/core-team' : '/events'}
+          className="link"
         >
           <span aria-hidden="true">←</span>
           <span>{tNav('events')}</span>
         </Link>
 
-        <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-          <span className={`h-1.5 w-1.5 rounded-full ${semanticDotClass}`} aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[var(--muted)]">
+          <span className="text-[var(--red)]" aria-hidden="true">{'//'}</span>
           <span>{typeLabel}</span>
         </span>
       </div>
@@ -255,69 +260,45 @@ export default async function EventDetailPage({ params }: EventPageProps) {
         </div>
       )}
 
-      {/* Top Visual Band: Full Poster Showcase OR Warm Typographic Date Banner */}
+      {/* Poster as a taped print, or a big date beside a stamp when there is no poster */}
       {event.poster_url ? (
-        <div className="editorial-in space-y-2.5">
-          <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={event.poster_url}
-              alt={`${tEvents('posterAlt')}: ${getLocalizedTitle(event, 'en')}`}
-              loading="lazy"
-              decoding="async"
-              className="max-h-[520px] w-full rounded-2xl bg-[var(--surface-muted)] object-contain"
-            />
-          </div>
-          <div className="flex justify-end">
-            <a
-              href={event.poster_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-1.5 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
-            >
-              <span>Open full poster</span>
-              <span aria-hidden="true">↗</span>
+        <div className="space-y-4 py-4">
+          <PosterPrint
+            src={event.poster_url}
+            alt={`${tEvents('posterAlt')}: ${getLocalizedTitle(event, 'en')}`}
+          />
+          <div className="flex justify-center">
+            <a href={event.poster_url} target="_blank" rel="noopener noreferrer" className="link">
+              {tEvents('openPoster')} <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
       ) : (
-        <div className="editorial-in overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
-          <div className="flex flex-col justify-between gap-6 px-6 py-8 sm:flex-row sm:items-end sm:px-10 sm:py-12">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">
-                {dateStamp.month} · {dateStamp.year}
-              </p>
-              <p className="mt-1 text-6xl leading-none font-semibold tracking-[-0.05em] text-[var(--ink)] sm:text-8xl">
-                {dateStamp.day}
-              </p>
-            </div>
-
-            <div className="space-y-1.5 sm:text-right">
-              {event.campus?.short_name && (
-                <p className="text-2xl font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
-                  {event.campus.short_name}
-                </p>
-              )}
-              <p className="text-xs font-semibold tracking-[0.12em] text-[var(--muted)] uppercase">
-                {timeLabel} · {event.venue}
-              </p>
-            </div>
+        <div className="relative flex min-h-[260px] flex-wrap items-end justify-between gap-8 border-y border-[var(--ink)] py-8">
+          <div>
+            <p className="text-[15px] font-semibold text-[var(--muted)]">
+              {dateStamp.month} {dateStamp.year}
+            </p>
+            <p className="display text-[clamp(120px,18vw,220px)]">{dateStamp.day}</p>
+          </div>
+          <div className="relative h-[200px] w-[200px] shrink-0">
+            <Stamp spot={PHOTOS.eventFallback} ring={stampRing} size={200} style={{ inset: 0 }} />
           </div>
         </div>
       )}
 
       {/* 2-Column Editorial Layout */}
-      <div className="grid grid-cols-1 gap-10 border-t border-[var(--border)] pt-8 lg:grid-cols-12 lg:gap-12">
+      <div className="grid grid-cols-1 gap-10 pt-4 lg:grid-cols-12 lg:gap-12">
         <article className="space-y-6 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             {isCancelled && (
-              <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[11px] font-semibold tracking-[0.1em] text-rose-700 uppercase dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200">
+              <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[13px] font-semibold text-rose-700 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200">
                 {tEvents('cancelledBadge')}
               </span>
             )}
 
             {event.recurrence_rule !== 'none' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[11px] font-medium tracking-[0.1em] text-[var(--muted)] uppercase">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[13px] font-medium text-[var(--muted)]">
                 <RepeatIcon className="h-3 w-3" />
                 <span>
                   {event.recurrence_rule === 'weekly'
@@ -339,22 +320,22 @@ export default async function EventDetailPage({ params }: EventPageProps) {
 
         {/* Structured Metadata Table + Action Pills */}
         <aside className="space-y-8 lg:col-span-5">
-          <dl className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          <dl className="divide-y divide-[var(--border)] border-y border-[var(--ink)]">
             <div className="flex items-baseline justify-between gap-4 py-4">
-              <dt className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+              <dt className="text-[13px] font-semibold text-[var(--muted)]">
                 {tEvents('when')}
               </dt>
-              <dd className="text-right text-sm font-medium text-[var(--ink)]">
+              <dd className="text-right text-base font-semibold text-[var(--ink)]">
                 <div>{dateLabel}</div>
                 <div className="mt-0.5 text-xs text-[var(--muted)]">{timeLabel}</div>
               </dd>
             </div>
 
             <div className="flex items-baseline justify-between gap-4 py-4">
-              <dt className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+              <dt className="text-[13px] font-semibold text-[var(--muted)]">
                 {tEvents('where')}
               </dt>
-              <dd className="text-right text-sm font-medium text-[var(--ink)]">
+              <dd className="text-right text-base font-semibold text-[var(--ink)]">
                 <div>{event.venue}</div>
                 {event.campus?.area && (
                   <div className="mt-0.5 text-xs text-[var(--muted)]">
@@ -366,10 +347,10 @@ export default async function EventDetailPage({ params }: EventPageProps) {
 
             {event.campus && campusName && (
               <div className="flex items-baseline justify-between gap-4 py-4">
-                <dt className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+                <dt className="text-[13px] font-semibold text-[var(--muted)]">
                   {tEvents('organizedBy')}
                 </dt>
-                <dd className="text-right text-sm font-medium">
+                <dd className="text-right text-base font-semibold">
                   <Link
                     href={`/campuses/${encodeURIComponent(event.campus.code.toLowerCase())}`}
                     className="text-[var(--ink)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
@@ -385,10 +366,10 @@ export default async function EventDetailPage({ params }: EventPageProps) {
 
             {(event.contact_name || event.contact_phone) && (
               <div className="flex items-baseline justify-between gap-4 py-4">
-                <dt className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+                <dt className="text-[13px] font-semibold text-[var(--muted)]">
                   {tEvents('contact')}
                 </dt>
-                <dd className="text-right text-sm font-medium text-[var(--ink)]">
+                <dd className="text-right text-base font-semibold text-[var(--ink)]">
                   {event.contact_name && <div>{event.contact_name}</div>}
                   {event.contact_phone && (
                     <div className="mt-0.5 text-xs text-[var(--muted)]">

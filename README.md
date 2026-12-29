@@ -101,14 +101,19 @@ NEXT_PUBLIC_DEMO_MODE=false
 3. Save the database password securely in a password manager (you will need it for `pg_dump` backups).
 4. Copy **Project URL** and **anon public key** from **Project Settings -> API** into `.env.local` and Vercel.
 
-### Step 2: Run Database Migrations (0001 to 0004)
+### Step 2: Run Database Migrations (0001 to 0007)
 
-Open **SQL Editor** in the Supabase Dashboard (or use the Supabase CLI) and run the four migrations **in exact numerical order**:
+Open **SQL Editor** in the Supabase Dashboard (or use the Supabase CLI) and run the seven migrations **in exact numerical order**:
 
 1. `supabase/migrations/0001_schema.sql` — tables (`campuses`, `profiles`, `coordinator_campuses`, `user_invites`, `events`, `app_settings`, `audit_logs`), check constraints, and indexes.
 2. `supabase/migrations/0002_rls_policies.sql` — `SECURITY DEFINER` role helpers and strict Row Level Security policies on every table.
 3. `supabase/migrations/0003_storage_buckets.sql` — `event-posters-public` and `event-posters-private` buckets (256 KB limit, image MIME checks) and storage RLS policies.
 4. `supabase/migrations/0004_triggers_and_functions.sql` — `handle_new_user()` invite-matching trigger, `enforce_event_workflow()`, `protect_profile_role_fields()`, `log_audit_event()`, and `approve_recurrence_series()`.
+5. `supabase/migrations/0005_event_visit_assignments.sql` — team visit assignments for events.
+6. `supabase/migrations/0006_campus_directory_and_contacts.sql` — campus directory and team-only contact details.
+7. `supabase/migrations/0007_profile_details.sql` — profile phone, WhatsApp flag, bio and photo, plus the private `profile-photos` bucket.
+
+**Updating a live site:** apply any new migration *before* deploying the code that needs it. `npm run db:bootstrap -- --skip-seed` (with `POSTGRES_URL_NON_POOLING` set) applies only the migrations it has not recorded yet and leaves existing data alone.
 
 ### Step 3: Seed the 9 Ernakulam Campuses & Sample Events
 
@@ -118,7 +123,7 @@ Run `supabase/seed.sql` in the Supabase SQL Editor to populate:
 - Default `app_settings` row (`require_approval_for_core_team_meetings = false`).
 - Sample bilingual upcoming events using relative dates (`CURRENT_DATE + N`).
 
-*(Optional: Before public launch, you can delete the sample events from the Admin dashboard while keeping the 9 campuses.)*
+*(Optional: Before public launch, you can delete the sample events from the Admin dashboard while keeping the campuses.)*
 
 ### Step 4: Seed the First Admin Email in `user_invites`
 
@@ -192,7 +197,7 @@ pg_dump "postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@aws-0-ap-south-1.po
 ### Restoring from a `pg_dump` Backup
 
 ```bash
-# 1. On a fresh Supabase project, first run migrations 0001–0004 (or restore directly if full schema was dumped).
+# 1. On a fresh Supabase project, first run migrations 0001–0007 (or restore directly if full schema was dumped).
 # 2. Restore using psql:
 psql "postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@aws-0-ap-south-1.pooler.supabase.com:5432/postgres" \
   --file="ekm-jy-hub-backup-YYYY-MM-DD.sql"
@@ -259,7 +264,7 @@ Designed from day one to run smoothly on budget Android devices over flaky campu
 │   ├── i18n/                        # next-intl cookie locale setup
 │   └── lib/                         # Supabase clients, Demo Mode data layer, Zod validation, dates, .ics, share, image compression
 ├── supabase/
-│   ├── migrations/                  # 0001_schema, 0002_rls_policies, 0003_storage_buckets, 0004_triggers_and_functions
+│   ├── migrations/                  # 0001 to 0007, run in numerical order
 │   └── seed.sql                     # 9 real Ernakulam campuses + sample bilingual events
 ├── vercel.json                      # Daily /api/health cron + security & PWA headers
 └── README.md

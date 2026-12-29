@@ -296,18 +296,18 @@ export function EventForm({
   if (createdBanner) {
     const isApproved = createdBanner.status === 'approved';
     return (
-      <section className="mx-auto max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center shadow-sm space-y-5">
+      <section className="mx-auto max-w-xl py-8 text-center space-y-5 border-t border-[var(--ink)]">
         <div
           className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full border ${
             isApproved
-              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-              : 'border-amber-500/25 bg-amber-500/10 text-amber-600 dark:text-amber-400'
+              ? 'border-[var(--ink)] text-[var(--ink)]'
+              : 'border-[var(--red)] text-[var(--red)]'
           }`}
         >
           <CheckIcon className="h-5 w-5" />
         </div>
         <div className="space-y-2">
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <p className="text-[13px] font-medium text-[var(--muted)]">
             {isApproved ? tEvents('statusApproved') : tEvents('statusPending')}
           </p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">
@@ -329,7 +329,7 @@ export function EventForm({
           <button
             type="button"
             onClick={resetForAnotherEvent}
-            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border border-[var(--ink)] bg-transparent px-6 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
           >
             <PlusIcon className="h-4 w-4" />
             {tCoord('createEvent')}
@@ -346,24 +346,24 @@ export function EventForm({
     effectiveVisibility === 'public';
 
   const inputBase =
-    'w-full min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)]/70 transition-colors focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none';
+    'w-full min-h-[44px] py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)]/70 transition-colors focus:border-[var(--red)] focus:outline-none border-0 border-b border-[var(--ink)] bg-transparent rounded-none px-0';
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       {/* Resubmission Notice when editing an approved public event */}
       {showResubmissionNotice && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm text-[var(--ink)]">
-          <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div className="flex items-start gap-3 border-[var(--red)] py-4 text-sm text-[var(--ink)] border-t">
+          <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--red)]" />
           <p className="leading-relaxed">{tCoord('resubmissionNote')}</p>
         </div>
       )}
 
       {/* Quick Duplicate Previous Event Bar (Create Mode) */}
       {mode === 'create' && previousEvents.length > 0 && (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-5 space-y-2.5">
+        <div className="bg-[var(--surface-muted)] p-5 space-y-2.5">
           <label
             htmlFor="duplicate-select"
-            className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]"
+            className="flex items-center gap-2 text-[13px] font-medium text-[var(--muted)]"
           >
             <CopyIcon className="h-3.5 w-3.5" />
             {tCoord('duplicatePrevious')}
@@ -389,7 +389,7 @@ export function EventForm({
       {formError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-2xl border border-rose-500/25 bg-rose-500/10 p-4 text-sm font-medium text-rose-700 dark:text-rose-300"
+          className="flex items-start gap-2.5 border-[var(--red)] py-4 text-sm font-medium text-[var(--red)] border-t"
         >
           <AlertIcon className="mt-0.5 h-5 w-5 shrink-0" />
           <span>{formError}</span>
@@ -397,9 +397,9 @@ export function EventForm({
       )}
 
       {/* Event Type, Visibility Clarity & Campus */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-5">
+      <section className="py-5 space-y-5 border-t border-[var(--ink)]">
         <div className="space-y-3">
-          <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+          <span className="block text-[13px] font-medium text-[var(--muted)]">
             {tCoord('formType')}
           </span>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -417,12 +417,12 @@ export function EventForm({
                   key={opt.value}
                   type="button"
                   onClick={() => setEventType(opt.value)}
-                  className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+                  className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                     active
                       ? isPrivateOption
-                        ? 'border-indigo-600 bg-indigo-600 text-white'
+                        ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]'
                         : 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                      : 'border-[var(--border)] bg-transparent text-[var(--ink)] hover:border-[var(--accent)]'
+                      : 'border-[var(--border)] bg-transparent text-[var(--ink)] hover:border-[var(--ink)]'
                   }`}
                 >
                   {isPrivateOption && <LockIcon className="h-3.5 w-3.5" />}
@@ -433,10 +433,10 @@ export function EventForm({
           </div>
 
           {isCoreTeamMeeting ? (
-            <div className="flex items-start gap-2.5 rounded-xl border border-indigo-500/25 bg-indigo-500/10 px-4 py-3 text-xs text-[var(--ink)]">
-              <LockIcon className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+            <div className="flex items-start gap-2.5 border-[var(--ink)] px-4 py-3 text-sm text-[var(--ink)] border-t">
+              <LockIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
               <div className="space-y-0.5">
-                <p className="font-semibold text-indigo-700 dark:text-indigo-300">
+                <p className="font-semibold text-[var(--ink)]">
                   Private — visible only to Ernakulam Campus Team &amp; Ministry Admins.
                 </p>
                 <p className="text-[var(--muted)]">
@@ -447,8 +447,8 @@ export function EventForm({
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 py-2.5 text-xs text-[var(--muted)]">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+            <div className="flex items-center gap-2 bg-[var(--surface-muted)] px-3.5 py-2.5 text-sm text-[var(--muted)]">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--ink)]" />
               <span>
                 <strong className="font-medium text-[var(--ink)]">Public event</strong> —
                 Gatherings &amp; Celebrations are visible to everyone once approved.
@@ -460,7 +460,7 @@ export function EventForm({
         <div className="space-y-1.5">
           <label
             htmlFor="campus-select"
-            className="block text-xs font-semibold text-[var(--ink)]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             {tCoord('formCampus')}
           </label>
@@ -478,7 +478,7 @@ export function EventForm({
             ))}
           </select>
           {fieldErrors.campus_id?.[0] && (
-            <p className="text-xs text-rose-600 dark:text-rose-400">
+            <p className="text-sm text-[var(--red)]">
               {fieldErrors.campus_id[0]}
             </p>
           )}
@@ -486,11 +486,11 @@ export function EventForm({
       </section>
 
       {/* Event Title, Description & Prominent Poster Upload */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-5">
+      <section className="py-5 space-y-5 border-t border-[var(--ink)]">
         <div className="space-y-1.5">
           <label
             htmlFor="title-en"
-            className="block text-xs font-semibold text-[var(--ink)]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Event Title
           </label>
@@ -505,7 +505,7 @@ export function EventForm({
             className={inputBase}
           />
           {fieldErrors.title_en?.[0] && (
-            <p className="text-xs text-rose-600 dark:text-rose-400">
+            <p className="text-sm text-[var(--red)]">
               {fieldErrors.title_en[0]}
             </p>
           )}
@@ -514,7 +514,7 @@ export function EventForm({
         <div className="space-y-1.5">
           <label
             htmlFor="desc-en"
-            className="block text-xs font-semibold text-[var(--ink)]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Description{' '}
             <span className="font-normal text-[var(--muted)]">
@@ -544,12 +544,12 @@ export function EventForm({
       </section>
 
       {/* Date, Time & Venue */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-4">
+      <section className="py-5 space-y-4 border-t border-[var(--ink)]">
         <div className="grid gap-3.5 sm:grid-cols-3">
           <div className="space-y-1.5">
             <label
               htmlFor="event-date"
-              className="block text-xs font-semibold text-[var(--ink)]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               {tCoord('formDate')}
             </label>
@@ -565,7 +565,7 @@ export function EventForm({
               className={inputBase}
             />
             {fieldErrors.event_date?.[0] && (
-              <p className="text-xs text-rose-600 dark:text-rose-400">
+              <p className="text-sm text-[var(--red)]">
                 {fieldErrors.event_date[0]}
               </p>
             )}
@@ -574,7 +574,7 @@ export function EventForm({
           <div className="space-y-1.5">
             <label
               htmlFor="start-time"
-              className="block text-xs font-semibold text-[var(--ink)]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               {tCoord('formStartTime')}
             </label>
@@ -590,7 +590,7 @@ export function EventForm({
               className={inputBase}
             />
             {fieldErrors.start_time?.[0] && (
-              <p className="text-xs text-rose-600 dark:text-rose-400">
+              <p className="text-sm text-[var(--red)]">
                 {fieldErrors.start_time[0]}
               </p>
             )}
@@ -599,7 +599,7 @@ export function EventForm({
           <div className="space-y-1.5">
             <label
               htmlFor="end-time"
-              className="block text-xs font-semibold text-[var(--ink)]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               {tCoord('formEndTime')}{' '}
               <span className="font-normal text-[var(--muted)]">
@@ -614,7 +614,7 @@ export function EventForm({
               className={inputBase}
             />
             {fieldErrors.end_time?.[0] && (
-              <p className="text-xs text-rose-600 dark:text-rose-400">
+              <p className="text-sm text-[var(--red)]">
                 {fieldErrors.end_time[0]}
               </p>
             )}
@@ -624,7 +624,7 @@ export function EventForm({
         <div className="space-y-1.5">
           <label
             htmlFor="venue"
-            className="block text-xs font-semibold text-[var(--ink)]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             {tCoord('formVenue')}
           </label>
@@ -639,7 +639,7 @@ export function EventForm({
             className={inputBase}
           />
           {fieldErrors.venue?.[0] && (
-            <p className="text-xs text-rose-600 dark:text-rose-400">
+            <p className="text-sm text-[var(--red)]">
               {fieldErrors.venue[0]}
             </p>
           )}
@@ -648,7 +648,7 @@ export function EventForm({
         <div className="space-y-1.5">
           <label
             htmlFor="maps-url"
-            className="block text-xs font-semibold text-[var(--ink)]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             {tCoord('formMapsUrl')}{' '}
             <span className="font-normal text-[var(--muted)]">
@@ -665,7 +665,7 @@ export function EventForm({
             className={inputBase}
           />
           {fieldErrors.maps_url?.[0] && (
-            <p className="text-xs text-rose-600 dark:text-rose-400">
+            <p className="text-sm text-[var(--red)]">
               {fieldErrors.maps_url[0]}
             </p>
           )}
@@ -674,8 +674,8 @@ export function EventForm({
 
       {/* Recurrence (Create mode only) */}
       {mode === 'create' && (
-        <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-3.5">
-          <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+        <section className="py-5 space-y-3.5 border-t border-[var(--ink)]">
+          <span className="flex items-center gap-2 text-[13px] font-medium text-[var(--muted)]">
             <RepeatIcon className="h-3.5 w-3.5" />
             {tCoord('formRecurrence')}
           </span>
@@ -694,10 +694,10 @@ export function EventForm({
                   key={opt.value}
                   type="button"
                   onClick={() => handleRecurrenceRuleChange(opt.value)}
-                  className={`min-h-[44px] rounded-full border px-3 py-2 text-xs font-medium transition-colors ${
+                  className={`min-h-[44px] rounded-full border px-3 py-2 text-sm font-medium transition-colors ${
                     active
                       ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                      : 'border-[var(--border)] bg-transparent text-[var(--ink)] hover:border-[var(--accent)]'
+                      : 'border-[var(--border)] bg-transparent text-[var(--ink)] hover:border-[var(--ink)]'
                   }`}
                 >
                   {opt.label}
@@ -707,11 +707,11 @@ export function EventForm({
           </div>
 
           {recurrenceRule !== 'none' && (
-            <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-4">
+            <div className="space-y-3 bg-[var(--surface-muted)] p-4">
               <div className="flex items-center justify-between gap-3">
                 <label
                   htmlFor="recurrence-count"
-                  className="text-xs font-medium text-[var(--ink)]"
+                  className="text-sm font-medium text-[var(--ink)]"
                 >
                   {tCoord('recurrenceCount')} (
                   {recurrenceRule === 'weekly' ? '2–8' : '2–6'})
@@ -733,7 +733,7 @@ export function EventForm({
                       ),
                     )
                   }
-                  className="min-h-[40px] w-20 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-center text-sm font-semibold text-[var(--ink)]"
+                  className="min-h-[40px] w-20 px-3 text-center text-sm font-semibold text-[var(--ink)] border-t border-[var(--ink)]"
                 />
               </div>
               {recurrencePreviewDates.length > 0 && (
@@ -741,7 +741,7 @@ export function EventForm({
                   {recurrencePreviewDates.map((d) => (
                     <span
                       key={d}
-                      className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted)]"
+                      className="inline-flex text-[var(--muted)] items-center text-[13px] font-semibold"
                     >
                       {formatEventDate(d, 'en')}
                     </span>
@@ -754,12 +754,12 @@ export function EventForm({
       )}
 
       {/* Contact Details */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+      <section className="py-5 border-t border-[var(--ink)]">
         <div className="grid gap-3.5 sm:grid-cols-2">
           <div className="space-y-1.5">
             <label
               htmlFor="contact-name"
-              className="block text-xs font-semibold text-[var(--ink)]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               {tCoord('formContactName')}{' '}
               <span className="font-normal text-[var(--muted)]">
@@ -780,7 +780,7 @@ export function EventForm({
           <div className="space-y-1.5">
             <label
               htmlFor="contact-phone"
-              className="block text-xs font-semibold text-[var(--ink)]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               {tCoord('formContactPhone')}{' '}
               <span className="font-normal text-[var(--muted)]">
@@ -797,7 +797,7 @@ export function EventForm({
               className={inputBase}
             />
             {fieldErrors.contact_phone?.[0] && (
-              <p className="text-xs text-rose-600 dark:text-rose-400">
+              <p className="text-sm text-[var(--red)]">
                 {fieldErrors.contact_phone[0]}
               </p>
             )}
@@ -809,7 +809,7 @@ export function EventForm({
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
         <Link
           href="/coordinator"
-          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[var(--ink)] bg-transparent px-6 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
         >
           {tCommon('cancel')}
         </Link>

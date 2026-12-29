@@ -46,17 +46,17 @@ export function AdminSettingsTab({ settings }: AdminSettingsTabProps) {
 
   return (
     <div className="space-y-5">
-      <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+      <h2 className="display text-[clamp(36px,4.4vw,56px)]">
         {tAdmin('settingsTitle')}
       </h2>
 
       {feedback && (
         <div
           role="status"
-          className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium ${
+          className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-t border-[var(--ink)] ${
             feedback.type === 'ok'
-              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-              : 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+              ? 'border-[var(--ink)] text-[var(--ink)]'
+              : 'border-[var(--red)] text-[var(--red)]'
           }`}
         >
           {feedback.type === 'ok' && <CheckIcon className="h-4 w-4 shrink-0" />}
@@ -64,16 +64,16 @@ export function AdminSettingsTab({ settings }: AdminSettingsTabProps) {
         </div>
       )}
 
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm space-y-5">
+      <section className="py-6 space-y-5 border-t border-[var(--ink)]">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <LockIcon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <LockIcon className="h-4 w-4 text-[var(--ink)]" />
               <h3 className="text-sm font-semibold text-[var(--ink)]">
                 {tAdmin('requireApprovalCoreLabel')}
               </h3>
             </div>
-            <p className="text-xs leading-relaxed text-[var(--muted)]">
+            <p className="text-sm leading-relaxed text-[var(--muted)]">
               {tAdmin('requireApprovalCoreDesc')}
             </p>
           </div>
@@ -101,14 +101,14 @@ export function AdminSettingsTab({ settings }: AdminSettingsTabProps) {
           </button>
         </div>
 
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-xs text-[var(--ink)]">
+        <div className="bg-[var(--surface-muted)] px-4 py-3 text-sm text-[var(--ink)]">
           {requireApproval
             ? tCoord('coreMeetingRequiresApprovalNote')
             : tCoord('coreMeetingAutoApproveNote')}
         </div>
 
         {settings.updated_at && (
-          <p className="text-[11px] text-[var(--muted)]">
+          <p className="text-[13px] text-[var(--muted)]">
             {tAdmin('auditTime')}: {formatTimestamp(settings.updated_at, 'en')}
           </p>
         )}

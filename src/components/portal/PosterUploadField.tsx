@@ -113,14 +113,14 @@ export function PosterUploadField({
           </span>
         </label>
         {metaText && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex items-center gap-1 text-[var(--ink)] text-[13px] font-semibold">
             <CheckIcon className="h-3 w-3" />
             {metaText}
           </span>
         )}
       </div>
 
-      <p className="text-xs leading-relaxed text-[var(--muted)]">
+      <p className="text-sm leading-relaxed text-[var(--muted)]">
         Upload event poster (auto-optimized to WebP ≤ 200 KB for fast mobile viewing).
       </p>
 
@@ -135,19 +135,19 @@ export function PosterUploadField({
       />
 
       {previewUrl ? (
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]">
+        <div className="overflow-hidden bg-[var(--surface-muted)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={previewUrl}
             alt="Event poster preview"
-            className="max-h-64 w-full object-contain bg-black/5 dark:bg-black/30"
+            className="max-h-64 w-full object-contain"
           />
           <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface)] px-4 py-2.5">
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={compressing}
-              className="inline-flex min-h-[38px] items-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-4 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+              className="inline-flex min-h-[38px] items-center rounded-full border border-[var(--ink)] bg-[var(--surface-muted)] px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
             >
               {compressing ? tCoord('formPosterCompressing') : 'Change'}
             </button>
@@ -155,7 +155,7 @@ export function PosterUploadField({
               type="button"
               onClick={handleRemove}
               disabled={compressing}
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-rose-500/25 px-4 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-500/10 dark:text-rose-300"
+              className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-[var(--red)] px-4 text-sm font-medium text-[var(--red)] transition-colors hover:bg-[var(--surface-muted)]"
             >
               <XIcon className="h-3.5 w-3.5" />
               Remove
@@ -173,13 +173,13 @@ export function PosterUploadField({
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
           disabled={compressing}
-          className={`flex min-h-[132px] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-6 text-center transition-colors ${
+          className={`flex min-h-[132px] w-full flex-col items-center justify-center gap-2 border-2 border-dashed px-4 py-6 text-center transition-colors ${
             dragging
               ? 'border-[var(--accent)] bg-[var(--surface-muted)]'
-              : 'border-[var(--border)] bg-[var(--surface-muted)]/60 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]'
+              : 'border-[var(--border)] bg-[var(--surface-muted)]/60 hover:border-[var(--ink)] hover:bg-[var(--surface-muted)]'
           }`}
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] shadow-xs">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-transparent text-[var(--ink)]">
             <svg
               className="h-5 w-5"
               viewBox="0 0 24 24"
@@ -200,7 +200,7 @@ export function PosterUploadField({
               ? tCoord('formPosterCompressing')
               : 'Tap or drop an event poster image'}
           </span>
-          <span className="text-xs text-[var(--muted)]">
+          <span className="text-sm text-[var(--muted)]">
             JPG, PNG, or WebP · Max 5 MB
           </span>
         </button>
@@ -209,7 +209,7 @@ export function PosterUploadField({
       {error && (
         <p
           role="alert"
-          className="flex items-center gap-2 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300"
+          className="flex items-center gap-2 border-[var(--red)] px-3.5 py-2.5 text-sm font-medium text-[var(--red)] border-t"
         >
           <AlertIcon className="h-4 w-4 shrink-0" />
           <span>{error}</span>

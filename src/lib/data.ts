@@ -31,6 +31,7 @@ import {
   eventUpdateSchema,
   inviteCreateSchema,
   profileAdminUpdateSchema,
+  profileSelfUpdateSchema,
   visitAssignmentCreateSchema,
   visitAssignmentIdSchema,
   visitAssignmentRespondSchema,
@@ -39,6 +40,7 @@ import {
   type EventUpdateInput,
   type InviteCreateInput,
   type ProfileAdminUpdateInput,
+  type ProfileSelfUpdateInput,
   type VisitAssignmentCreateInput,
 } from './validation';
 
@@ -1465,6 +1467,78 @@ export async function updateProfileAsAdmin(
     ...(data as ProfileWithCampuses),
     managed_campus_ids: managedCampusIds,
   };
+}
+
+// ============================================================================
+// OWN PROFILE (self-edit: name, phone, bio, photo; never role/campus/status)
+// ============================================================================
+
+/** Signed URL for a profile photo, or the data URL used in demo mode. */
+export async function resolveProfilePhotoUrl(
+  profile: Pick<Profile, 'photo_path'>,
+): Promise<string | null> {
+  if (!profile.photo_path) return null;
+  if (/^data:/.test(profile.photo_path)) return profile.photo_path;
+  if (isDemoMode()) return null;
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.storage
+    .from('profile-photos')
+    .createSignedUrl(profile.photo_path, 3600);
+  return error ? null : (data?.signedUrl ?? null);
+}
+
+/**
+ * Updates the signed-in person's own profile. `photoPath` is a new photo already
+ * stored under "<id>/" (or a data URL in demo mode); undefined keeps the current one.
+ */
+export async function updateOwnProfile(
+  input: ProfileSelfUpdateInput,
+  photoPath?: string,
+): Promise<Profile> {
+  const session = await getCurrentSession();
+  if (!session || !session.profile.is_active) {
+    throw new Error('Forbidden: sign in to edit your profile');
+  }
+  const parsed = profileSelfUpdateSchema.parse(input);
+  const previousPhoto = session.profile.photo_path;
+  const nextPhoto = photoPath ?? (parsed.remove_photo ? null : previousPhoto);
+  const changes = {
+    full_name: parsed.full_name,
+    phone: parsed.phone ?? null,
+    phone_is_whatsapp: parsed.phone_is_whatsapp,
+    bio: parsed.bio ?? null,
+    photo_path: nextPhoto,
+  };
+
+  if (isDemoMode()) {
+    const store = getDemoStore();
+    const idx = store.profiles.findIndex((p) => p.id === session.id);
+    if (idx === -1) throw new Error('Profile not found');
+    const updated: Profile = { ...store.profiles[idx], ...changes, updated_at: new Date().toISOString() };
+    store.profiles[idx] = updated;
+    recordDemoAudit(session, 'profile.self_updated', 'profile', session.id, {
+      fields: Object.keys(changes),
+    });
+    return updated;
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) throw new Error('Supabase client unavailable');
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({ ...changes, updated_at: new Date().toISOString() })
+    .eq('id', session.id)
+    .select('*')
+    .single();
+  if (error) throw new Error(error.message);
+
+  // Best effort: drop the old photo once the new path is saved.
+  if (previousPhoto && previousPhoto !== nextPhoto && !/^data:/.test(previousPhoto)) {
+    await supabase.storage.from('profile-photos').remove([previousPhoto]);
+  }
+  return data as Profile;
 }
 
 // ============================================================================

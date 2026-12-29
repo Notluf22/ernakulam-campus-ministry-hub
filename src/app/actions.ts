@@ -20,6 +20,7 @@ import {
   revokeInvite,
   updateAppSettings,
   updateEvent,
+  updateOwnProfile,
   updateProfileAsAdmin,
   upsertCampus,
 } from '@/lib/data';
@@ -33,6 +34,7 @@ import {
   type EventVisibility,
   type EventWithCampus,
   type PosterBucket,
+  type Profile,
   type ProfileWithCampuses,
   type UserInvite,
   type UserRole,
@@ -46,6 +48,7 @@ import {
   inviteCreateSchema,
   MAX_POSTER_UPLOAD_BYTES,
   profileAdminUpdateSchema,
+  profileSelfUpdateSchema,
   validatePosterFileMeta,
   visitAssignmentCreateSchema,
   visitAssignmentIdSchema,
@@ -919,6 +922,81 @@ export async function deleteVisitAssignmentAction(id: string): Promise<ActionRes
     return {
       ok: false,
       error: err instanceof Error ? err.message : 'Failed to remove visit assignment.',
+    };
+  }
+}
+
+// ============================================================================
+// OWN PROFILE
+// ============================================================================
+
+/** Stores an already-compressed photo in the person's own folder; data URL in demo mode. */
+async function storeProfilePhoto(file: File, userId: string): Promise<string> {
+  const meta = validatePosterFileMeta({ type: file.type, size: file.size });
+  if (!meta.ok) {
+    throw new Error(
+      meta.errorKey === 'invalidImageType'
+        ? 'Only JPG, PNG, or WebP images are supported.'
+        : 'Image is too large. Please pick a file under 5 MB.',
+    );
+  }
+  if (file.size > MAX_POSTER_UPLOAD_BYTES) {
+    throw new Error('That photo is still over 256 KB after compressing. Try a smaller one.');
+  }
+  const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (isDemoMode()) {
+    return `data:${file.type};base64,${buffer.toString('base64')}`;
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) throw new Error('Storage client unavailable');
+  const ext = file.type === 'image/webp' ? 'webp' : file.type === 'image/png' ? 'png' : 'jpg';
+  const path = `${userId}/${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage.from('profile-photos').upload(path, buffer, {
+    contentType: file.type,
+    cacheControl: '3600',
+    upsert: false,
+  });
+  if (error) throw new Error(`Photo upload failed: ${error.message}`);
+  return path;
+}
+
+export async function updateOwnProfileAction(formData: FormData): Promise<ActionResult<Profile>> {
+  try {
+    const session = await getCurrentSession();
+    if (!session || !session.profile.is_active) {
+      return { ok: false, error: 'Sign in to edit your profile.' };
+    }
+
+    const parsed = profileSelfUpdateSchema.safeParse({
+      full_name: getStringField(formData, 'full_name'),
+      phone: getStringField(formData, 'phone'),
+      phone_is_whatsapp: formData.get('phone_is_whatsapp') === 'on',
+      bio: getStringField(formData, 'bio'),
+      remove_photo: formData.get('remove_photo') === 'on',
+    });
+    if (!parsed.success) {
+      const flat = parsed.error.flatten();
+      return {
+        ok: false,
+        error: 'Please check the highlighted fields.',
+        fieldErrors: flat.fieldErrors as Record<string, string[]>,
+      };
+    }
+
+    const photo = formData.get('photo');
+    const photoPath =
+      photo instanceof File && photo.size > 0 ? await storeProfilePhoto(photo, session.id) : undefined;
+
+    const updated = await updateOwnProfile(parsed.data, photoPath);
+    revalidatePath('/me');
+    revalidatePath('/me/profile');
+    return { ok: true, data: updated };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Could not save your profile.',
     };
   }
 }
