@@ -20,7 +20,7 @@ export function Stamp({ spot, ring, size = 230, style }: Props) {
         </text>
       </svg>
       <div className={s.stampPhoto}>
-        <Photo spot={spot} />
+        <Photo spot={spot} still />
         <span aria-hidden="true" className={s.duo} />
       </div>
     </div>

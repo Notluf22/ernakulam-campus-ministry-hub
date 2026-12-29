@@ -1,12 +1,21 @@
-// One photo spot: the photo in black and white, or a labelled placeholder until one is added.
+// One photo spot: black and white with colour under the pointer, or a labelled placeholder until one is added.
 // Uses a plain <img> so Supabase poster URLs work without image-domain config.
 import type { CSSProperties } from 'react';
 import type { PhotoSpot } from '@/lib/photos';
+import { ColorSpot } from './ColorSpot';
 import s from './photo.module.css';
 
-type Props = { spot: PhotoSpot; dark?: boolean; priority?: boolean; color?: boolean };
+type Props = {
+  spot: PhotoSpot;
+  dark?: boolean;
+  priority?: boolean;
+  /** Always in colour. */
+  color?: boolean;
+  /** Always black and white: for photos behind text or under a tint. */
+  still?: boolean;
+};
 
-export function Photo({ spot, dark = false, priority = false, color = false }: Props) {
+export function Photo({ spot, dark = false, priority = false, color = false, still = false }: Props) {
   if (!spot.src) {
     return (
       <div className={`${s.empty} ${dark ? s.emptyDark : ''}`} role="img" aria-label={spot.alt}>
@@ -14,13 +23,15 @@ export function Photo({ spot, dark = false, priority = false, color = false }: P
       </div>
     );
   }
+  const loading = priority ? 'eager' : 'lazy';
+  if (!color && !still) return <ColorSpot src={spot.src} alt={spot.alt} loading={loading} />;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className={color ? s.imgColor : s.img}
       src={spot.src}
       alt={spot.alt}
-      loading={priority ? 'eager' : 'lazy'}
+      loading={loading}
       decoding="async"
     />
   );

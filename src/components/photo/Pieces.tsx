@@ -42,7 +42,7 @@ export function HalftoneBackdrop({ spot, children, className = "" }: {
 }) {
   return (
     <section className={`${p.backdrop} ${className}`}>
-      <Photo spot={spot} dark />
+      <Photo spot={spot} dark still />
       <span aria-hidden="true" className={p.darken} />
       <span aria-hidden="true" className={p.coarseDots} />
       <div className={p.backdropContent}>{children}</div>

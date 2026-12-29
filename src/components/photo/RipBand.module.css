@@ -3,6 +3,12 @@
 .piece { position: absolute; left: 0; right: 0; pointer-events: none; }
 .topPiece { top: 0; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
 .bottomPiece { bottom: 0; filter: drop-shadow(0 -8px 10px rgba(0, 0, 0, 0.35)); }
+/* The pieces start --close px toward the middle; this spare paper covers the gap that leaves at the outer edges. */
+.topPiece::before, .bottomPiece::after {
+  content: ''; position: absolute; left: 0; right: 0; height: calc(var(--close) + 2px); background: var(--paper);
+}
+.topPiece::before { bottom: calc(100% - 1px); }
+.bottomPiece::after { top: calc(100% - 1px); }
 .paper { position: absolute; inset: 0; background: var(--paper); padding: 56px var(--gutter) 0; display: flex; align-items: flex-start; }
 .paperBottom { padding: 0 var(--gutter) 48px; align-items: flex-end; }
 .content { width: 100%; max-width: var(--max); margin: 0 auto; pointer-events: auto; }
@@ -19,7 +25,7 @@
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --rip;
-      animation-range: entry 30% cover 55%;
+      animation-range: entry 30% cover 45%;
     }
     .topPiece { animation-name: ripTop; }
     .bottomPiece { animation-name: ripBottom; }

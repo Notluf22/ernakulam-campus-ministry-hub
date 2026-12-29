@@ -101,7 +101,7 @@ export default async function HomePage() {
         <RipBand
           spot={PHOTOS.home.rip}
           label={`${tLanding('ripTop')}. ${tLanding('ripBottom')}.`}
-          height={640}
+          height={790}
           topHeight={260}
           bottomHeight={250}
           top={

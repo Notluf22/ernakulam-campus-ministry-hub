@@ -9,6 +9,4 @@
 .frame { position: relative; aspect-ratio: 3 / 2; }
 .clip { position: absolute; inset: 0; overflow: hidden; }
 .num { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--film-muted); }
-.mark, .markWide { position: absolute; pointer-events: none; z-index: 2; }
-.mark { inset: 0; width: 100%; height: 100%; }
-.markWide { inset: -14px -18px; width: calc(100% + 36px); height: calc(100% + 28px); }
+.mark { position: absolute; pointer-events: none; z-index: 2; inset: -14px -18px; width: calc(100% + 36px); height: calc(100% + 28px); }

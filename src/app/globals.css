@@ -4,6 +4,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Radius of the colour circle on photos (photo.module.css); registered so it can animate. */
+@property --spot-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
 @font-face {
   font-family: "Noto Sans Malayalam";
   src: url("/fonts/noto-sans-malayalam.woff2") format("woff2");
