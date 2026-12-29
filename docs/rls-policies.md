@@ -49,7 +49,7 @@ Every table in the `public` schema has `ALTER TABLE ... ENABLE ROW LEVEL SECURIT
 | `campuses_admin_update` | `UPDATE` | `authenticated` | `USING/WITH CHECK ((select public.is_admin()))` |
 | `campuses_admin_delete` | `DELETE` | `authenticated` | `USING ((select public.is_admin()))` |
 
-> **Public Fresher Welcome Columns (`0008_campus_welcome_info.sql`):** `welcome_note` (max 500 chars via `campuses_welcome_note_length_check`) and `whatsapp_group_url` (strictly `https://chat.whatsapp.com/...` via `campuses_whatsapp_group_url_check`, blocking `wa.me` or personal phone URLs) live on `public.campuses` so freshers can see public welcome info and join fellowship groups without exposing any personal phone numbers. Writes remain admin-only via `campuses_admin_insert` / `campuses_admin_update`.
+> **Public Fresher Welcome Columns (`0008` / `0009`):** `welcome_note` (max 500 chars via `campuses_welcome_note_length_check`) and `whatsapp_group_url` (validated by `campuses_whatsapp_group_url_check` in `0009_campus_whatsapp_chat_url.sql` to allow only `https://wa.me/<8-15 digits>` direct ministry chat links or `https://chat.whatsapp.com/...` group invite links) live on `public.campuses` for public fresher onboarding. Writes remain admin-only via `campuses_admin_insert` / `campuses_admin_update`.
 
 ### 3.2 `public.profiles`
 
@@ -119,6 +119,7 @@ Every table in the `public` schema has `ALTER TABLE ... ENABLE ROW LEVEL SECURIT
 | `app_settings_admin_update` | `UPDATE` | `authenticated` | `USING ((select public.is_admin())) WITH CHECK ((select public.is_admin()) AND id = 1)` |
 
 - `INSERT`, `DELETE`, and `TRUNCATE` privileges are revoked from `PUBLIC`, `anon`, and `authenticated`. A `CHECK (id = 1)` constraint enforces the singleton row.
+- Migration `0009_campus_whatsapp_chat_url.sql` adds `welcome_whatsapp_url` (validated by `app_settings_welcome_whatsapp_url_check` for `https://wa.me/...` or `https://chat.whatsapp.com/...`) and exposes **only** that column to `anon`/`authenticated` via the narrow `SECURITY DEFINER` function `public.get_welcome_whatsapp_url()` (`STABLE`, fixed `search_path = public`), keeping all other `app_settings` columns strictly team-only.
 
 ### 3.7 `public.audit_logs` (Append-Only)
 

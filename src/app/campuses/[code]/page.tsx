@@ -6,10 +6,12 @@ import { getTranslations } from 'next-intl/server';
 import {
   getCampusByCodeOrId,
   getCurrentSession,
+  getPublicWelcomeWhatsappUrl,
   listCoreTeamEvents,
   listPublicEvents,
 } from '@/lib/data';
 import { formatEventTime, formatWeekdayName } from '@/lib/dates';
+import { buildCampusWelcomeWhatsappUrl } from '@/lib/share';
 import {
   getLocalizedCampusName,
   isActiveTeamRole,
@@ -53,6 +55,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
     tCommon,
     publicByCode,
     coreByCode,
+    defaultWelcomeWhatsappUrl,
   ] = await Promise.all([
     getCampusByCodeOrId(decodedCode),
     getCurrentSession(),
@@ -61,6 +64,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
     getTranslations('common'),
     listPublicEvents({ campusCode: decodedCode, dateRange: 'upcoming' }),
     listCoreTeamEvents({ campusCode: decodedCode, dateRange: 'upcoming' }),
+    getPublicWelcomeWhatsappUrl(),
   ]);
 
   if (!campus || !campus.is_active) {
@@ -126,7 +130,10 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
       : gatheringSchedule
         ? tCampuses('firstTimeDefault')
         : tCampuses('firstTimeNoSchedule');
-  const whatsappGroupUrl = campus.whatsapp_group_url?.trim() || null;
+  const welcomeWhatsappHref = buildCampusWelcomeWhatsappUrl(
+    campus.whatsapp_group_url || defaultWelcomeWhatsappUrl,
+    campus.short_name,
+  );
 
   const cardLabels: EventCardLabels = {
     typeGathering: tEvents('typeGathering'),
@@ -303,11 +310,11 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
             </p>
           </div>
 
-          {(whatsappGroupUrl || campus.maps_url) && (
+          {(welcomeWhatsappHref || campus.maps_url) && (
             <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-              {whatsappGroupUrl && (
+              {welcomeWhatsappHref && (
                 <a
-                  href={whatsappGroupUrl}
+                  href={welcomeWhatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn"
@@ -321,7 +328,7 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
                   href={campus.maps_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={whatsappGroupUrl ? 'btn btn-ghost' : 'btn'}
+                  className={welcomeWhatsappHref ? 'btn btn-ghost' : 'btn'}
                 >
                   <MapPinIcon className="h-4 w-4 shrink-0" />
                   <span>{tCommon('openMaps')}</span>

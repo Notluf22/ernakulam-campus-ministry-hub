@@ -264,3 +264,27 @@ export function buildGoogleCalendarVisitUrl(
 
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
+
+/**
+ * Builds the Campus Welcome Card WhatsApp CTA URL from a per-campus or global link.
+ * For direct `https://wa.me/...` chat links without an existing `text=` query param,
+ * appends a friendly pre-filled greeting mentioning the student's campus.
+ */
+export function buildCampusWelcomeWhatsappUrl(
+  baseUrl: string | null | undefined,
+  campusName: string,
+): string | null {
+  const trimmed = baseUrl?.trim();
+  if (!trimmed) return null;
+
+  if (trimmed.startsWith('https://wa.me/')) {
+    const hasTextParam = /[?&]text=/i.test(trimmed);
+    if (!hasTextParam) {
+      const greeting = `Hi! I'm from ${campusName} and I'd like to connect with Jesus Youth Ernakulam.`;
+      const separator = trimmed.includes('?') ? '&' : '?';
+      return `${trimmed}${separator}text=${encodeURIComponent(greeting)}`;
+    }
+  }
+
+  return trimmed;
+}

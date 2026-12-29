@@ -248,11 +248,11 @@
     "firstTimeDefault": "Drop in at our regular weekly gathering — no sign-up needed, everyone is welcome.",
     "firstTimeDefaultWithContact": "Drop in at our regular weekly gathering — no sign-up needed. Ask for {name} when you arrive.",
     "firstTimeNoSchedule": "This campus has an active Jesus Youth presence. Reach out or visit a nearby Ernakulam gathering anytime.",
-    "joinWhatsappGroup": "Join campus WhatsApp group",
+    "joinWhatsappGroup": "Message us on WhatsApp",
     "welcomeNoteLabel": "Fresher welcome note (public, optional)",
     "welcomeNotePlaceholder": "e.g. Meet us outside the main chapel right after 4th hour — freshers are always welcome!",
-    "whatsappGroupUrlLabel": "Campus WhatsApp group invite link (public, optional)",
-    "whatsappGroupUrlPlaceholder": "https://chat.whatsapp.com/..."
+    "whatsappGroupUrlLabel": "Campus WhatsApp chat or group link (public, optional)",
+    "whatsappGroupUrlPlaceholder": "https://wa.me/91... or https://chat.whatsapp.com/..."
   },
   "me": {
     "title": "My Portal",
@@ -379,6 +379,10 @@
     "settingsTitle": "Ministry Settings",
     "requireApprovalCoreLabel": "Require Admin approval for Core Team meetings",
     "requireApprovalCoreDesc": "When off, coordinators can publish private Core Team meetings immediately without waiting for Admin approval.",
+    "welcomeWhatsappLabel": "Default Welcome Card WhatsApp Chat",
+    "welcomeWhatsappHint": "Used on every campus \"First time joining?\" card unless a campus sets its own link. Paste a https://wa.me/91... chat link once confirmed.",
+    "welcomeWhatsappPlaceholder": "https://wa.me/91...",
+    "saveWelcomeWhatsapp": "Save WhatsApp link",
     "auditTitle": "Recent Audit Activity",
     "auditEmpty": "No audit entries recorded yet.",
     "auditActor": "By",

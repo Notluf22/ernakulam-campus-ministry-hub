@@ -132,6 +132,7 @@ export interface EventVisitAssignmentWithEvent extends EventVisitAssignment {
 export interface AppSettings {
   id: 1;
   require_approval_for_core_team_meetings: boolean;
+  welcome_whatsapp_url: string | null;
   updated_by: string | null;
   updated_at: string;
 }

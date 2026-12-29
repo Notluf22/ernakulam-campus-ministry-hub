@@ -1555,6 +1555,23 @@ export async function updateOwnProfile(
 // APP SETTINGS & AUDIT LOGS
 // ============================================================================
 
+export const getPublicWelcomeWhatsappUrl = cache(async (): Promise<string | null> => {
+  const envFallback = process.env.NEXT_PUBLIC_WELCOME_WHATSAPP_URL?.trim() || null;
+
+  if (isDemoMode()) {
+    return getDemoStore().settings.welcome_whatsapp_url ?? envFallback;
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return envFallback;
+
+  const { data, error } = await supabase.rpc('get_welcome_whatsapp_url');
+  if (!error && typeof data === 'string' && data.trim()) {
+    return data.trim();
+  }
+  return envFallback;
+});
+
 export const getAppSettings = cache(async (): Promise<AppSettings> => {
   if (isDemoMode()) {
     return getDemoStore().settings;
@@ -1565,6 +1582,7 @@ export const getAppSettings = cache(async (): Promise<AppSettings> => {
     return {
       id: 1,
       require_approval_for_core_team_meetings: false,
+      welcome_whatsapp_url: null,
       updated_by: null,
       updated_at: new Date().toISOString(),
     };
@@ -1580,15 +1598,20 @@ export const getAppSettings = cache(async (): Promise<AppSettings> => {
     return {
       id: 1,
       require_approval_for_core_team_meetings: false,
+      welcome_whatsapp_url: null,
       updated_by: null,
       updated_at: new Date().toISOString(),
     };
   }
-  return data as AppSettings;
+  return {
+    ...(data as AppSettings),
+    welcome_whatsapp_url: (data as Partial<AppSettings>).welcome_whatsapp_url ?? null,
+  };
 });
 
 export async function updateAppSettings(input: {
-  require_approval_for_core_team_meetings: boolean;
+  require_approval_for_core_team_meetings?: boolean;
+  welcome_whatsapp_url?: string | null;
 }): Promise<AppSettings> {
   const session = await getCurrentSession();
   if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
@@ -1603,7 +1626,12 @@ export async function updateAppSettings(input: {
     store.settings = {
       id: 1,
       require_approval_for_core_team_meetings:
-        parsed.require_approval_for_core_team_meetings,
+        parsed.require_approval_for_core_team_meetings ??
+        store.settings.require_approval_for_core_team_meetings,
+      welcome_whatsapp_url:
+        parsed.welcome_whatsapp_url !== undefined
+          ? parsed.welcome_whatsapp_url
+          : store.settings.welcome_whatsapp_url,
       updated_by: session.id,
       updated_at: nowIso,
     };
@@ -1614,20 +1642,30 @@ export async function updateAppSettings(input: {
   const supabase = await createSupabaseServerClient();
   if (!supabase) throw new Error('Supabase client unavailable');
 
+  const updatePayload: Record<string, unknown> = {
+    updated_by: session.id,
+    updated_at: nowIso,
+  };
+  if (parsed.require_approval_for_core_team_meetings !== undefined) {
+    updatePayload.require_approval_for_core_team_meetings =
+      parsed.require_approval_for_core_team_meetings;
+  }
+  if (parsed.welcome_whatsapp_url !== undefined) {
+    updatePayload.welcome_whatsapp_url = parsed.welcome_whatsapp_url;
+  }
+
   const { data, error } = await supabase
     .from('app_settings')
-    .update({
-      require_approval_for_core_team_meetings:
-        parsed.require_approval_for_core_team_meetings,
-      updated_by: session.id,
-      updated_at: nowIso,
-    })
+    .update(updatePayload)
     .eq('id', 1)
     .select('*')
     .single();
 
   if (error) throw new Error(error.message);
-  return data as AppSettings;
+  return {
+    ...(data as AppSettings),
+    welcome_whatsapp_url: (data as Partial<AppSettings>).welcome_whatsapp_url ?? null,
+  };
 }
 
 export async function listAuditLogs(limit = 50): Promise<AuditLog[]> {

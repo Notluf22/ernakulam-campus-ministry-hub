@@ -53,6 +53,7 @@ import {
   visitAssignmentCreateSchema,
   visitAssignmentIdSchema,
   visitAssignmentRespondSchema,
+  type AppSettingsUpdateInput,
   type CampusUpsertInput,
   type VisitAssignmentCreateInput,
   type VisitAssignmentRespondInput,
@@ -761,9 +762,9 @@ export async function upsertCampusAction(
   }
 }
 
-export async function updateAppSettingsAction(input: {
-  require_approval_for_core_team_meetings: boolean;
-}): Promise<ActionResult<AppSettings>> {
+export async function updateAppSettingsAction(
+  input: AppSettingsUpdateInput,
+): Promise<ActionResult<AppSettings>> {
   try {
     const session = await getCurrentSession();
     if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
@@ -772,10 +773,19 @@ export async function updateAppSettingsAction(input: {
 
     const parsed = appSettingsUpdateSchema.safeParse(input);
     if (!parsed.success) {
-      return { ok: false, error: 'Invalid settings payload.' };
+      const flat = parsed.error.flatten();
+      const firstFieldError = Object.values(flat.fieldErrors).flat()[0];
+      return {
+        ok: false,
+        error: firstFieldError || 'Invalid settings payload.',
+        fieldErrors: flat.fieldErrors as Record<string, string[]>,
+      };
     }
 
     const updated = await updateAppSettings(parsed.data);
+    revalidatePath('/');
+    revalidatePath('/campuses');
+    revalidatePath('/campuses/[code]', 'page');
     revalidatePath('/admin');
     revalidatePath('/coordinator');
     revalidatePath('/coordinator/new');

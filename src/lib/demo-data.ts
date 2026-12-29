@@ -697,6 +697,7 @@ function createInitialDemoStore(): DemoStore {
   const settings: AppSettings = {
     id: 1,
     require_approval_for_core_team_meetings: false,
+    welcome_whatsapp_url: null,
     updated_by: DEMO_USER_IDS.admin,
     updated_at: nowIso,
   };

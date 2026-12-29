@@ -1,6 +1,6 @@
 -- =============================================================================
 -- supabase/seed.sql
--- Ernakulam Campus Ministry Hub — 46 Campuses Directory & Curated Events Seed
+-- Ernakulam Campus Ministry Hub — 45 Campuses Directory & Curated Events Seed
 --
 -- Notes:
 --   * Idempotent: safe to run multiple times without duplicating rows.
@@ -27,7 +27,7 @@ on conflict (id) do update
 set require_approval_for_core_team_meetings = excluded.require_approval_for_core_team_meetings;
 
 -- -----------------------------------------------------------------------------
--- 2. All 46 Ernakulam / JY Campuses (13 Core Team Campuses + 33 JY Presence)
+-- 2. All 45 Ernakulam / JY Campuses (13 Core Team Campuses + 32 JY Presence)
 --    Public fields -> public.campuses (core_meeting_day kept NULL for privacy)
 -- -----------------------------------------------------------------------------
 
@@ -230,7 +230,7 @@ values
     true
   ),
 
-  -- ===== JY PRESENCE (33) =====
+  -- ===== JY PRESENCE (32) =====
   (
     'AISAT',
     'Albertian Institute of Science and Technology (AISAT)',
@@ -341,20 +341,6 @@ values
     null,
     'jy_presence',
     'Amit',
-    true
-  ),
-  (
-    'STPETERS',
-    'St. Peter''s College',
-    'സെന്റ് പീറ്റേഴ്സ് കോളേജ്',
-    'St. Peter''s',
-    'Kolenchery',
-    'https://www.google.com/maps/search/?api=1&query=St+Peters+College+Kolenchery',
-    null,
-    null,
-    null,
-    'jy_presence',
-    'Jeevan',
     true
   ),
   (
@@ -731,7 +717,7 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('KUFOS',        null,        null,    null, 'Fulton'),
     ('STPAULS',      null,        null,    null, 'Angela'),
 
-    -- JY Presence (33)
+    -- JY Presence (32)
     ('AISAT',        null,        null,    null, 'Adhish'),
     ('NUALS',        null,        null,    null, 'Amiliya'),
     ('GAC',          null,        null,    null, 'Fulton'),
@@ -740,7 +726,6 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('UCC',          null,        null,    null, 'Jobin'),
     ('RCBS',         null,        null,    null, 'Theja'),
     ('RCMAS',        null,        null,    null, 'Theja'),
-    ('STPETERS',     null,        null,    null, 'Fulton'),
     ('JAIN',         null,        null,    null, 'Angela'),
     ('SCMS',         null,        null,    null, 'Adhish'),
     ('MITS',         null,        null,    null, 'Edwin'),

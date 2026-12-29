@@ -145,6 +145,21 @@ export const eventRejectSchema = z.object({
   reason: z.string().trim().min(3, 'Please provide a brief rejection reason').max(500),
 });
 
+const WHATSAPP_URL_REGEX =
+  /^https:\/\/(wa\.me\/[0-9]{8,15}(\?.*)?|chat\.whatsapp\.com\/[A-Za-z0-9_-]+\/?(\?.*)?)$/;
+
+const optionalWhatsappUrlSchema = z
+  .string()
+  .trim()
+  .max(300)
+  .refine(
+    (val) => val === '' || WHATSAPP_URL_REGEX.test(val),
+    'Enter a valid WhatsApp link (https://wa.me/91... or https://chat.whatsapp.com/...)',
+  )
+  .transform((val) => (val === '' ? null : val))
+  .nullable()
+  .optional();
+
 export const campusCategorySchema = z.enum(['core_team_campus', 'jy_presence']);
 
 export const campusUpsertSchema = z.object({
@@ -163,19 +178,7 @@ export const campusUpsertSchema = z.object({
   category: campusCategorySchema.default('core_team_campus'),
   contact_person: optionalText(120),
   welcome_note: optionalText(500),
-  whatsapp_group_url: z
-    .string()
-    .trim()
-    .max(300)
-    .refine(
-      (val) =>
-        val === '' ||
-        /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]+\/?(\?.*)?$/.test(val),
-      'Enter a valid WhatsApp group invite link (https://chat.whatsapp.com/...)',
-    )
-    .transform((val) => (val === '' ? null : val))
-    .nullable()
-    .optional(),
+  whatsapp_group_url: optionalWhatsappUrlSchema,
   gathering_day: optionalText(30),
   gathering_time: z
     .string()
@@ -245,8 +248,11 @@ export const profileSelfUpdateSchema = z.object({
 export type ProfileSelfUpdateInput = z.infer<typeof profileSelfUpdateSchema>;
 
 export const appSettingsUpdateSchema = z.object({
-  require_approval_for_core_team_meetings: z.boolean(),
+  require_approval_for_core_team_meetings: z.boolean().optional(),
+  welcome_whatsapp_url: optionalWhatsappUrlSchema,
 });
+
+export type AppSettingsUpdateInput = z.input<typeof appSettingsUpdateSchema>;
 
 export const visitAssignmentStatusSchema = z.enum([
   'assigned',

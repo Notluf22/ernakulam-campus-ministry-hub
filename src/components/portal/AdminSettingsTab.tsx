@@ -21,6 +21,9 @@ export function AdminSettingsTab({ settings }: AdminSettingsTabProps) {
   const [requireApproval, setRequireApproval] = useState(
     settings.require_approval_for_core_team_meetings,
   );
+  const [welcomeWhatsappUrl, setWelcomeWhatsappUrl] = useState(
+    settings.welcome_whatsapp_url ?? '',
+  );
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(
     null,
   );
@@ -37,6 +40,23 @@ export function AdminSettingsTab({ settings }: AdminSettingsTabProps) {
       if (!res.ok) {
         setRequireApproval(!nextValue);
         setFeedback({ type: 'err', text: res.error || 'Failed to update settings.' });
+        return;
+      }
+      setFeedback({ type: 'ok', text: `${tCommon('save')} ✓` });
+      router.refresh();
+    });
+  }
+
+  function handleSaveWelcomeWhatsapp(e: React.FormEvent) {
+    e.preventDefault();
+    setFeedback(null);
+
+    startTransition(async () => {
+      const res = await updateAppSettingsAction({
+        welcome_whatsapp_url: welcomeWhatsappUrl.trim() || null,
+      });
+      if (!res.ok) {
+        setFeedback({ type: 'err', text: res.error || 'Failed to update WhatsApp link.' });
         return;
       }
       setFeedback({ type: 'ok', text: `${tCommon('save')} ✓` });
@@ -106,12 +126,51 @@ export function AdminSettingsTab({ settings }: AdminSettingsTabProps) {
             ? tCoord('coreMeetingRequiresApprovalNote')
             : tCoord('coreMeetingAutoApproveNote')}
         </div>
+      </section>
 
-        {settings.updated_at && (
-          <p className="text-[13px] text-[var(--muted)]">
-            {tAdmin('auditTime')}: {formatTimestamp(settings.updated_at, 'en')}
-          </p>
-        )}
+      <section className="py-6 space-y-4 border-t border-[var(--ink)]">
+        <form onSubmit={handleSaveWelcomeWhatsapp} className="space-y-4">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="settings-welcome-whatsapp"
+              className="block text-sm font-semibold text-[var(--ink)]"
+            >
+              {tAdmin('welcomeWhatsappLabel')}
+            </label>
+            <p className="text-sm leading-relaxed text-[var(--muted)]">
+              {tAdmin('welcomeWhatsappHint')}
+            </p>
+          </div>
+
+          <input
+            id="settings-welcome-whatsapp"
+            type="url"
+            maxLength={300}
+            value={welcomeWhatsappUrl}
+            onChange={(e) => setWelcomeWhatsappUrl(e.target.value)}
+            placeholder={tAdmin('welcomeWhatsappPlaceholder')}
+            className="min-h-[44px] w-full rounded-none border-0 border-b border-[var(--ink)] bg-transparent px-0 text-sm text-[var(--ink)] placeholder:text-[var(--muted)]/70 focus:border-[var(--red)] focus:outline-none"
+          />
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            {settings.updated_at ? (
+              <p className="text-[13px] text-[var(--muted)]">
+                {tAdmin('auditTime')}: {formatTimestamp(settings.updated_at, 'en')}
+              </p>
+            ) : (
+              <span />
+            )}
+
+            <button
+              type="submit"
+              disabled={isPending}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            >
+              <CheckIcon className="h-3.5 w-3.5" />
+              {isPending ? tCommon('saving') : tAdmin('saveWelcomeWhatsapp')}
+            </button>
+          </div>
+        </form>
       </section>
     </div>
   );

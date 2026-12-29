@@ -667,7 +667,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                 )}
                 {c.whatsapp_group_url && (
                   <span className="inline-flex items-center rounded-full border border-[var(--ink)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink)]">
-                    WhatsApp Group
+                    WhatsApp
                   </span>
                 )}
                 {!c.is_active && (
