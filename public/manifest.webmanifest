@@ -1,7 +1,7 @@
 {
   "name": "Jesus Youth Ernakulam Campus Ministry",
   "short_name": "JY Ernakulam",
-  "description": "Gatherings, celebrations, campus schedules, and Mass & Prayer via Divine Blizz across 48 campuses in Ernakulam.",
+  "description": "Gatherings, celebrations, campus schedules, and Mass & Prayer via Divine Blizz across Ernakulam campuses.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -79,7 +79,7 @@
     {
       "name": "Campuses",
       "short_name": "Campuses",
-      "description": "Explore 48 Jesus Youth campuses across Ernakulam",
+      "description": "Explore Jesus Youth campuses across Ernakulam",
       "url": "/campuses",
       "icons": [
         {

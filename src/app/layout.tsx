@@ -24,21 +24,21 @@ export const metadata: Metadata = {
     template: '%s · Jesus Youth Ernakulam',
   },
   description:
-    'Gatherings, celebrations, and fellowship across 48 campuses in Ernakulam — Jesus Youth Ernakulam Campus Ministry.',
+    'Gatherings, celebrations, and fellowship across Ernakulam campuses — Jesus Youth Ernakulam Campus Ministry.',
   manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',
     siteName: 'Jesus Youth Ernakulam Campus Ministry',
     title: 'Jesus Youth Ernakulam Campus Ministry',
     description:
-      'Gatherings, celebrations, and fellowship across 48 campuses in Ernakulam — Jesus Youth Ernakulam Campus Ministry.',
+      'Gatherings, celebrations, and fellowship across Ernakulam campuses — Jesus Youth Ernakulam Campus Ministry.',
     locale: 'en_IN',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Jesus Youth Ernakulam Campus Ministry',
     description:
-      'Gatherings, celebrations, and fellowship across 48 campuses in Ernakulam — Jesus Youth Ernakulam Campus Ministry.',
+      'Gatherings, celebrations, and fellowship across Ernakulam campuses — Jesus Youth Ernakulam Campus Ministry.',
   },
   appleWebApp: {
     capable: true,

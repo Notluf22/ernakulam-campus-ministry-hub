@@ -515,6 +515,116 @@ export async function upsertCampus(
   );
 }
 
+/**
+ * Known Ernakulam Campus Core Team (CCT) & Admin members, including active
+ * admins and newly invited CCT members without assigned campuses yet.
+ */
+const BASE_CCT_MEMBERS: readonly string[] = [
+  'Adhish',
+  'Amiliya',
+  'Angela',
+  'Anna Aghin',
+  'Anna Rose',
+  'Anwin',
+  'Astel',
+  'Edwin',
+  'Fulton',
+  'Jobin',
+  'Joel',
+  'Johanna',
+  'Manoj',
+  'Theja',
+  'Theresa',
+];
+
+function mergeCctNames(
+  assignedNames: Iterable<string | null | undefined>,
+  profileNames: Iterable<string | null | undefined>,
+): string[] {
+  const canonical = new Map<string, string>();
+
+  const addBase = (raw: string | null | undefined) => {
+    const cleaned = raw?.trim();
+    if (!cleaned) return;
+    const key = cleaned.toLowerCase();
+    if (!canonical.has(key)) {
+      canonical.set(key, cleaned);
+    }
+  };
+
+  for (const name of BASE_CCT_MEMBERS) addBase(name);
+  for (const name of assignedNames) addBase(name);
+
+  for (const raw of profileNames) {
+    const cleaned = raw?.replace(/\s*\([^)]*\)\s*$/g, '').trim();
+    if (!cleaned) continue;
+    const lower = cleaned.toLowerCase();
+    let covered = false;
+    for (const existingLower of canonical.keys()) {
+      if (lower === existingLower || lower.startsWith(`${existingLower} `)) {
+        covered = true;
+        break;
+      }
+    }
+    if (!covered) {
+      canonical.set(lower, cleaned);
+    }
+  }
+
+  return Array.from(canonical.values()).sort((a, b) =>
+    a.localeCompare(b, 'en', { sensitivity: 'base' }),
+  );
+}
+
+const listCctMembersCached = cache(async (): Promise<string[]> => {
+  const session = await getCurrentSession();
+  if (!session || !isActiveTeamRole(session.profile.role, session.profile.is_active)) {
+    return [];
+  }
+
+  if (isDemoMode()) {
+    const store = getDemoStore();
+    return mergeCctNames(
+      store.campuses.map((c) => c.cct_responsible),
+      store.profiles
+        .filter((p) => p.is_active && (p.role === 'admin' || p.role === 'core_team'))
+        .map((p) => p.full_name),
+    );
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return [...BASE_CCT_MEMBERS];
+
+  const [detailsRes, profilesRes] = await Promise.all([
+    supabase
+      .from('campus_internal_details')
+      .select('cct_responsible')
+      .not('cct_responsible', 'is', null),
+    supabase
+      .from('profiles')
+      .select('full_name')
+      .eq('is_active', true)
+      .in('role', ['admin', 'core_team']),
+  ]);
+
+  const assignedNames = ((detailsRes.data ?? []) as { cct_responsible: string | null }[]).map(
+    (r) => r.cct_responsible,
+  );
+  const profileNames = ((profilesRes.data ?? []) as { full_name: string | null }[]).map(
+    (p) => p.full_name,
+  );
+
+  return mergeCctNames(assignedNames, profileNames);
+});
+
+/**
+ * Returns the deduplicated, sorted list of all Ernakulam CCT & Admin members
+ * (including members with zero campuses assigned yet). Strictly active-team-only.
+ */
+export async function listCctMembers(): Promise<string[]> {
+  return listCctMembersCached();
+}
+
 // ============================================================================
 // EVENTS — QUERIES
 // ============================================================================

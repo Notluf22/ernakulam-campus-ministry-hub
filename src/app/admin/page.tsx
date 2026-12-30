@@ -8,6 +8,7 @@ import {
   listAllEventsAdmin,
   listAuditLogs,
   listCampuses,
+  listCctMembers,
   listInvites,
   listPendingEvents,
   listProfiles,
@@ -47,6 +48,7 @@ export default async function AdminPage() {
     profiles,
     invites,
     campuses,
+    cctMembers,
     settings,
     auditLogs,
   ] = await Promise.all([
@@ -56,6 +58,7 @@ export default async function AdminPage() {
     listProfiles(),
     listInvites(),
     listCampuses({ includeInactive: true }),
+    listCctMembers(),
     getAppSettings(),
     listAuditLogs(100),
   ]);
@@ -91,6 +94,7 @@ export default async function AdminPage() {
         profiles={profiles}
         invites={invites}
         campuses={campuses}
+        cctMembers={cctMembers}
         settings={settings}
         auditLogs={auditLogs}
         siteUrl={siteUrl}

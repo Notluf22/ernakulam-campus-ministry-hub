@@ -38,7 +38,7 @@
   "landing": {
     "badge": "Jesus Youth · Ernakulam",
     "heroTitle": "Jesus Youth Ernakulam Campus Ministry",
-    "heroSubtitle": "Gatherings, celebrations, and fellowship across 48 campuses in Ernakulam.",
+    "heroSubtitle": "Gatherings, celebrations, and fellowship across Ernakulam campuses.",
     "prayerHeading": "Our campus prayer",
     "prayerBody": "Oh Lord, let the campuses be filled with young missionaries blessed with the love of the Father, the grace of Christ, and the anointing of the Holy Spirit.",
     "prayerClosing": "Holy Mary, intercede for us. Amen.",
@@ -104,7 +104,7 @@
   "header": {
     "switchToMl": "മലയാളം",
     "switchToEn": "English",
-    "toggleTheme": "Toggle color theme",
+    "toggleTheme": "Toggle colour theme",
     "lightMode": "Light mode",
     "darkMode": "Dark mode",
     "offline": "Offline"
@@ -179,7 +179,7 @@
     "step3": "Search any Ernakulam parish or check nearby Mass timings anytime.",
     "prayerIntentionsTitle": "Pray With Us",
     "prayerIntentionsBody": "Join our weekly campus prayer gatherings across Ernakulam colleges for praise, worship, Scripture sharing, and fellowship.",
-    "dailyReadingTip": "Tip: Keep Divine Blizz installed alongside EKM JY Hub for daily readings and Mass schedules during college weeks.",
+    "dailyReadingTip": "Tip: Keep Divine Blizz installed alongside Jesus Youth Ernakulam for daily readings and Mass schedules during college weeks.",
     "noteTitle": "Why we link to Divine Blizz",
     "noteBody": "Parish Mass schedules change seasonally. Linking directly to Divine Blizz ensures students always get up-to-date church timings without stale listings.",
     "intro": "Labs, deadlines, internals. Here's how to find Holy Mass near you, and keep praying through the week anyway.",
@@ -252,7 +252,8 @@
     "welcomeNoteLabel": "Fresher welcome note (public, optional)",
     "welcomeNotePlaceholder": "e.g. Meet us outside the main chapel right after 4th hour — freshers are always welcome!",
     "whatsappGroupUrlLabel": "Campus WhatsApp chat or group link (public, optional)",
-    "whatsappGroupUrlPlaceholder": "https://wa.me/91... or https://chat.whatsapp.com/..."
+    "whatsappGroupUrlPlaceholder": "https://wa.me/91... or https://chat.whatsapp.com/...",
+    "noCampusesForCct": "No campuses assigned to {name} yet."
   },
   "me": {
     "title": "My Portal",

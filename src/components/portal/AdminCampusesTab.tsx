@@ -21,6 +21,7 @@ import {
 
 export interface AdminCampusesTabProps {
   campuses: Campus[];
+  cctMembers?: string[];
 }
 
 interface CampusFormState {
@@ -82,7 +83,10 @@ function buildWhatsAppDirectUrl(phone: string): string {
   return `https://wa.me/${digits}`;
 }
 
-export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
+export function AdminCampusesTab({
+  campuses,
+  cctMembers = [],
+}: AdminCampusesTabProps) {
   const router = useRouter();
   const tAdmin = useTranslations('admin');
   const tCampuses = useTranslations('campuses');
@@ -97,15 +101,25 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
   );
   const [isPending, startTransition] = useTransition();
 
-  const cctOptions = useMemo(() => {
+  const { cctOptions, cctCounts } = useMemo(() => {
+    const countsMap = new Map<string, number>();
     const set = new Set<string>();
+    for (const member of cctMembers) {
+      const trimmed = member.trim();
+      if (trimmed) set.add(trimmed);
+    }
     for (const c of campuses) {
-      if (c.cct_responsible?.trim()) {
-        set.add(c.cct_responsible.trim());
+      const trimmed = c.cct_responsible?.trim();
+      if (trimmed) {
+        set.add(trimmed);
+        countsMap.set(trimmed, (countsMap.get(trimmed) ?? 0) + 1);
       }
     }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [campuses]);
+    return {
+      cctOptions: Array.from(set).sort((a, b) => a.localeCompare(b)),
+      cctCounts: countsMap,
+    };
+  }, [campuses, cctMembers]);
 
   const counts = useMemo(() => {
     let core = 0;
@@ -301,7 +315,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
             <option value="all">{tCampuses('allCct')}</option>
             {cctOptions.map((cct) => (
               <option key={cct} value={cct}>
-                CCT · {cct}
+                CCT · {cct} ({cctCounts.get(cct) ?? 0})
               </option>
             ))}
           </select>
@@ -546,6 +560,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                   <input
                     type="text"
                     maxLength={100}
+                    list="cct-members-list"
                     value={editing.cct_responsible}
                     onChange={(e) =>
                       setEditing({ ...editing, cct_responsible: e.target.value })
@@ -553,6 +568,11 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
                     placeholder="e.g. Fulton"
                     className={inputBase}
                   />
+                  <datalist id="cct-members-list">
+                    {cctOptions.map((member) => (
+                      <option key={member} value={member} />
+                    ))}
+                  </datalist>
                 </div>
 
                 <div className="space-y-1">
@@ -632,6 +652,18 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
       </p>
 
       {/* Campus Directory */}
+      {filteredCampuses.length === 0 ? (
+        <div className="bg-[var(--surface-muted)] p-8 text-center space-y-1.5 border-y border-[var(--ink)]">
+          <p className="text-sm font-medium text-[var(--ink)]">
+            {cctFilter !== 'all' && !search.trim() && tierFilter === 'all'
+              ? tCampuses('noCampusesForCct', { name: cctFilter })
+              : tCampuses('emptyTitle')}
+          </p>
+          {(search.trim() || tierFilter !== 'all') && (
+            <p className="text-xs text-[var(--muted)]">{tCampuses('emptyBody')}</p>
+          )}
+        </div>
+      ) : (
       <div className="divide-y divide-[var(--border)] border-y border-[var(--ink)]">
         {filteredCampuses.map((c) => (
           <div
@@ -741,6 +773,7 @@ export function AdminCampusesTab({ campuses }: AdminCampusesTabProps) {
           </div>
         ))}
       </div>
+      )}
     </div>
   );
 }

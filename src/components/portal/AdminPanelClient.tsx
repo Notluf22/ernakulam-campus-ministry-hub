@@ -28,6 +28,7 @@ export interface AdminPanelClientProps {
   profiles: ProfileWithCampuses[];
   invites: UserInvite[];
   campuses: Campus[];
+  cctMembers?: string[];
   settings: AppSettings;
   auditLogs: AuditLog[];
   siteUrl: string;
@@ -50,6 +51,7 @@ export function AdminPanelClient({
   profiles,
   invites,
   campuses,
+  cctMembers = [],
   settings,
   auditLogs,
   siteUrl,
@@ -153,7 +155,9 @@ export function AdminPanelClient({
             currentUserId={currentUserId}
           />
         )}
-        {activeTab === 'campuses' && <AdminCampusesTab campuses={campuses} />}
+        {activeTab === 'campuses' && (
+          <AdminCampusesTab campuses={campuses} cctMembers={cctMembers} />
+        )}
         {activeTab === 'settings' && <AdminSettingsTab settings={settings} />}
         {activeTab === 'audit' && <AdminAuditTab logs={auditLogs} />}
       </div>

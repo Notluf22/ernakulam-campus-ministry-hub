@@ -12,6 +12,7 @@ import {
 
 export interface TeamCampusDirectoryProps {
   campuses: Campus[];
+  cctMembers?: string[];
 }
 
 function buildWhatsAppDirectUrl(phone: string): string {
@@ -24,22 +25,35 @@ function buildWhatsAppDirectUrl(phone: string): string {
   return `https://wa.me/${digits}`;
 }
 
-export function TeamCampusDirectory({ campuses }: TeamCampusDirectoryProps) {
+export function TeamCampusDirectory({
+  campuses,
+  cctMembers = [],
+}: TeamCampusDirectoryProps) {
   const tCampuses = useTranslations('campuses');
 
   const [tierFilter, setTierFilter] = useState<'all' | CampusCategory>('all');
   const [cctFilter, setCctFilter] = useState<string>('all');
   const [search, setSearch] = useState('');
 
-  const cctOptions = useMemo(() => {
+  const { cctOptions, cctCounts } = useMemo(() => {
+    const countsMap = new Map<string, number>();
     const set = new Set<string>();
+    for (const member of cctMembers) {
+      const trimmed = member.trim();
+      if (trimmed) set.add(trimmed);
+    }
     for (const c of campuses) {
-      if (c.cct_responsible?.trim()) {
-        set.add(c.cct_responsible.trim());
+      const trimmed = c.cct_responsible?.trim();
+      if (trimmed) {
+        set.add(trimmed);
+        countsMap.set(trimmed, (countsMap.get(trimmed) ?? 0) + 1);
       }
     }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [campuses]);
+    return {
+      cctOptions: Array.from(set).sort((a, b) => a.localeCompare(b)),
+      cctCounts: countsMap,
+    };
+  }, [campuses, cctMembers]);
 
   const counts = useMemo(() => {
     let core = 0;
@@ -152,7 +166,7 @@ export function TeamCampusDirectory({ campuses }: TeamCampusDirectoryProps) {
             <option value="all">{tCampuses('allCct')}</option>
             {cctOptions.map((cct) => (
               <option key={cct} value={cct}>
-                CCT · {cct}
+                CCT · {cct} ({cctCounts.get(cct) ?? 0})
               </option>
             ))}
           </select>
@@ -164,6 +178,18 @@ export function TeamCampusDirectory({ campuses }: TeamCampusDirectoryProps) {
       </p>
 
       {/* Directory Index */}
+      {filtered.length === 0 ? (
+        <div className="bg-[var(--surface-muted)] p-8 text-center space-y-1.5 border-y border-[var(--ink)]">
+          <p className="text-sm font-medium text-[var(--ink)]">
+            {cctFilter !== 'all' && !search.trim() && tierFilter === 'all'
+              ? tCampuses('noCampusesForCct', { name: cctFilter })
+              : tCampuses('emptyTitle')}
+          </p>
+          {(search.trim() || tierFilter !== 'all') && (
+            <p className="text-xs text-[var(--muted)]">{tCampuses('emptyBody')}</p>
+          )}
+        </div>
+      ) : (
       <div className="divide-y divide-[var(--border)] border-y border-[var(--ink)]">
         {filtered.map((campus) => (
           <article key={campus.id} className="py-4 sm:py-5 space-y-2.5">
@@ -266,6 +292,7 @@ export function TeamCampusDirectory({ campuses }: TeamCampusDirectoryProps) {
           </article>
         ))}
       </div>
+      )}
     </section>
   );
 }

@@ -52,7 +52,7 @@ function createInitialDemoStore(): DemoStore {
     {
       id: DEMO_CAMPUS_IDS.BMC,
       code: 'BMC',
-      name_en: 'Bharath Matha College',
+      name_en: 'Bharata Mata College',
       name_ml: 'ഭാരത മാതാ കോളേജ്',
       short_name: 'BMC',
       area: 'Thrikkakara',
@@ -94,7 +94,7 @@ function createInitialDemoStore(): DemoStore {
     {
       id: DEMO_CAMPUS_IDS.RCSS,
       code: 'RCSS',
-      name_en: 'Rajagiri College of Social Science',
+      name_en: 'Rajagiri College of Social Sciences',
       name_ml: 'രാജഗിരി കോളേജ് ഓഫ് സോഷ്യൽ സയൻസ്',
       short_name: 'RCSS',
       area: 'Kalamassery',
@@ -178,7 +178,7 @@ function createInitialDemoStore(): DemoStore {
     {
       id: DEMO_CAMPUS_IDS.STALBERTS,
       code: 'STALBERTS',
-      name_en: "St. Albert's College Autonomous",
+      name_en: "St. Albert's College (Autonomous)",
       name_ml: 'സെന്റ് ആൽബർട്സ് കോളേജ് ഓട്ടോണമസ്',
       short_name: "St. Albert's",
       area: 'Ernakulam',

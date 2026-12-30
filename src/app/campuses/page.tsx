@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import {
   getCurrentSession,
   listCampuses,
+  listCctMembers,
   listCoreTeamEvents,
   listPublicEvents,
 } from '@/lib/data';
@@ -86,11 +87,12 @@ function CampusesDirectorySkeleton() {
 }
 
 async function CampusesDirectoryLoader() {
-  const [session, campuses, upcomingPublic, rawUpcomingCore] = await Promise.all([
+  const [session, campuses, upcomingPublic, rawUpcomingCore, rawCctMembers] = await Promise.all([
     getCurrentSession(),
     listCampuses(),
     listPublicEvents({ dateRange: 'upcoming' }),
     listCoreTeamEvents({ dateRange: 'upcoming' }),
+    listCctMembers(),
   ]);
 
   const isTeamMember = Boolean(
@@ -114,6 +116,7 @@ async function CampusesDirectoryLoader() {
       campuses={safeCampuses}
       upcomingCounts={upcomingCounts}
       isTeamMember={isTeamMember}
+      cctMembers={isTeamMember ? rawCctMembers : []}
     />
   );
 }

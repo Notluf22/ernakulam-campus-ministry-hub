@@ -15,6 +15,7 @@ import {
   getCurrentSession,
   isDemoMode,
   listCampuses,
+  listCctMembers,
   listCoreTeamEvents,
   listPublicEvents,
   listVisitAssignments,
@@ -58,12 +59,14 @@ export default async function CoreTeamPage() {
     );
   }
 
-  const [allMeetings, campuses, publicUpcoming, visitAssignments] = await Promise.all([
-    listCoreTeamEvents({ dateRange: 'all' }),
-    listCampuses({ includeInactive: false }),
-    listPublicEvents({ dateRange: 'upcoming' }),
-    listVisitAssignments(),
-  ]);
+  const [allMeetings, campuses, publicUpcoming, visitAssignments, cctMembers] =
+    await Promise.all([
+      listCoreTeamEvents({ dateRange: 'all' }),
+      listCampuses({ includeInactive: false }),
+      listPublicEvents({ dateRange: 'upcoming' }),
+      listVisitAssignments(),
+      listCctMembers(),
+    ]);
 
   const upcomingApprovedGatherings = publicUpcoming.filter(
     (ev) => ev.status === 'approved',
@@ -139,7 +142,7 @@ export default async function CoreTeamPage() {
       </section>
 
       {/* Campus Contacts & CCT Directory */}
-      <TeamCampusDirectory campuses={campuses} />
+      <TeamCampusDirectory campuses={campuses} cctMembers={cctMembers} />
 
       {/* Recent / Past Core Team Meetings */}
       {recentMeetings.length > 0 && (

@@ -49,7 +49,7 @@ values
   -- ===== CORE TEAM CAMPUSES (13) =====
   (
     'BMC',
-    'Bharath Matha College',
+    'Bharata Mata College',
     'ഭാരത് മാതാ കോളേജ്',
     'BMC',
     'Thrikkakara',
@@ -77,7 +77,7 @@ values
   ),
   (
     'RCSS',
-    'Rajagiri College of Social Science',
+    'Rajagiri College of Social Sciences',
     'രാജഗിരി കോളേജ് ഓഫ് സോഷ്യൽ സയൻസ്',
     'RCSS',
     'Kalamassery',
@@ -133,7 +133,7 @@ values
   ),
   (
     'STALBERTS',
-    'St. Albert''s College Autonomous',
+    'St. Albert''s College (Autonomous)',
     'സെന്റ് ആൽബർട്ട്സ് കോളേജ് ഓട്ടോണമസ്',
     'St. Albert''s',
     'Ernakulam',
@@ -189,7 +189,7 @@ values
   ),
   (
     'STTERESAS',
-    'St. Teresa''s Women College Autonomous',
+    'St. Teresa''s College (Autonomous)',
     'സെന്റ് തെരേസാസ് കോളേജ് ഓട്ടോണമസ്',
     'St. Teresa''s',
     'Ernakulam',
@@ -261,7 +261,7 @@ values
   ),
   (
     'GAC',
-    'Govt Ayurveda College',
+    'Government Ayurveda College',
     'ഗവ. ആയുർവേദ കോളേജ്',
     'Govt Ayurveda',
     'Tripunithura',
@@ -275,7 +275,7 @@ values
   ),
   (
     'GLCE',
-    'Govt Law College, Ernakulam',
+    'Government Law College, Ernakulam',
     'ഗവ. ലോ കോളേജ്, എറണാകുളം',
     'Govt Law College',
     'Ernakulam',
@@ -415,7 +415,7 @@ values
   ),
   (
     'KMM',
-    'KMM College Thrikkakara',
+    'KMM College, Thrikkakara',
     'കെ.എം.എം കോളേജ് തൃക്കാക്കര',
     'KMM College',
     'Thrikkakara',
@@ -667,7 +667,7 @@ values
   ),
   (
     'STXAVIERSVKM',
-    'St. Xavier''s College Vaikom',
+    'St. Xavier''s College, Vaikom',
     'സെന്റ് സേവ്യേഴ്സ് കോളേജ് വൈക്കം',
     'St. Xavier''s Vaikom',
     'Vaikom',

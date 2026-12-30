@@ -21,6 +21,7 @@ interface CampusesDirectoryClientProps {
   upcomingCounts: Record<string, number>;
   locale?: Locale;
   isTeamMember: boolean;
+  cctMembers?: string[];
 }
 
 function splitCctNames(raw: string | null | undefined): string[] {
@@ -35,6 +36,7 @@ export function CampusesDirectoryClient({
   campuses,
   upcomingCounts,
   isTeamMember,
+  cctMembers = [],
 }: CampusesDirectoryClientProps) {
   const tCommon = useTranslations('common');
   const tCampuses = useTranslations('campuses');
@@ -77,15 +79,33 @@ export function CampusesDirectoryClient({
   }, [campuses]);
 
   const cctOptions = useMemo(() => {
-    if (!isTeamMember) return [];
-    const unique = new Set<string>();
+    if (!isTeamMember) return [] as Array<{ name: string; count: number }>;
+    const byLower = new Map<string, string>();
+    const counts = new Map<string, number>();
+
+    for (const member of cctMembers) {
+      const trimmed = member.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLowerCase();
+      if (!byLower.has(key)) byLower.set(key, trimmed);
+    }
+
     for (const c of campuses) {
+      const seenOnCampus = new Set<string>();
       for (const name of splitCctNames(c.cct_responsible)) {
-        unique.add(name);
+        const key = name.toLowerCase();
+        if (!byLower.has(key)) byLower.set(key, name);
+        if (!seenOnCampus.has(key)) {
+          seenOnCampus.add(key);
+          counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
       }
     }
-    return Array.from(unique).sort((a, b) => a.localeCompare(b));
-  }, [campuses, isTeamMember]);
+
+    return Array.from(byLower.entries())
+      .map(([key, name]) => ({ name, count: counts.get(key) ?? 0 }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [campuses, cctMembers, isTeamMember]);
 
   const filteredCampuses = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
@@ -278,8 +298,8 @@ export function CampusesDirectoryClient({
                     {tCampuses('filterByCct')}: {tCampuses('allCct')}
                   </option>
                   {cctOptions.map((cct) => (
-                    <option key={cct} value={cct}>
-                      CCT · {cct}
+                    <option key={cct.name} value={cct.name}>
+                      CCT · {cct.name} ({cct.count})
                     </option>
                   ))}
                 </select>
@@ -327,10 +347,23 @@ export function CampusesDirectoryClient({
       {/* Campus Directory */}
       {filteredCampuses.length === 0 ? (
         <div className="py-14">
-          <p className="slab text-3xl text-[var(--ink)] sm:text-4xl">{tCampuses('emptyTitle')}</p>
-          <p className="mt-3 max-w-md text-[17px] leading-relaxed text-[var(--muted)]">
-            {tCampuses('emptyBody')}
-          </p>
+          {isTeamMember &&
+          selectedCct !== 'all' &&
+          (cctOptions.find((o) => o.name.toLowerCase() === selectedCct.toLowerCase())?.count ?? 0) ===
+            0 ? (
+            <p className="slab text-3xl text-[var(--ink)] sm:text-4xl">
+              {tCampuses('noCampusesForCct', { name: selectedCct })}
+            </p>
+          ) : (
+            <>
+              <p className="slab text-3xl text-[var(--ink)] sm:text-4xl">
+                {tCampuses('emptyTitle')}
+              </p>
+              <p className="mt-3 max-w-md text-[17px] leading-relaxed text-[var(--muted)]">
+                {tCampuses('emptyBody')}
+              </p>
+            </>
+          )}
           <button type="button" onClick={clearAllFilters} className="btn mt-6">
             {tCommon('clearFilters')}
           </button>

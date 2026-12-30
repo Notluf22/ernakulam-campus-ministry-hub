@@ -38,7 +38,7 @@
   "landing": {
     "badge": "Jesus Youth · Ernakulam",
     "heroTitle": "Jesus Youth Ernakulam Campus Ministry",
-    "heroSubtitle": "Gatherings, celebrations, and fellowship across 48 campuses in Ernakulam.",
+    "heroSubtitle": "Gatherings, celebrations, and fellowship across Ernakulam campuses.",
     "prayerHeading": "ഞങ്ങളുടെ ക്യാമ്പസ് പ്രാർത്ഥന",
     "prayerBody": "Oh Lord, let the campuses be filled with young missionaries blessed with the love of the Father, the grace of Christ, and the anointing of the Holy Spirit.",
     "prayerClosing": "Holy Mary, intercede for us. Amen.",
@@ -252,7 +252,8 @@
     "welcomeNoteLabel": "പുതിയ വിദ്യാർത്ഥികൾക്കുള്ള സ്വാഗത കുറിപ്പ് (പൊതുവായത്, നിർബന്ധമില്ല)",
     "welcomeNotePlaceholder": "ഉദാ: നാലാം പീരിയഡിന് ശേഷം പ്രധാന ചാപ്പലിന് പുറത്ത് കണ്ടുമുട്ടാം — ഫ്രഷേഴ്സിന് എപ്പോഴും സ്വാഗതം!",
     "whatsappGroupUrlLabel": "ക്യാമ്പസ് വാട്സാപ്പ് ചാറ്റ് അല്ലെങ്കിൽ ഗ്രൂപ്പ് ലിങ്ക് (പൊതുവായത്, നിർബന്ധമില്ല)",
-    "whatsappGroupUrlPlaceholder": "https://wa.me/91... അല്ലെങ്കിൽ https://chat.whatsapp.com/..."
+    "whatsappGroupUrlPlaceholder": "https://wa.me/91... അല്ലെങ്കിൽ https://chat.whatsapp.com/...",
+    "noCampusesForCct": "{name}-ന് ഇതുവരെ ക്യാമ്പസുകളൊന്നും ചുമതലപ്പെടുത്തിയിട്ടില്ല."
   },
   "me": {
     "title": "എന്റെ പോർട്ടൽ",
