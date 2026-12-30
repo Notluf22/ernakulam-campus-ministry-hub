@@ -86,20 +86,8 @@
 .lightboxFooter {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px;
-}
-.lightboxLabel {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--film-ink);
-}
-.lightboxAlt {
-  margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--film-muted);
 }
 .lightboxNav {
   display: flex;

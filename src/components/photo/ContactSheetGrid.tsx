@@ -124,10 +124,6 @@ export function ContactSheetGrid({
             </div>
 
             <div className={s.lightboxFooter}>
-              <div className="min-w-0">
-                <p className={s.lightboxLabel}>{activeSpot.label}</p>
-                <p className={s.lightboxAlt}>{activeSpot.alt}</p>
-              </div>
               <div className={s.lightboxNav}>
                 <button
                   type="button"
