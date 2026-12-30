@@ -27,7 +27,7 @@ on conflict (id) do update
 set require_approval_for_core_team_meetings = excluded.require_approval_for_core_team_meetings;
 
 -- -----------------------------------------------------------------------------
--- 2. All 45 Ernakulam / JY Campuses (13 Core Team Campuses + 32 JY Presence)
+-- 2. All 45 Ernakulam / JY Campuses (12 Core Team Campuses + 33 JY Presence)
 --    Public fields -> public.campuses (core_meeting_day kept NULL for privacy)
 -- -----------------------------------------------------------------------------
 
@@ -46,7 +46,7 @@ insert into public.campuses (
   is_active
 )
 values
-  -- ===== CORE TEAM CAMPUSES (13) =====
+  -- ===== CORE TEAM CAMPUSES (12) =====
   (
     'BMC',
     'Bharata Mata College',
@@ -215,6 +215,8 @@ values
     'Jersha',
     true
   ),
+
+  -- ===== JY PRESENCE (33) =====
   (
     'STPAULS',
     'St. Paul''s College',
@@ -225,12 +227,10 @@ values
     null,
     null,
     null,
-    'core_team_campus',
+    'jy_presence',
     'Annlynn',
     true
   ),
-
-  -- ===== JY PRESENCE (32) =====
   (
     'AISAT',
     'Albertian Institute of Science and Technology (AISAT)',
@@ -702,7 +702,7 @@ set
 
 with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct_responsible) as (
   values
-    -- Core Team Campuses (13)
+    -- Core Team Campuses (12)
     ('BMC',          'Tuesday',   null,    null, 'Adhish'),
     ('RSET',         'Monday',    null,    null, 'Theja'),
     ('RCSS',         'Monday',    '16:30', null, 'Anwin'),
@@ -715,9 +715,9 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('SH',           null,        null,    null, 'Theresa'),
     ('STTERESAS',    null,        null,    null, 'Amiliya'),
     ('KUFOS',        null,        null,    null, 'Fulton'),
-    ('STPAULS',      null,        null,    null, 'Angela'),
 
-    -- JY Presence (32)
+    -- JY Presence (33)
+    ('STPAULS',      null,        null,    null, 'Angela'),
     ('AISAT',        null,        null,    null, 'Adhish'),
     ('NUALS',        null,        null,    null, 'Amiliya'),
     ('GAC',          null,        null,    null, 'Fulton'),
