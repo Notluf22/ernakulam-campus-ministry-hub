@@ -1,6 +1,6 @@
 -- =============================================================================
 -- supabase/seed.sql
--- Ernakulam Campus Ministry Hub — 39 Campuses Directory & Curated Events Seed
+-- Ernakulam Campus Ministry Hub — 40 Campuses Directory & Curated Events Seed
 --
 -- Notes:
 --   * Idempotent: safe to run multiple times without duplicating rows.
@@ -27,7 +27,7 @@ on conflict (id) do update
 set require_approval_for_core_team_meetings = excluded.require_approval_for_core_team_meetings;
 
 -- -----------------------------------------------------------------------------
--- 2. All 39 Ernakulam / JY Campuses (11 Core Team Campuses + 28 JY Presence)
+-- 2. All 40 Ernakulam / JY Campuses (11 Core Team Campuses + 29 JY Presence)
 --    Public fields -> public.campuses (core_meeting_day kept NULL for privacy)
 -- -----------------------------------------------------------------------------
 
@@ -202,7 +202,7 @@ values
     true
   ),
 
-  -- ===== JY PRESENCE (28) =====
+  -- ===== JY PRESENCE (29) =====
   (
     'BMCCA',
     'Bharata Mata College of Commerce and Arts',
@@ -594,6 +594,20 @@ values
     'jy_presence',
     null,
     true
+  ),
+  (
+    'STXAVIERSVKM',
+    'St. Xavier''s College, Vaikom',
+    'സെന്റ് സേവ്യേഴ്സ് കോളേജ് വൈക്കം',
+    'St. Xavier''s Vaikom',
+    'Vaikom',
+    'https://www.google.com/maps/search/?api=1&query=St+Xaviers+College+Vaikom+Kerala',
+    null,
+    null,
+    null,
+    'jy_presence',
+    null,
+    true
   )
 on conflict (code) do update
 set
@@ -631,7 +645,7 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('STTERESAS',    null,        null,    null, 'Amiliya'),
     ('KUFOS',        null,        null,    null, 'Fulton'),
 
-    -- JY Presence (28)
+    -- JY Presence (29)
     ('BMCCA',        null,        null,    null, 'Adhish'),
     ('STPAULS',      null,        null,    null, 'Angela'),
     ('AISAT',        null,        null,    null, 'Adhish'),
@@ -659,7 +673,8 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('STJOSEPHBED',  null,        null,    null, 'Theresa'),
     ('COCHINCOL',    null,        null,    null, 'Anwin'),
     ('AQUINAS',      null,        null,    null, 'Theresa'),
-    ('CAS',          null,        null,    null, 'Angela')
+    ('CAS',          null,        null,    null, 'Angela'),
+    ('STXAVIERSVKM', null,        null,    null, 'Amiliya')
 )
 insert into public.campus_internal_details (
   campus_id,
