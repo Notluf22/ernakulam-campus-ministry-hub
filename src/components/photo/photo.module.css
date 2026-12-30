@@ -2,19 +2,22 @@
 .frame { position: absolute; inset: 0; overflow: hidden; }
 .img, .imgColor { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .img { filter: grayscale(1) contrast(1.12); }
-/* Colour under the pointer: a colour copy on top, masked to a soft circle whose radius grows on hover.
-   --spot-r is registered in globals.css so it can transition. */
-.spot { position: absolute; inset: 0; container-type: size; }
+/* Colour under the pointer: a colour copy on top, masked to a soft circle whose radius grows on hover or touch.
+   --spot-r is registered in globals.css so it can transition; opacity also transitions as a fallback. */
+.spot { position: absolute; inset: 0; container-type: size; touch-action: pan-y; }
 .spot img { pointer-events: none; }
 .spotColor {
   --spot-r: 0px;
+  opacity: 0;
   -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 calc(var(--spot-r) * 0.45), transparent var(--spot-r));
   mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 calc(var(--spot-r) * 0.45), transparent var(--spot-r));
-  transition: --spot-r 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: --spot-r 0.35s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.28s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .spot:hover .spotColor { --spot-r: clamp(110px, 40cqw, 340px); }
+  .spot:hover .spotColor { --spot-r: clamp(110px, 40cqw, 340px); opacity: 1; }
 }
+.spotActive .spotColor { --spot-r: clamp(130px, 52cqw, 360px); opacity: 1; }
+.spotFull .spotColor { --spot-r: 150vmax; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .spotColor { transition: none; } }
 .empty {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;

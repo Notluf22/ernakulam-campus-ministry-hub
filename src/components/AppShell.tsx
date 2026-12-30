@@ -134,7 +134,7 @@ export function AppShell({
           {/* Left: JY Emblem + Two-line Brand */}
           <Link
             href="/"
-            className="group flex min-h-[44px] items-center gap-2.5 pr-2"
+            className="group flex min-h-[44px] min-w-0 items-center gap-2.5 pr-2"
             aria-label={tCommon('appName')}
           >
             <img
@@ -178,7 +178,7 @@ export function AppShell({
           </nav>
 
           {/* Far Right: Offline Status, Install CTA, Light/Dark Theme Toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {isOffline && (
               <span
                 className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-1 text-[13px] font-medium text-[var(--ink)]"
@@ -204,7 +204,8 @@ export function AppShell({
             <button
               type="button"
               onClick={toggleTheme}
-              className="pill-interactive inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+              aria-pressed={theme === 'dark'}
+              className="pill-interactive inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--surface-muted)] active:scale-95"
               aria-label={tHeader('toggleTheme')}
               title={theme === 'dark' ? tHeader('lightMode') : tHeader('darkMode')}
             >
