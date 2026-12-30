@@ -31,7 +31,7 @@ export const PHOTOS = {
   /** Three instant prints on /campuses; captions live in messages (campuses.prints). */
   campuses: [
     spot('Campus lawn', 'A campus prayer group outside their college', '/photos/campus-lawn.webp'),
-    spot('Hall gathering', 'Students gathered in a campus hall', '/photos/hall-gathering.webp'),
+    spot('CUSAT group', 'CUSAT Jesus Youth students gathered on a staircase', '/photos/cusat-stairs.webp'),
     spot('College steps', 'Students and sisters sitting on college steps', '/photos/college-steps.webp'),
   ],
   mass: {
