@@ -1,6 +1,6 @@
 -- =============================================================================
 -- supabase/seed.sql
--- Ernakulam Campus Ministry Hub — 45 Campuses Directory & Curated Events Seed
+-- Ernakulam Campus Ministry Hub — 44 Campuses Directory & Curated Events Seed
 --
 -- Notes:
 --   * Idempotent: safe to run multiple times without duplicating rows.
@@ -27,7 +27,7 @@ on conflict (id) do update
 set require_approval_for_core_team_meetings = excluded.require_approval_for_core_team_meetings;
 
 -- -----------------------------------------------------------------------------
--- 2. All 45 Ernakulam / JY Campuses (11 Core Team Campuses + 34 JY Presence)
+-- 2. All 44 Ernakulam / JY Campuses (11 Core Team Campuses + 33 JY Presence)
 --    Public fields -> public.campuses (core_meeting_day kept NULL for privacy)
 -- -----------------------------------------------------------------------------
 
@@ -202,7 +202,7 @@ values
     true
   ),
 
-  -- ===== JY PRESENCE (34) =====
+  -- ===== JY PRESENCE (33) =====
   (
     'BMCCA',
     'Bharata Mata College of Commerce and Arts',
@@ -512,20 +512,6 @@ values
     true
   ),
   (
-    'TDMC',
-    'Government TD Medical College, Alappuzha',
-    'ഗവ. ടി.ഡി മെഡിക്കൽ കോളേജ്, ആലപ്പുഴ',
-    'TD Medical College',
-    'Alappuzha',
-    'https://www.google.com/maps/search/?api=1&query=Government+TD+Medical+College+Alappuzha',
-    null,
-    null,
-    null,
-    'jy_presence',
-    'Lea',
-    true
-  ),
-  (
     'CARMELPOLY',
     'Carmel Polytechnic',
     'കാർമ്മൽ പോളിടെക്നിക്',
@@ -715,7 +701,7 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('STTERESAS',    null,        null,    null, 'Amiliya'),
     ('KUFOS',        null,        null,    null, 'Fulton'),
 
-    -- JY Presence (34)
+    -- JY Presence (33)
     ('BMCCA',        null,        null,    null, 'Adhish'),
     ('STPAULS',      null,        null,    null, 'Angela'),
     ('AISAT',        null,        null,    null, 'Adhish'),
@@ -738,7 +724,6 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('KAPPANS',      null,        null,    null, null),
     ('DONBOSCO',     null,        null,    null, null),
     ('JDINST',       null,        null,    null, null),
-    ('TDMC',         null,        null,    null, null),
     ('CARMELPOLY',   null,        null,    null, null),
     ('CETM',         null,        null,    null, null),
     ('NCAS',         null,        null,    null, null),
