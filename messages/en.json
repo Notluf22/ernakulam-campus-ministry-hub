@@ -229,7 +229,7 @@
     "prints": {
       "0": "RSET, Thursdays",
       "1": "CUSAT, Wednesdays",
-      "2": "St. Xavier's, Mondays"
+      "2": "St. Xavier's, Fridays"
     },
     "emptyTitle": "Hmm, no campus by that name.",
     "emptyBody": "Try the short name, like MEC or CUSAT, or clear the filters.",
