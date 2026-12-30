@@ -1,6 +1,6 @@
 -- =============================================================================
 -- supabase/seed.sql
--- Ernakulam Campus Ministry Hub — 44 Campuses Directory & Curated Events Seed
+-- Ernakulam Campus Ministry Hub — 39 Campuses Directory & Curated Events Seed
 --
 -- Notes:
 --   * Idempotent: safe to run multiple times without duplicating rows.
@@ -27,7 +27,7 @@ on conflict (id) do update
 set require_approval_for_core_team_meetings = excluded.require_approval_for_core_team_meetings;
 
 -- -----------------------------------------------------------------------------
--- 2. All 44 Ernakulam / JY Campuses (11 Core Team Campuses + 33 JY Presence)
+-- 2. All 39 Ernakulam / JY Campuses (11 Core Team Campuses + 28 JY Presence)
 --    Public fields -> public.campuses (core_meeting_day kept NULL for privacy)
 -- -----------------------------------------------------------------------------
 
@@ -202,7 +202,7 @@ values
     true
   ),
 
-  -- ===== JY PRESENCE (33) =====
+  -- ===== JY PRESENCE (28) =====
   (
     'BMCCA',
     'Bharata Mata College of Commerce and Arts',
@@ -400,20 +400,6 @@ values
     true
   ),
   (
-    'STCMALA',
-    'St. Thomas College, Mala',
-    'സെന്റ് തോമസ് കോളേജ്, മാള',
-    'St. Thomas Mala',
-    'Mala',
-    'https://www.google.com/maps/search/?api=1&query=St+Thomas+College+Mala+Kerala',
-    null,
-    null,
-    null,
-    'jy_presence',
-    'Anosh',
-    true
-  ),
-  (
     'KMM',
     'KMM College, Thrikkakara',
     'കെ.എം.എം കോളേജ് തൃക്കാക്കര',
@@ -425,20 +411,6 @@ values
     null,
     'jy_presence',
     'Austin',
-    true
-  ),
-  (
-    'IMK',
-    'Institute of Management in Kerala (IMK)',
-    'ഇൻസ്റ്റിറ്റ്യൂട്ട് ഓഫ് മാനേജ്മെന്റ് ഇൻ കേരള (IMK)',
-    'IMK',
-    'Ernakulam',
-    'https://www.google.com/maps/search/?api=1&query=Institute+of+Management+in+Kerala+Ernakulam',
-    null,
-    null,
-    null,
-    'jy_presence',
-    'Yesudas',
     true
   ),
   (
@@ -474,7 +446,7 @@ values
     'Kappans Institute',
     'കാപ്പൻസ് ഇൻസ്റ്റിറ്റ്യൂട്ട്',
     'Kappans',
-    'Ernakulam',
+    'Edappally, Kochi',
     'https://www.google.com/maps/search/?api=1&query=Kappans+Institute+Ernakulam',
     null,
     null,
@@ -512,25 +484,11 @@ values
     true
   ),
   (
-    'CARMELPOLY',
-    'Carmel Polytechnic',
-    'കാർമ്മൽ പോളിടെക്നിക്',
-    'Carmel Polytechnic',
-    'Alappuzha',
-    'https://www.google.com/maps/search/?api=1&query=Carmel+Polytechnic+College+Alappuzha',
-    null,
-    null,
-    null,
-    'jy_presence',
-    'Anjana',
-    true
-  ),
-  (
     'CETM',
     'CET College of Management',
     'സി.ഇ.ടി കോളേജ് ഓഫ് മാനേജ്മെന്റ്',
     'CET Management',
-    'Ernakulam',
+    'Airapuram, Perumbavoor',
     'https://www.google.com/maps/search/?api=1&query=CET+College+of+Management+Ernakulam',
     null,
     null,
@@ -544,7 +502,7 @@ values
     'Nirmala College of Arts and Science',
     'നിർമ്മല കോളേജ് ഓഫ് ആർട്സ് & സയൻസ്',
     'Nirmala Arts',
-    'Ernakulam',
+    'Mulanthuruthy',
     'https://www.google.com/maps/search/?api=1&query=Nirmala+College+of+Arts+and+Science+Ernakulam',
     null,
     null,
@@ -565,20 +523,6 @@ values
     null,
     'jy_presence',
     'Amala Treesa',
-    true
-  ),
-  (
-    'STJOHNSN',
-    'St. John''s College of Nursing',
-    'സെന്റ് ജോൺസ് കോളേജ് ഓഫ് നഴ്സിംഗ്',
-    'St. John''s Nursing',
-    'Ernakulam',
-    'https://www.google.com/maps/search/?api=1&query=St+Johns+College+of+Nursing+Ernakulam',
-    null,
-    null,
-    null,
-    'jy_presence',
-    'Aneesia James',
     true
   ),
   (
@@ -650,20 +594,6 @@ values
     'jy_presence',
     null,
     true
-  ),
-  (
-    'STXAVIERSVKM',
-    'St. Xavier''s College, Vaikom',
-    'സെന്റ് സേവ്യേഴ്സ് കോളേജ് വൈക്കം',
-    'St. Xavier''s Vaikom',
-    'Vaikom',
-    'https://www.google.com/maps/search/?api=1&query=St+Xaviers+College+Vaikom+Kerala',
-    null,
-    null,
-    null,
-    'jy_presence',
-    null,
-    true
   )
 on conflict (code) do update
 set
@@ -701,7 +631,7 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('STTERESAS',    null,        null,    null, 'Amiliya'),
     ('KUFOS',        null,        null,    null, 'Fulton'),
 
-    -- JY Presence (33)
+    -- JY Presence (28)
     ('BMCCA',        null,        null,    null, 'Adhish'),
     ('STPAULS',      null,        null,    null, 'Angela'),
     ('AISAT',        null,        null,    null, 'Adhish'),
@@ -716,25 +646,20 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('SCMS',         null,        null,    null, 'Adhish'),
     ('MITS',         null,        null,    null, 'Edwin'),
     ('MAHARAJAS',    null,        null,    null, null),
-    ('STCMALA',      null,        null,    null, null),
     ('KMM',          null,        null,    null, null),
-    ('IMK',          null,        null,    null, null),
     ('LAKSHYA',      null,        null,    null, null),
     ('IGNOU',        null,        null,    null, null),
     ('KAPPANS',      null,        null,    null, null),
     ('DONBOSCO',     null,        null,    null, null),
     ('JDINST',       null,        null,    null, null),
-    ('CARMELPOLY',   null,        null,    null, null),
     ('CETM',         null,        null,    null, null),
     ('NCAS',         null,        null,    null, null),
     ('MOSCN',        null,        null,    null, null),
-    ('STJOHNSN',     null,        null,    null, null),
     ('NIRMALA',      null,        null,    null, null),
     ('STJOSEPHBED',  null,        null,    null, 'Theresa'),
     ('COCHINCOL',    null,        null,    null, 'Anwin'),
     ('AQUINAS',      null,        null,    null, 'Theresa'),
-    ('CAS',          null,        null,    null, 'Angela'),
-    ('STXAVIERSVKM', null,        null,    null, 'Amiliya')
+    ('CAS',          null,        null,    null, 'Angela')
 )
 insert into public.campus_internal_details (
   campus_id,
