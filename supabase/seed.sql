@@ -27,7 +27,7 @@ on conflict (id) do update
 set require_approval_for_core_team_meetings = excluded.require_approval_for_core_team_meetings;
 
 -- -----------------------------------------------------------------------------
--- 2. All 45 Ernakulam / JY Campuses (12 Core Team Campuses + 33 JY Presence)
+-- 2. All 45 Ernakulam / JY Campuses (11 Core Team Campuses + 34 JY Presence)
 --    Public fields -> public.campuses (core_meeting_day kept NULL for privacy)
 -- -----------------------------------------------------------------------------
 
@@ -46,7 +46,7 @@ insert into public.campuses (
   is_active
 )
 values
-  -- ===== CORE TEAM CAMPUSES (12) =====
+  -- ===== CORE TEAM CAMPUSES (11) =====
   (
     'BMC',
     'Bharata Mata College',
@@ -146,20 +146,6 @@ values
     true
   ),
   (
-    'BMCCA',
-    'Bharata Mata College of Commerce and Arts',
-    'ഭാരത മാതാ കോളേജ് ഓഫ് കൊമേഴ്സ് & ആർട്സ്',
-    'BMCCA',
-    'Choondy, Aluva',
-    'https://www.google.com/maps/search/?api=1&query=Bharata+Mata+College+of+Commerce+and+Arts+Choondy+Aluva',
-    null,
-    null,
-    null,
-    'core_team_campus',
-    'John Paul',
-    true
-  ),
-  (
     'STXAVIERS',
     'St. Xavier''s College for Women',
     'സെന്റ് സേവ്യേഴ്സ് കോളേജ് ഫോർ വിമൻ',
@@ -216,7 +202,21 @@ values
     true
   ),
 
-  -- ===== JY PRESENCE (33) =====
+  -- ===== JY PRESENCE (34) =====
+  (
+    'BMCCA',
+    'Bharata Mata College of Commerce and Arts',
+    'ഭാരത മാതാ കോളേജ് ഓഫ് കൊമേഴ്സ് & ആർട്സ്',
+    'BMCCA',
+    'Choondy, Aluva',
+    'https://www.google.com/maps/search/?api=1&query=Bharata+Mata+College+of+Commerce+and+Arts+Choondy+Aluva',
+    null,
+    null,
+    null,
+    'jy_presence',
+    'John Paul',
+    true
+  ),
   (
     'STPAULS',
     'St. Paul''s College',
@@ -702,7 +702,7 @@ set
 
 with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct_responsible) as (
   values
-    -- Core Team Campuses (12)
+    -- Core Team Campuses (11)
     ('BMC',          'Tuesday',   null,    null, 'Adhish'),
     ('RSET',         'Monday',    null,    null, 'Theja'),
     ('RCSS',         'Monday',    '16:30', null, 'Anwin'),
@@ -710,13 +710,13 @@ with internal_seed(code, core_meeting_day, core_meeting_time, contact_phone, cct
     ('BSOLS',        'Friday',    null,    null, 'Amiliya'),
     ('MEC',          'Monday',    null,    null, 'Edwin'),
     ('STALBERTS',    'Tuesday',   '14:00', null, 'Astel'),
-    ('BMCCA',        null,        null,    null, 'Adhish'),
     ('STXAVIERS',    'Wednesday', '12:30', null, 'Angela'),
     ('SH',           null,        null,    null, 'Theresa'),
     ('STTERESAS',    null,        null,    null, 'Amiliya'),
     ('KUFOS',        null,        null,    null, 'Fulton'),
 
-    -- JY Presence (33)
+    -- JY Presence (34)
+    ('BMCCA',        null,        null,    null, 'Adhish'),
     ('STPAULS',      null,        null,    null, 'Angela'),
     ('AISAT',        null,        null,    null, 'Adhish'),
     ('NUALS',        null,        null,    null, 'Amiliya'),
