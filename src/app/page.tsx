@@ -8,10 +8,9 @@ import { LockIcon } from '@/components/Icons';
 import { ContactSheet } from '@/components/photo/ContactSheet';
 import { HalftoneBackdrop, PhotoStrip } from '@/components/photo/Pieces';
 import { RipBand } from '@/components/photo/RipBand';
-import { Stamp } from '@/components/photo/Stamp';
-import { TornPhoto } from '@/components/photo/TornPhoto';
 import { SplitWords, afterWords } from '@/components/motion/SplitWords';
 import { EventTicker } from '@/components/public/EventTicker';
+import { HeroCollage } from '@/components/public/HeroCollage';
 import { MyCampusPin } from '@/components/public/MyCampusPin';
 import { UpcomingPreview } from '@/components/public/UpcomingPreview';
 
@@ -79,35 +78,12 @@ export default async function HomePage() {
                 )}
               </div>
             </div>
-            <div className="relative h-[270px] min-w-0 sm:h-[520px] lg:h-[560px]">
-              <div className="hero-drop absolute inset-0" style={at(150)}>
-                <TornPhoto
-                  spot={PHOTOS.home.hero}
-                  seed={7}
-                  rotate={2.5}
-                  priority
-                  style={{ top: 18, right: 0, width: '92%', aspectRatio: '16 / 10' }}
-                />
-              </div>
-              <div
-                className="hero-slap pointer-events-none absolute inset-0 max-sm:origin-bottom-left max-sm:scale-[0.65]"
-                style={{ ...at(750), '--origin': '95px calc(100% - 95px)' } as CSSProperties}
-              >
-                <Stamp
-                  spot={PHOTOS.home.selfie}
-                  ring={tLanding('stampRing')}
-                  size={190}
-                  style={{ left: 0, bottom: 0 }}
-                />
-              </div>
-              <p
-                aria-hidden="true"
-                className="hand hero-write absolute right-2 bottom-2 m-0 -rotate-6 text-[24px] sm:bottom-4 sm:text-[34px]"
-                style={at(1250)}
-              >
-                {tLanding('heroNote')}
-              </p>
-            </div>
+            <HeroCollage
+              heroSpot={PHOTOS.home.hero}
+              selfieSpot={PHOTOS.home.selfie}
+              stampRing={tLanding('stampRing')}
+              heroNote={tLanding('heroNote')}
+            />
           </header>
         </div>
       </div>
