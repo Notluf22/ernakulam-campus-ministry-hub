@@ -21,7 +21,7 @@
   .bottomPiece { height: var(--rip-bottom-m); }
   .note { top: var(--rip-top-m); }
   .paper { padding: 14px var(--gutter) 0; }
-  .paperBottom { padding: 0 var(--gutter) 14px; }
+  .paperBottom { padding: 28px var(--gutter) 16px; }
 }
 
 @media (min-width: 641px) {

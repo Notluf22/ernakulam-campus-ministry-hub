@@ -29,9 +29,9 @@ export default async function MassAndPrayerPage() {
           height={620}
           topHeight={320}
           bottomHeight={200}
-          mobileHeight={390}
-          mobileTopHeight={135}
-          mobileBottomHeight={105}
+          mobileHeight={430}
+          mobileTopHeight={124}
+          mobileBottomHeight={140}
           seed={11}
           top={
             <h1 className="display text-[clamp(48px,12vw,184px)] sm:text-[clamp(64px,11.5vw,184px)]">
@@ -45,14 +45,14 @@ export default async function MassAndPrayerPage() {
             </h1>
           }
           bottom={
-            <p className="ml-auto max-w-[44ch] text-lg leading-relaxed text-[var(--muted)]">
+            <p className="ml-auto max-w-[44ch] text-[15px] leading-snug text-[var(--ink)] sm:text-lg sm:leading-relaxed">
               {tMass('intro')}
             </p>
           }
           note={
             <p
               aria-hidden="true"
-              className="hand m-0 text-[32px] !text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]"
+              className="hand m-0 rounded-sm bg-black/45 px-2.5 py-0.5 text-[26px] !text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.92)] backdrop-blur-[2px] sm:text-[32px]"
             >
               {tMass('ripNote')}
             </p>
