@@ -83,8 +83,8 @@ export function CampusCard({
   return (
     <article
       className={`cv-card group flex flex-col justify-between overflow-hidden border bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--ink)] ${
-        isPinned ? 'border-[var(--ink)]' : 'border-[var(--border)]'
-      }`}
+        isPinned ? 'border-[var(--gold)]' : 'border-[var(--border)]'
+      } ${isCoreTeamCampus ? 'border-t-2 border-t-[var(--red)]' : 'border-t-2 border-t-[var(--teal)]/60'}`}
     >
       <Link href={detailHref} className="block flex-1 p-5 sm:p-6">
         {/* Top Row: Bold Campus Code + Tier Pill + Area + Circular Arrow */}
@@ -95,16 +95,17 @@ export function CampusCard({
                 {campus.short_name}
               </span>
               {isPinned && pinnedTagLabel && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--red)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--gold)]/35 bg-[var(--gold-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--gold)]">
                   {pinnedTagLabel}
                 </span>
               )}
               <span
-                className={`inline-flex items-center gap-1 text-[13px] font-bold ${
-                  isCoreTeamCampus ? 'text-[var(--ink)]' : 'text-[var(--muted)]'
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${
+                  isCoreTeamCampus
+                    ? 'border-[var(--red)]/25 bg-[var(--red-soft)] text-[var(--red)]'
+                    : 'border-[var(--teal)]/25 bg-[var(--teal-soft)] text-[var(--teal)]'
                 }`}
               >
-                {isCoreTeamCampus && <span className="text-[var(--red)]">{'//'}</span>}
                 {tierLabel}
               </span>
             </div>

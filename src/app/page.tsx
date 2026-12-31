@@ -18,6 +18,12 @@ import { UpcomingPreview } from '@/components/public/UpcomingPreview';
 export const dynamic = 'force-dynamic';
 
 const GATHERING_STEPS = ['praise', 'worship', 'scripture', 'fellowship'] as const;
+const STEP_ACCENTS = [
+  'text-[var(--red)]',
+  'text-[var(--gold)]',
+  'text-[var(--teal)]',
+  'text-[var(--red)]',
+] as const;
 
 export default async function HomePage() {
   const [tLanding, feed] = await Promise.all([
@@ -34,66 +40,74 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-0">
-      {/* Hero: headline beside a torn-out photo and a spinning stamp */}
-      <header className="grid items-center gap-6 pt-3 pb-8 sm:pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-20">
-        <div className="min-w-0">
-          <p className="in text-[14px] font-semibold text-[var(--muted)] sm:text-[15px]" style={at(0)}>
-            {tLanding('kicker')} <span className="text-[var(--red)]">{'//'}</span>{' '}
-            {tLanding('campusCount', { count: campuses.length })}
-          </p>
-          <h1 className="display mt-4 text-[clamp(44px,11vw,128px)] sm:mt-6 sm:text-[clamp(56px,8.4vw,128px)]">
-            <SplitWords text={headline} start={80} />
-            <span className="in inline-block text-[var(--red)]" style={at(wordsDone + 200)}>.</span>
-          </h1>
-          <p className="in mt-4 max-w-[40ch] text-base leading-relaxed text-[var(--muted)] sm:mt-8 sm:text-lg" style={at(wordsDone)}>
-            {tLanding('intro')}
-          </p>
-          <div className="in mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-7 sm:gap-x-7" style={at(wordsDone + 90)}>
-            <a href="#events" className="btn">
-              {tLanding('ctaEvents')}
-              <span className="opacity-70">({countLabel})</span>
-            </a>
-            <Link href="/campuses" className="link">
-              {tLanding('ctaCampuses')}
-            </Link>
-            {isTeamMember && (
-              <Link href="/core-team" className="link">
-                <LockIcon className="h-3.5 w-3.5" />
-                {tLanding('coreTeamLink')}
-              </Link>
-            )}
-          </div>
+      {/* Hero: headline beside a torn-out photo and a spinning stamp, on a subtle warm atmospheric glow */}
+      <div className="bleed -mt-4 sm:-mt-6" style={{ backgroundImage: 'var(--hero-glow)' }}>
+        <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
+          <header className="grid items-center gap-6 pt-3 pb-8 sm:pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-20">
+            <div className="min-w-0">
+              <p
+                className="in inline-flex items-center gap-2 rounded-full border border-[var(--red)]/25 bg-[var(--red-soft)] px-3.5 py-1 text-xs font-bold text-[var(--red)] sm:text-sm"
+                style={at(0)}
+              >
+                <span>{tLanding('kicker')}</span>
+                <span aria-hidden="true">{'//'}</span>
+                <span>{tLanding('campusCount', { count: campuses.length })}</span>
+              </p>
+              <h1 className="display mt-4 text-[clamp(44px,11vw,128px)] sm:mt-6 sm:text-[clamp(56px,8.4vw,128px)]">
+                <SplitWords text={headline} start={80} />
+                <span className="in inline-block text-[var(--red)]" style={at(wordsDone + 200)}>.</span>
+              </h1>
+              <p className="in mt-4 max-w-[40ch] text-base leading-relaxed text-[var(--muted)] sm:mt-8 sm:text-lg" style={at(wordsDone)}>
+                {tLanding('intro')}
+              </p>
+              <div className="in mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-7 sm:gap-x-7" style={at(wordsDone + 90)}>
+                <a href="#events" className="btn-brand">
+                  {tLanding('ctaEvents')}
+                  <span className="opacity-85">({countLabel})</span>
+                </a>
+                <Link href="/campuses" className="link">
+                  {tLanding('ctaCampuses')}
+                </Link>
+                {isTeamMember && (
+                  <Link href="/core-team" className="link">
+                    <LockIcon className="h-3.5 w-3.5" />
+                    {tLanding('coreTeamLink')}
+                  </Link>
+                )}
+              </div>
+            </div>
+            <div className="relative h-[270px] min-w-0 sm:h-[520px] lg:h-[560px]">
+              <div className="hero-drop absolute inset-0" style={at(150)}>
+                <TornPhoto
+                  spot={PHOTOS.home.hero}
+                  seed={7}
+                  rotate={2.5}
+                  priority
+                  style={{ top: 18, right: 0, width: '92%', aspectRatio: '16 / 10' }}
+                />
+              </div>
+              <div
+                className="hero-slap pointer-events-none absolute inset-0 max-sm:origin-bottom-left max-sm:scale-[0.65]"
+                style={{ ...at(750), '--origin': '95px calc(100% - 95px)' } as CSSProperties}
+              >
+                <Stamp
+                  spot={PHOTOS.home.selfie}
+                  ring={tLanding('stampRing')}
+                  size={190}
+                  style={{ left: 0, bottom: 0 }}
+                />
+              </div>
+              <p
+                aria-hidden="true"
+                className="hand hero-write absolute right-2 bottom-2 m-0 -rotate-6 text-[24px] sm:bottom-4 sm:text-[34px]"
+                style={at(1250)}
+              >
+                {tLanding('heroNote')}
+              </p>
+            </div>
+          </header>
         </div>
-        <div className="relative h-[270px] min-w-0 sm:h-[520px] lg:h-[560px]">
-          <div className="hero-drop absolute inset-0" style={at(150)}>
-            <TornPhoto
-              spot={PHOTOS.home.hero}
-              seed={7}
-              rotate={2.5}
-              priority
-              style={{ top: 18, right: 0, width: '92%', aspectRatio: '16 / 10' }}
-            />
-          </div>
-          <div
-            className="hero-slap pointer-events-none absolute inset-0 max-sm:origin-bottom-left max-sm:scale-[0.65]"
-            style={{ ...at(750), '--origin': '95px calc(100% - 95px)' } as CSSProperties}
-          >
-            <Stamp
-              spot={PHOTOS.home.selfie}
-              ring={tLanding('stampRing')}
-              size={190}
-              style={{ left: 0, bottom: 0 }}
-            />
-          </div>
-          <p
-            aria-hidden="true"
-            className="hand hero-write absolute right-2 bottom-2 m-0 -rotate-6 text-[24px] sm:bottom-4 sm:text-[34px]"
-            style={at(1250)}
-          >
-            {tLanding('heroNote')}
-          </p>
-        </div>
-      </header>
+      </div>
 
       <EventTicker events={upcomingPublic} />
 
@@ -143,7 +157,10 @@ export default async function HomePage() {
           <ol className="m-0 list-none space-y-4 p-0 sm:space-y-7">
             {GATHERING_STEPS.map((key, i) => (
               <li key={key} className="flex items-baseline gap-4 sm:gap-5">
-                <span aria-hidden="true" className="hand w-7 shrink-0 text-[34px] sm:w-8 sm:text-[42px]">
+                <span
+                  aria-hidden="true"
+                  className={`hand w-7 shrink-0 text-[34px] sm:w-8 sm:text-[42px] ${STEP_ACCENTS[i]}`}
+                >
                   {i + 1}
                 </span>
                 <div>
@@ -216,11 +233,17 @@ export default async function HomePage() {
       <section className="py-8 sm:py-20">
         <Link
           href="/mass"
-          className="flex flex-wrap items-center justify-between gap-5 border-y border-[var(--ink)] px-3 py-6 transition-colors hover:bg-[var(--surface-muted)]"
+          className="group flex flex-wrap items-center justify-between gap-5 border-y border-[var(--ink)] px-3 py-6 transition-colors hover:bg-[var(--gold-soft)]/60"
         >
           <span className="display text-[clamp(30px,4vw,56px)] leading-none">{tLanding('massLink')}</span>
-          <span className="flex items-center gap-3 font-bold">
-            {tLanding('massLinkTail')} <span aria-hidden="true">→</span>
+          <span className="flex items-center gap-3 font-bold transition-colors group-hover:text-[var(--red)]">
+            {tLanding('massLinkTail')}{' '}
+            <span
+              aria-hidden="true"
+              className="text-[var(--gold)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--red)]"
+            >
+              →
+            </span>
           </span>
         </Link>
       </section>

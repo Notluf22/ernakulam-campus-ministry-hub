@@ -193,10 +193,11 @@ export function CampusesDirectoryClient({
     <div className="space-y-8">
       {/* Pinned Campus Quick-Jump Strip */}
       {pinnedCampus && (
-        <div className="flex flex-wrap items-center justify-between gap-4 border border-[var(--ink)] bg-[var(--surface)] px-5 py-4">
-          <div className="min-w-0 space-y-0.5">
-            <p className="text-xs font-bold text-[var(--ink)]">
-              <span className="text-[var(--red)]">{'//'}</span> {pinnedTagLabel}
+        <div className="flex flex-wrap items-center justify-between gap-4 border border-[var(--gold)]/45 border-t-4 border-t-[var(--gold)] bg-[var(--gold-soft)]/45 px-5 py-4">
+          <div className="min-w-0 space-y-1">
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--red)]/25 bg-[var(--red-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--red)]">
+              <span>{'//'}</span>
+              <span>{pinnedTagLabel}</span>
             </p>
             <p className="truncate text-base font-semibold text-[var(--ink)]">
               {pinnedCampus.short_name} — {pinnedCampus.name_en}
@@ -205,7 +206,7 @@ export function CampusesDirectoryClient({
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href={`/campuses/${encodeURIComponent(pinnedCampus.code.toLowerCase())}`}
-              className="btn"
+              className="btn-brand"
             >
               {pinnedCampus.short_name} <span aria-hidden="true">→</span>
             </Link>

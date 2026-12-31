@@ -79,7 +79,7 @@
 }
 
 :root {
-  /* Light: grey-white paper, black ink, one red. */
+  /* Light: grey-white paper, black ink, vibrant crimson / gold / teal accents. */
   --bg: #eceae6;
   --surface: #f7f5f1;
   --surface-muted: #e2dfd9;
@@ -89,6 +89,13 @@
   --accent: #111111;
   --accent-ink: #f7f5f1;
   --red: #d7261e;
+  --red-soft: #fdebe9;
+  --gold: #b86b0b;
+  --gold-soft: #fdf1d6;
+  --teal: #0f766e;
+  --teal-soft: #e0f3f0;
+  --hero-glow: radial-gradient(ellipse 78% 55% at 78% 18%, rgba(215, 38, 30, 0.08), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 14% 82%, rgba(201, 122, 22, 0.09), transparent 65%);
 
   /* Fixed in both themes: film (dark photo bands), prints (white photo paper), tape. */
   --film: #121110;
@@ -117,7 +124,7 @@
 }
 
 .dark {
-  /* Dark: the same page printed on black card. */
+  /* Dark: the same page printed on black card with luminous warm accents. */
   --bg: #171614;
   --surface: #201f1c;
   --surface-muted: #2a2825;
@@ -127,6 +134,13 @@
   --accent: #ece8e1;
   --accent-ink: #171614;
   --red: #ff5a4f;
+  --red-soft: rgba(255, 90, 79, 0.16);
+  --gold: #f5b942;
+  --gold-soft: rgba(245, 185, 66, 0.16);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.16);
+  --hero-glow: radial-gradient(ellipse 78% 55% at 78% 18%, rgba(255, 90, 79, 0.11), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 14% 82%, rgba(245, 185, 66, 0.10), transparent 65%);
 
   color-scheme: dark;
 }
@@ -235,6 +249,35 @@ body {
 .btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--surface-muted); opacity: 1; }
 .btn-light { background: var(--film-ink); color: var(--film); border-color: var(--film-ink); }
+.btn-brand {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid #d7261e;
+  background: #d7261e;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms var(--ease-editorial), box-shadow 200ms ease, scale 120ms var(--ease-editorial);
+}
+.btn-brand:hover {
+  background: #b81f18;
+  border-color: #b81f18;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(215, 38, 30, 0.28);
+  opacity: 1;
+}
+.btn-brand:active { scale: 0.97; transform: translateY(0); }
+.btn-brand[disabled] { opacity: 0.5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-brand, .btn-brand:hover { transition: none; transform: none; }
+}
 
 /* Text link with a red underline that draws in on hover. */
 .link {

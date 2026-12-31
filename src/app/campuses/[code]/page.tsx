@@ -160,11 +160,12 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
         </Link>
 
         <span
-          className={`inline-flex items-center gap-1 text-sm font-bold ${
-            isCoreTeamCampus ? 'text-[var(--ink)]' : 'text-[var(--muted)]'
+          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-bold sm:text-sm ${
+            isCoreTeamCampus
+              ? 'border-[var(--red)]/25 bg-[var(--red-soft)] text-[var(--red)]'
+              : 'border-[var(--teal)]/25 bg-[var(--teal-soft)] text-[var(--teal)]'
           }`}
         >
-          {isCoreTeamCampus && <span className="text-[var(--red)]">{'//'}</span>}
           {tierLabel}
         </span>
       </div>
@@ -295,15 +296,16 @@ export default async function CampusDetailPage({ params }: CampusDetailPageProps
       {/* Fresher-Friendly "First time joining?" Welcome Card */}
       <section
         aria-labelledby="first-time-heading"
-        className="border border-[var(--ink)] bg-[var(--surface)] p-6 sm:p-8"
+        className="border border-[var(--teal)]/35 border-t-4 border-t-[var(--teal)] bg-[var(--teal-soft)]/45 p-6 sm:p-8"
       >
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div className="space-y-3">
             <h2
               id="first-time-heading"
-              className="text-[15px] font-bold text-[var(--ink)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--teal)]/30 bg-[var(--teal-soft)] px-3 py-0.5 text-xs font-bold text-[var(--teal)] sm:text-sm"
             >
-              <span className="text-[var(--red)]">{'//'}</span> {tCampuses('firstTimeHeading')}
+              <span>{'//'}</span>
+              <span>{tCampuses('firstTimeHeading')}</span>
             </h2>
             <p className="max-w-[56ch] whitespace-pre-line text-[17px] leading-relaxed text-[var(--ink)]">
               {welcomeBody}

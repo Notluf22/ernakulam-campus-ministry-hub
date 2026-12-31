@@ -45,12 +45,24 @@ export function EventCard({
   const isCancelled = event.status === 'cancelled';
   const isPrivate = event.visibility === 'core_team' || event.event_type === 'core_team_meeting';
 
-  const typeLabel =
-    event.event_type === 'celebration'
-      ? labels.typeCelebration
-      : event.event_type === 'core_team_meeting'
-        ? labels.typeCoreTeamMeeting
-        : labels.typeGathering;
+  const isCelebration = event.event_type === 'celebration';
+  const typeLabel = isCelebration
+    ? labels.typeCelebration
+    : isPrivate
+      ? labels.typeCoreTeamMeeting
+      : labels.typeGathering;
+
+  const typeBadgeClass = isPrivate
+    ? 'border-[var(--red)]/30 bg-[var(--red-soft)] text-[var(--red)]'
+    : isCelebration
+      ? 'border-[var(--gold)]/30 bg-[var(--gold-soft)] text-[var(--gold)]'
+      : 'border-[var(--teal)]/30 bg-[var(--teal-soft)] text-[var(--teal)]';
+
+  const topAccentClass = isPrivate
+    ? 'border-t-2 border-t-[var(--red)] before:bg-[var(--red)]'
+    : isCelebration
+      ? 'border-t-2 border-t-[var(--gold)] before:bg-[var(--gold)]'
+      : 'border-t-2 border-t-[var(--teal)] before:bg-[var(--teal)]';
 
   const campusLabel = event.campus ? getLocalizedCampusName(event.campus, 'en') : null;
   const meta = [
@@ -63,7 +75,7 @@ export function EventCard({
   return (
     <Link
       href={`/events/${event.id}`}
-      className={`cv-card group relative grid grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-2 border-b border-[var(--border)] px-1 py-5 transition-colors duration-200 before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:origin-top before:scale-y-0 before:bg-[var(--red)] before:transition-transform before:duration-200 before:ease-[var(--ease-editorial)] hover:bg-[var(--surface-muted)] hover:before:scale-y-100 sm:grid-cols-[92px_1fr_auto_auto] sm:gap-x-6 sm:px-3 ${
+      className={`cv-card group relative grid grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-2 border-b border-[var(--border)] px-1 py-5 transition-colors duration-200 before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:origin-top before:scale-y-0 before:transition-transform before:duration-200 before:ease-[var(--ease-editorial)] hover:bg-[var(--surface-muted)] hover:before:scale-y-100 sm:grid-cols-[92px_1fr_auto_auto] sm:gap-x-6 sm:px-3 ${topAccentClass} ${
         isCancelled ? 'opacity-75' : ''
       }`}
     >
@@ -76,21 +88,30 @@ export function EventCard({
       </div>
 
       <div className="min-w-0">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-[var(--muted)]">
-          <span>{typeLabel}</span>
+        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[12px] font-bold text-[var(--muted)]">
+          <span
+            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 ${typeBadgeClass}`}
+          >
+            {isPrivate && <LockIcon className="h-3 w-3" />}
+            {typeLabel}
+          </span>
           {event.recurrence_rule !== 'none' && !isCancelled && (
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex items-center gap-1 font-semibold">
               <RepeatIcon className="h-3 w-3" />
               {event.recurrence_rule === 'weekly' ? labels.recurrenceWeekly : labels.recurrenceMonthly}
             </span>
           )}
           {isPrivate && (
-            <span className="inline-flex items-center gap-1 text-[var(--ink)]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--red)]/30 bg-[var(--red-soft)] px-2.5 py-0.5 text-[var(--red)]">
               <LockIcon className="h-3 w-3" />
               {labels.privateBadge}
             </span>
           )}
-          {isCancelled && <span className="text-[var(--red)]">{labels.cancelledBadge}</span>}
+          {isCancelled && (
+            <span className="inline-flex items-center rounded-full border border-[var(--red)]/30 bg-[var(--red-soft)] px-2.5 py-0.5 text-[var(--red)]">
+              {labels.cancelledBadge}
+            </span>
+          )}
         </p>
         <h3
           className={`display mt-1.5 text-[26px] leading-[0.95] transition-transform duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-1.5 sm:text-[34px] ${

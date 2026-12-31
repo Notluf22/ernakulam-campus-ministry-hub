@@ -1,6 +1,6 @@
 // Every decorative photo spot on the public pages. Event posters come from the database instead.
 // To add a photo: put the file in public/photos/ and set that spot's `src` (e.g. '/photos/home-hero.webp').
-// A spot with no `src` shows a labelled grey placeholder. Photos are shown black and white by design.
+// A spot with no `src` shows a labelled grey placeholder. Photos are shown in warm full colour.
 export type PhotoSpot = { src?: string; alt: string; label: string };
 
 const spot = (label: string, alt: string, src?: string): PhotoSpot => ({ label, alt, src });

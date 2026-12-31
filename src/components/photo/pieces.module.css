@@ -25,7 +25,12 @@
 .polaroidCaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 26px; }
 
 .backdrop { position: relative; overflow: hidden; background: var(--film); color: var(--film-ink); padding: clamp(44px, 10vw, 180px) var(--gutter); }
-.darken { position: absolute; inset: 0; background: rgba(17, 17, 17, 0.72); pointer-events: none; }
+.darken {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(24, 15, 10, 0.78) 0%, rgba(44, 24, 12, 0.56) 55%, rgba(16, 13, 11, 0.80) 100%);
+  pointer-events: none;
+}
 .coarseDots {
   position: absolute; inset: 0; pointer-events: none; opacity: 0.6;
   background-image: radial-gradient(circle, rgba(0, 0, 0, 0.55) 1.2px, transparent 1.8px); background-size: 5px 5px;

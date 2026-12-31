@@ -47,7 +47,7 @@ export function EventTicker({ events }: { events: EventWithCampus[] }) {
     <div
       role="region"
       aria-label="Upcoming campus events"
-      className="bleed overflow-hidden border-y border-[var(--ink)] bg-[var(--surface-muted)] py-4"
+      className="bleed overflow-hidden border-y border-[var(--ink)] bg-[var(--gold-soft)]/45 py-4"
     >
       <div
         style={{ animationDuration: `${durationSeconds}s` }}

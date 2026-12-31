@@ -71,21 +71,35 @@ export async function UpcomingPreview({ upcoming }: { upcoming: EventWithCampus[
 /** The next event, printed big on a white slip taped to the page. */
 function NextStop({ event, kicker, type, cta }: { event: EventWithCampus; kicker: string; type: string; cta: string }) {
   const date = getDateParts(event.event_date);
+  const isCelebration = event.event_type === 'celebration';
   const meta = [formatTimeRange(event.start_time, event.end_time, 'en'), event.venue, event.campus?.short_name].filter(
     Boolean,
   );
   return (
     <Link
       href={`/events/${event.id}`}
-      className="group relative block -rotate-1 bg-[var(--print)] p-5 text-[var(--film)] shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition-[rotate,translate] duration-300 ease-[var(--ease-editorial)] hover:-translate-y-1 hover:rotate-0 sm:p-10"
+      className={`group relative block -rotate-1 border-t-4 bg-[var(--print)] p-5 text-[var(--film)] shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition-[rotate,translate] duration-300 ease-[var(--ease-editorial)] hover:-translate-y-1 hover:rotate-0 sm:p-10 ${
+        isCelebration ? 'border-t-[var(--gold)]' : 'border-t-[var(--red)]'
+      }`}
     >
-      <Tape style={{ top: -14, left: '40%', transform: 'rotate(-3deg)' }} />
-      <p className="text-[14px] font-semibold sm:text-[15px]">
-        <span className="text-[var(--red)]">{'//'}</span> {kicker} <span className="opacity-60">· {type}</span>
-      </p>
+      <Tape style={{ top: -16, left: '40%', transform: 'rotate(-3deg)' }} />
+      <div className="flex flex-wrap items-center gap-2 text-[14px] font-semibold sm:text-[15px]">
+        <span>
+          <span className="text-[var(--red)]">{'//'}</span> {kicker}
+        </span>
+        <span
+          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${
+            isCelebration
+              ? 'border-[var(--gold)]/35 bg-[var(--gold-soft)] text-[var(--gold)]'
+              : 'border-[var(--teal)]/35 bg-[var(--teal-soft)] text-[var(--teal)]'
+          }`}
+        >
+          {type}
+        </span>
+      </div>
       <div className="mt-3 flex items-end gap-4 sm:mt-4">
         <span className="display text-[clamp(76px,18vw,176px)] leading-[0.8] sm:text-[clamp(110px,13vw,176px)]">{date.day}</span>
-        <span className="pb-1 text-base leading-tight font-semibold sm:pb-2 sm:text-lg">
+        <span className="pb-1 text-base leading-tight font-bold text-[var(--red)] sm:pb-2 sm:text-lg">
           {date.weekday}
           <br />
           {date.month}
@@ -122,14 +136,16 @@ function NextStop({ event, kicker, type, cta }: { event: EventWithCampus; kicker
 /** A following event as one short line: date, title, time and campus. */
 function ShortRow({ event }: { event: EventWithCampus }) {
   const date = getDateParts(event.event_date);
+  const accentColor =
+    event.event_type === 'celebration' ? 'text-[var(--gold)]' : 'text-[var(--teal)]';
   return (
     <Link
       href={`/events/${event.id}`}
-      className="group grid grid-cols-[52px_1fr_auto] items-center gap-4 border-b border-[var(--border)] py-3 sm:py-4"
+      className="group grid grid-cols-[52px_1fr_auto] items-center gap-4 border-b border-[var(--border)] py-3 transition-colors hover:bg-[var(--surface-muted)]/60 sm:py-4"
     >
       <span className="flex flex-col">
         <span className="display text-[38px] leading-[0.9]">{date.day}</span>
-        <span className="text-xs font-semibold text-[var(--muted)]">{date.weekday}</span>
+        <span className={`text-xs font-bold ${accentColor}`}>{date.weekday}</span>
       </span>
       <span className="min-w-0">
         <span className="display block truncate text-[24px] leading-[1] transition-transform duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-1">

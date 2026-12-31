@@ -170,11 +170,12 @@ export function MyCampusPin({ campuses, upcoming }: MyCampusPinProps) {
   return (
     <section
       aria-label={tCampuses('pinnedTag')}
-      className="mb-8 border border-[var(--ink)] bg-[var(--surface)] p-5 sm:mb-16 sm:p-8"
+      className="mb-8 border border-[var(--gold)]/45 border-t-4 border-t-[var(--gold)] bg-[var(--gold-soft)]/45 p-5 sm:mb-16 sm:p-8"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-        <p className="text-[15px] font-bold text-[var(--ink)]">
-          <span className="text-[var(--red)]">{'//'}</span> {tCampuses('pinnedTag')}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--gold)]/25 pb-4">
+        <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--red)]/25 bg-[var(--red-soft)] px-3 py-0.5 text-xs font-bold text-[var(--red)] sm:text-sm">
+          <span>{'//'}</span>
+          <span>{tCampuses('pinnedTag')}</span>
         </p>
 
         <div className="flex items-center gap-4 text-sm font-semibold">
@@ -244,7 +245,7 @@ export function MyCampusPin({ campuses, upcoming }: MyCampusPinProps) {
           )}
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href={eventsHref} className="btn">
+            <Link href={eventsHref} className="btn-brand">
               {tCampuses('myCampusEvents')} <span aria-hidden="true">→</span>
             </Link>
             <Link href={campusHref} className="link">

@@ -33,10 +33,13 @@ export function DivineBlissCard() {
   const isAndroidIntent = primaryUrl.startsWith('intent://');
 
   return (
-    <article className="flex min-w-0 flex-col gap-4 py-10">
-      <p className="text-[15px] font-bold">
-        <span className="text-[var(--red)]">{'//'}</span> {tMass('massAppsKicker')}
-      </p>
+    <article className="flex min-w-0 flex-col gap-4 border-t-4 border-t-[var(--gold)] py-8 sm:py-10">
+      <div>
+        <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)]/30 bg-[var(--gold-soft)] px-3 py-1 text-xs font-bold text-[var(--gold)] sm:text-sm">
+          <span>{'//'}</span>
+          <span>{tMass('massAppsKicker')}</span>
+        </p>
+      </div>
       <h2 className="display text-[clamp(44px,4.8vw,72px)]">{tMass('heroTitle')}</h2>
       <p className="max-w-[58ch] text-[17px] leading-relaxed text-[var(--muted)]">
         {tMass('heroSubtitle')}

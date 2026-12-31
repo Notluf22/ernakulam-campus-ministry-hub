@@ -32,10 +32,13 @@ export function ConvergeCard() {
   const isAndroidIntent = primaryUrl.startsWith('intent://');
 
   return (
-    <article className="flex min-w-0 flex-col gap-4 py-10 lg:pr-12">
-      <p className="text-[15px] font-bold">
-        <span className="text-[var(--red)]">{'//'}</span> {tMass('convergeKicker')}
-      </p>
+    <article className="flex min-w-0 flex-col gap-4 border-t-4 border-t-[var(--red)] py-8 sm:py-10 lg:pr-12">
+      <div>
+        <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--red)]/25 bg-[var(--red-soft)] px-3 py-1 text-xs font-bold text-[var(--red)] sm:text-sm">
+          <span>{'//'}</span>
+          <span>{tMass('convergeKicker')}</span>
+        </p>
+      </div>
       <h2 className="display text-[clamp(44px,4.8vw,72px)]">Converge</h2>
       <p className="max-w-[46ch] text-[17px] leading-relaxed text-[var(--muted)]">
         {tMass('convergeBody')}
@@ -45,7 +48,7 @@ export function ConvergeCard() {
           href={primaryUrl}
           target={isAndroidIntent ? undefined : '_blank'}
           rel={isAndroidIntent ? undefined : 'noopener noreferrer'}
-          className="btn"
+          className="btn-brand"
         >
           {tMass('openConverge')}
           <span aria-hidden="true">↗</span>
