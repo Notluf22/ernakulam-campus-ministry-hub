@@ -203,17 +203,19 @@ body {
 }
 
 /* ---------- Type ---------- */
-.display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: 0.005em;
-  margin: 0;
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.005em;
+    margin: 0;
+  }
+  .slab { font-family: var(--font-slab); font-weight: 400; }
+  .hand { font-family: var(--font-hand); font-weight: 700; color: var(--red); line-height: 1; }
+  .red { color: var(--red); }
 }
-.slab { font-family: var(--font-slab); font-weight: 400; }
-.hand { font-family: var(--font-hand); font-weight: 700; color: var(--red); line-height: 1; }
-.red { color: var(--red); }
 
 /* ---------- Layout ---------- */
 .wrap { max-width: var(--max); margin: 0 auto; }

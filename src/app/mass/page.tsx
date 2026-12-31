@@ -29,9 +29,12 @@ export default async function MassAndPrayerPage() {
           height={620}
           topHeight={320}
           bottomHeight={200}
+          mobileHeight={390}
+          mobileTopHeight={135}
+          mobileBottomHeight={105}
           seed={11}
           top={
-            <h1 className="display text-[clamp(64px,11.5vw,184px)]">
+            <h1 className="display text-[clamp(48px,12vw,184px)] sm:text-[clamp(64px,11.5vw,184px)]">
               <SplitWords text={tMass('title')} start={60} step={70} />
               <span
                 className="in inline-block text-[var(--red)]"

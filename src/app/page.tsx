@@ -46,14 +46,17 @@ export default async function HomePage() {
           <header className="grid items-center gap-6 pt-3 pb-8 sm:pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-20">
             <div className="min-w-0">
               <p
-                className="in inline-flex items-center gap-2 rounded-full border border-[var(--red)]/25 bg-[var(--red-soft)] px-3.5 py-1 text-xs font-bold text-[var(--red)] sm:text-sm"
+                className="in flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold tracking-[0.01em] text-[var(--muted)] sm:text-[15px]"
                 style={at(0)}
               >
-                <span>{tLanding('kicker')}</span>
-                <span aria-hidden="true">{'//'}</span>
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[var(--red)]" />
+                <span className="text-[var(--ink)]">{tLanding('kicker')}</span>
+                <span aria-hidden="true" className="text-[var(--red)]">
+                  {'//'}
+                </span>
                 <span>{tLanding('campusCount', { count: campuses.length })}</span>
               </p>
-              <h1 className="display mt-4 text-[clamp(44px,11vw,128px)] sm:mt-6 sm:text-[clamp(56px,8.4vw,128px)]">
+              <h1 className="display mt-5 text-[clamp(44px,11vw,128px)] leading-[0.94] sm:mt-7 sm:text-[clamp(56px,8.4vw,128px)]">
                 <SplitWords text={headline} start={80} />
                 <span className="in inline-block text-[var(--red)]" style={at(wordsDone + 200)}>.</span>
               </h1>
@@ -118,9 +121,9 @@ export default async function HomePage() {
           height={790}
           topHeight={260}
           bottomHeight={250}
-          mobileHeight={250}
-          mobileTopHeight={78}
-          mobileBottomHeight={76}
+          mobileHeight={320}
+          mobileTopHeight={68}
+          mobileBottomHeight={68}
           top={
             <p className={ripText}>
               {tLanding('ripTop')}

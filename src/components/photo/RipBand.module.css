@@ -16,28 +16,30 @@
 .photoLayer { position: absolute; inset: 0; }
 
 @media (max-width: 640px) {
-  .band { height: var(--rip-h-m); --close: var(--close-m); }
+  .band { height: var(--rip-h-m); --close: 0px; }
   .topPiece { height: var(--rip-top-m); }
   .bottomPiece { height: var(--rip-bottom-m); }
   .note { top: var(--rip-top-m); }
-  .paper { padding: 18px var(--gutter) 0; }
-  .paperBottom { padding: 0 var(--gutter) 16px; }
+  .paper { padding: 14px var(--gutter) 0; }
+  .paperBottom { padding: 0 var(--gutter) 14px; }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes ripTop { from { translate: 0 var(--close); } }
-    @keyframes ripBottom { from { translate: 0 calc(var(--close) * -1); } }
-    @keyframes ripPhoto { from { scale: 1.18; } }
-    .band { view-timeline: --rip block; }
-    .topPiece, .bottomPiece, .photoLayer {
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --rip;
-      animation-range: entry 30% cover 45%;
+@media (min-width: 641px) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes ripTop { from { translate: 0 var(--close); } }
+      @keyframes ripBottom { from { translate: 0 calc(var(--close) * -1); } }
+      @keyframes ripPhoto { from { scale: 1.18; } }
+      .band { view-timeline: --rip block; }
+      .topPiece, .bottomPiece, .photoLayer {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --rip;
+        animation-range: entry 30% cover 45%;
+      }
+      .topPiece { animation-name: ripTop; }
+      .bottomPiece { animation-name: ripBottom; }
+      .photoLayer { animation-name: ripPhoto; animation-range: cover; }
     }
-    .topPiece { animation-name: ripTop; }
-    .bottomPiece { animation-name: ripBottom; }
-    .photoLayer { animation-name: ripPhoto; animation-range: cover; }
   }
 }
