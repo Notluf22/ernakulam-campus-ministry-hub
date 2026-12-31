@@ -6,7 +6,6 @@ import s from './ContactSheet.module.css';
 const CIRCLED = 2;
 
 const DEFAULT_LABELS: ContactSheetLabels = {
-  tapHint: 'Tap any photo to view in colour',
   close: 'Close photo',
   prev: 'Previous photo',
   next: 'Next photo',

@@ -201,7 +201,6 @@ export default async function HomePage() {
           }
           note={tLanding('framesNote')}
           labels={{
-            tapHint: tLanding('tapPhotoHint'),
             close: tLanding('closePhoto'),
             prev: tLanding('prevPhoto'),
             next: tLanding('nextPhoto'),

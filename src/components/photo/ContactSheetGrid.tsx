@@ -8,7 +8,6 @@ import { Photo } from './Photo';
 import s from './ContactSheet.module.css';
 
 export interface ContactSheetLabels {
-  tapHint: string;
   close: string;
   prev: string;
   next: string;
@@ -64,15 +63,13 @@ export function ContactSheetGrid({
 
   return (
     <>
-      <p className={s.tapHint}>{labels.tapHint}</p>
-
       <div className={`${s.grid} reveal`}>
         {spots.map((spot, i) => (
           <figure key={spot.label} className={s.cell}>
             <button
               type="button"
               onClick={() => setActiveIndex(i)}
-              aria-label={`${spot.label} — ${labels.tapHint}`}
+              aria-label={spot.label}
               className={s.frameBtn}
             >
               {i === circledIndex ? <CircleMark /> : null}
