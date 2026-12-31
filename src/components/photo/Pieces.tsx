@@ -7,17 +7,22 @@ export function PhotoStrip({ spots, caption, rotate = -3, frameHeight = 150, wid
   spots: readonly PhotoSpot[]; caption: string; rotate?: number; frameHeight?: number; width?: number;
   className?: string; style?: React.CSSProperties;
 }) {
+  const vars = {
+    "--strip-w": `${width}px`,
+    "--frame-h": `${frameHeight}px`,
+    ...style,
+  } as React.CSSProperties;
   return (
-    <figure className={`${p.stripWrap} ${className}`} style={{ width, ...style }}>
+    <figure className={`${p.stripWrap} ${className}`} style={vars}>
       <div className={p.strip} style={{ transform: `rotate(${rotate}deg)` }}>
         {spots.map((spot) => (
-          <div key={spot.label} className={p.stripFrame} style={{ height: frameHeight }}>
+          <div key={spot.label} className={p.stripFrame}>
             <Photo spot={spot} dark />
           </div>
         ))}
         <figcaption className={`hand ${p.stripCaption}`}>{caption}</figcaption>
       </div>
-      <Tape style={{ top: -14, left: width / 4, transform: `rotate(${-rotate}deg)` }} />
+      <Tape style={{ top: -14, left: "35%", transform: `rotate(${-rotate}deg)` }} />
     </figure>
   );
 }

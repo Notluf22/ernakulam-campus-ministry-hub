@@ -265,11 +265,11 @@ export function AppShell({
       </header>
 
       {/* Main Content Container */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-16 sm:px-8 lg:px-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-10 sm:px-8 sm:pt-6 sm:pb-16 lg:px-10">
         {children}
       </main>
 
-      <footer className="border-t border-[var(--ink)] px-4 pt-12 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-8 md:pb-12 lg:px-10">
+      <footer className="border-t border-[var(--ink)] px-4 pt-8 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-8 sm:pt-12 md:pb-12 lg:px-10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
           <p className="display text-[clamp(40px,7vw,96px)]">
             {tCommon('shortName')} <span className="text-[var(--red)]">{'//'}</span>

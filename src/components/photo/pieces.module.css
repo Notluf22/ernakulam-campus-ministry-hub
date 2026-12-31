@@ -1,13 +1,20 @@
 /* Photo-booth strip, instant-camera print and the dark halftone backdrop. */
-.stripWrap { position: relative; margin: 0 auto; flex: 0 0 auto; }
+.stripWrap { position: relative; margin: 0 auto; flex: 0 0 auto; width: var(--strip-w, 250px); }
 .strip {
   background: var(--film); padding: 14px 14px 46px; display: flex; flex-direction: column; gap: 10px;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25); position: relative;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .strip:hover { transform: rotate(0deg) scale(1.02) !important; }
-.stripFrame { position: relative; overflow: hidden; }
+.stripFrame { position: relative; overflow: hidden; height: var(--frame-h, 150px); }
 .stripCaption { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: var(--film-ink); font-size: 26px; }
+
+@media (max-width: 767px) {
+  .stripWrap { width: 100%; }
+  .strip { flex-direction: row; transform: rotate(-1deg) !important; padding: 10px 10px 38px; gap: 6px; }
+  .stripFrame { flex: 1 1 0; height: auto; aspect-ratio: 4 / 3; }
+  .stripCaption { bottom: 6px; font-size: 22px; }
+}
 
 .polaroid {
   position: absolute; width: 250px; margin: 0; background: var(--print); padding: 12px 12px 52px;
@@ -17,7 +24,7 @@
 .polaroidPhoto { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
 .polaroidCaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 26px; }
 
-.backdrop { position: relative; overflow: hidden; background: var(--film); color: var(--film-ink); padding: clamp(96px, 12vw, 180px) var(--gutter); }
+.backdrop { position: relative; overflow: hidden; background: var(--film); color: var(--film-ink); padding: clamp(44px, 10vw, 180px) var(--gutter); }
 .darken { position: absolute; inset: 0; background: rgba(17, 17, 17, 0.72); pointer-events: none; }
 .coarseDots {
   position: absolute; inset: 0; pointer-events: none; opacity: 0.6;

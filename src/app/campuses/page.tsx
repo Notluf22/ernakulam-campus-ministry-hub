@@ -131,33 +131,35 @@ export default async function CampusesPage() {
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      <header className="grid items-center gap-10 pt-6 pb-4 sm:pt-12 lg:grid-cols-[1.15fr_1fr]">
+      <header className="grid items-center gap-4 pt-3 pb-2 sm:pt-12 sm:pb-4 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
         <div className="min-w-0">
-          <h1 className="display text-[clamp(56px,8.6vw,136px)]">
+          <h1 className="display text-[clamp(44px,11vw,136px)] sm:text-[clamp(56px,8.6vw,136px)]">
             <SplitWords text={heroCount} start={60} />
             <span className="in inline-block text-[var(--red)]" style={at(tailStart)}>.</span>
             <br />
             <SplitWords text={tCampuses('heroTail')} start={tailStart} />
           </h1>
-          <p className="in mt-7 max-w-[42ch] text-lg leading-relaxed text-[var(--muted)]" style={at(tailStart + 200)}>
+          <p className="in mt-4 max-w-[42ch] text-base leading-relaxed text-[var(--muted)] sm:mt-7 sm:text-lg" style={at(tailStart + 200)}>
             {tCampuses('heroIntro')}
           </p>
         </div>
         <div
           role="group"
           aria-label={tCampuses('printsLabel')}
-          className="relative h-[430px] min-w-0 origin-top-left max-sm:scale-[0.8] sm:h-[470px]"
+          className="relative h-[265px] min-w-0 overflow-hidden sm:h-[470px] sm:overflow-visible"
         >
-          {PHOTOS.campuses.map((spot, i) => (
-            <Polaroid
-              key={spot.label}
-              spot={spot}
-              caption={tCampuses(`prints.${i}`)}
-              rotate={PRINTS[i].rotate}
-              className="hero-drop"
-              style={{ ...PRINTS[i].style, ...at(250 + i * 140) }}
-            />
-          ))}
+          <div className="relative h-[430px] w-full origin-top-left max-sm:w-[166.6%] max-sm:scale-[0.6] sm:h-full">
+            {PHOTOS.campuses.map((spot, i) => (
+              <Polaroid
+                key={spot.label}
+                spot={spot}
+                caption={tCampuses(`prints.${i}`)}
+                rotate={PRINTS[i].rotate}
+                className="hero-drop"
+                style={{ ...PRINTS[i].style, ...at(250 + i * 140) }}
+              />
+            ))}
+          </div>
         </div>
       </header>
 

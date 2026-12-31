@@ -18,23 +18,23 @@ export async function UpcomingPreview({ upcoming }: { upcoming: EventWithCampus[
     e.event_type === 'celebration' ? tEvents('typeCelebration') : tEvents('typeGathering');
 
   return (
-    <section id="events" className="scroll-mt-24 pb-24 sm:pb-32">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--ink)] pb-5">
-        <h2 className="display reveal text-[clamp(44px,6vw,88px)]">{tEvents('title')}</h2>
+    <section id="events" className="scroll-mt-24 pb-12 sm:pb-32">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--ink)] pb-4 sm:pb-5">
+        <h2 className="display reveal text-[clamp(38px,6vw,88px)]">{tEvents('title')}</h2>
         <p className="text-[15px] font-semibold text-[var(--muted)]">
           <span className="text-[var(--red)]">{'//'}</span> {count} {tEvents('upcoming')}
         </p>
       </div>
 
       {!next ? (
-        <div className="py-14">
+        <div className="py-10 sm:py-14">
           <p className="slab text-3xl sm:text-4xl">{tEvents('noEventsTitle')}</p>
           <Link href="/events" className="btn mt-6">
             {tLanding('allEvents')}
           </Link>
         </div>
       ) : (
-        <div className="grid gap-12 pt-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+        <div className="grid gap-8 pt-6 sm:pt-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <NextStop event={next} kicker={tLanding('nextStop')} type={typeLabel(next)} cta={tEvents('viewDetails')} />
 
           <div className="flex min-w-0 flex-col">
@@ -77,24 +77,24 @@ function NextStop({ event, kicker, type, cta }: { event: EventWithCampus; kicker
   return (
     <Link
       href={`/events/${event.id}`}
-      className="group relative block -rotate-1 bg-[var(--print)] p-7 text-[var(--film)] shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition-[rotate,translate] duration-300 ease-[var(--ease-editorial)] hover:-translate-y-1 hover:rotate-0 sm:p-10"
+      className="group relative block -rotate-1 bg-[var(--print)] p-5 text-[var(--film)] shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition-[rotate,translate] duration-300 ease-[var(--ease-editorial)] hover:-translate-y-1 hover:rotate-0 sm:p-10"
     >
       <Tape style={{ top: -14, left: '40%', transform: 'rotate(-3deg)' }} />
-      <p className="text-[15px] font-semibold">
+      <p className="text-[14px] font-semibold sm:text-[15px]">
         <span className="text-[var(--red)]">{'//'}</span> {kicker} <span className="opacity-60">· {type}</span>
       </p>
-      <div className="mt-4 flex items-end gap-4">
-        <span className="display text-[clamp(110px,13vw,176px)] leading-[0.8]">{date.day}</span>
-        <span className="pb-2 text-lg leading-tight font-semibold">
+      <div className="mt-3 flex items-end gap-4 sm:mt-4">
+        <span className="display text-[clamp(76px,18vw,176px)] leading-[0.8] sm:text-[clamp(110px,13vw,176px)]">{date.day}</span>
+        <span className="pb-1 text-base leading-tight font-semibold sm:pb-2 sm:text-lg">
           {date.weekday}
           <br />
           {date.month}
         </span>
       </div>
-      <h3 className="display mt-6 text-[clamp(34px,3.8vw,56px)] leading-[0.95] text-balance">
+      <h3 className="display mt-4 text-[clamp(30px,6vw,56px)] leading-[0.95] text-balance sm:mt-6 sm:text-[clamp(34px,3.8vw,56px)]">
         {getLocalizedTitle(event, 'en')}
       </h3>
-      <p className="mt-4 text-[17px]">
+      <p className="mt-3 text-[15px] sm:mt-4 sm:text-[17px]">
         {meta.map((part, i) => (
           <span key={i}>
             {i > 0 && (
@@ -106,7 +106,7 @@ function NextStop({ event, kicker, type, cta }: { event: EventWithCampus; kicker
           </span>
         ))}
       </p>
-      <span className="mt-8 inline-flex items-center gap-3 text-[15px] font-bold">
+      <span className="mt-5 inline-flex items-center gap-3 text-[15px] font-bold sm:mt-8">
         {cta}
         <span
           aria-hidden="true"
@@ -125,7 +125,7 @@ function ShortRow({ event }: { event: EventWithCampus }) {
   return (
     <Link
       href={`/events/${event.id}`}
-      className="group grid grid-cols-[52px_1fr_auto] items-center gap-4 border-b border-[var(--border)] py-4"
+      className="group grid grid-cols-[52px_1fr_auto] items-center gap-4 border-b border-[var(--border)] py-3 sm:py-4"
     >
       <span className="flex flex-col">
         <span className="display text-[38px] leading-[0.9]">{date.day}</span>

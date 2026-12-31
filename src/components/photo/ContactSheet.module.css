@@ -1,15 +1,32 @@
 /* Contact sheet: dark film band, sprocket rows, tap-to-colour Paper & Ink lightbox. */
-.sheet { background: var(--film); color: var(--film-ink); padding: clamp(80px, 10vw, 140px) var(--gutter); overflow-x: clip; }
+.sheet { background: var(--film); color: var(--film-ink); padding: clamp(44px, 9vw, 140px) var(--gutter); overflow-x: clip; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .note { margin: 0; color: var(--red-on-film); font-size: 34px; transform: rotate(-3deg); }
 .sprockets { margin: 36px 0 18px; height: 14px; background: repeating-linear-gradient(90deg, var(--photo-empty) 0 14px, transparent 14px 30px); }
 .sheet .sprockets:last-child { margin: 18px 0 0; }
-.tapHint { display: none; margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--film-muted); }
+.tapHint { display: none; margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--film-muted); }
 @media (hover: none), (max-width: 767px) {
   .tapHint { display: block; }
 }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
 .cell { margin: 0; }
+
+@media (max-width: 640px) {
+  .note { font-size: 26px; }
+  .sprockets { margin: 20px 0 12px; height: 10px; }
+  .sheet .sprockets:last-child { margin: 12px 0 0; }
+  .grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .grid::-webkit-scrollbar { display: none; }
+  .cell { flex: 0 0 74%; scroll-snap-align: start; }
+}
 .frameBtn {
   position: relative;
   display: block;

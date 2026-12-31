@@ -26,7 +26,7 @@ export default async function HomePage() {
   ]);
   const { isTeamMember, campuses, upcoming: upcomingPublic } = feed;
   const countLabel = String(upcomingPublic.length).padStart(2, '0');
-  const ripText = 'display text-[clamp(56px,8vw,128px)]';
+  const ripText = 'display text-[clamp(36px,9vw,128px)] sm:text-[clamp(56px,8vw,128px)]';
   // Load sequence: words rise, then the copy, while the print drops, the stamp lands and the note is written.
   const headline = tLanding('headline');
   const wordsDone = afterWords(headline, 80);
@@ -35,20 +35,20 @@ export default async function HomePage() {
   return (
     <div className="space-y-0">
       {/* Hero: headline beside a torn-out photo and a spinning stamp */}
-      <header className="grid items-center gap-10 pt-6 pb-14 sm:pt-12 lg:grid-cols-[1.1fr_1fr] lg:pb-20">
+      <header className="grid items-center gap-6 pt-3 pb-8 sm:pt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-20">
         <div className="min-w-0">
-          <p className="in text-[15px] font-semibold text-[var(--muted)]" style={at(0)}>
+          <p className="in text-[14px] font-semibold text-[var(--muted)] sm:text-[15px]" style={at(0)}>
             {tLanding('kicker')} <span className="text-[var(--red)]">{'//'}</span>{' '}
             {tLanding('campusCount', { count: campuses.length })}
           </p>
-          <h1 className="display mt-6 text-[clamp(56px,8.4vw,128px)]">
+          <h1 className="display mt-4 text-[clamp(44px,11vw,128px)] sm:mt-6 sm:text-[clamp(56px,8.4vw,128px)]">
             <SplitWords text={headline} start={80} />
             <span className="in inline-block text-[var(--red)]" style={at(wordsDone + 200)}>.</span>
           </h1>
-          <p className="in mt-8 max-w-[40ch] text-lg leading-relaxed text-[var(--muted)]" style={at(wordsDone)}>
+          <p className="in mt-4 max-w-[40ch] text-base leading-relaxed text-[var(--muted)] sm:mt-8 sm:text-lg" style={at(wordsDone)}>
             {tLanding('intro')}
           </p>
-          <div className="in mt-7 flex flex-wrap items-center gap-x-7 gap-y-3" style={at(wordsDone + 90)}>
+          <div className="in mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-7 sm:gap-x-7" style={at(wordsDone + 90)}>
             <a href="#events" className="btn">
               {tLanding('ctaEvents')}
               <span className="opacity-70">({countLabel})</span>
@@ -64,18 +64,18 @@ export default async function HomePage() {
             )}
           </div>
         </div>
-        <div className="relative h-[440px] min-w-0 sm:h-[560px]">
+        <div className="relative h-[270px] min-w-0 sm:h-[520px] lg:h-[560px]">
           <div className="hero-drop absolute inset-0" style={at(150)}>
             <TornPhoto
               spot={PHOTOS.home.hero}
               seed={7}
               rotate={2.5}
               priority
-              style={{ top: 40, right: 0, width: '92%', aspectRatio: '16 / 10' }}
+              style={{ top: 18, right: 0, width: '92%', aspectRatio: '16 / 10' }}
             />
           </div>
           <div
-            className="hero-slap pointer-events-none absolute inset-0"
+            className="hero-slap pointer-events-none absolute inset-0 max-sm:origin-bottom-left max-sm:scale-[0.65]"
             style={{ ...at(750), '--origin': '95px calc(100% - 95px)' } as CSSProperties}
           >
             <Stamp
@@ -87,7 +87,7 @@ export default async function HomePage() {
           </div>
           <p
             aria-hidden="true"
-            className="hand hero-write absolute right-2 bottom-4 m-0 -rotate-6 text-[30px] sm:text-[34px]"
+            className="hand hero-write absolute right-2 bottom-2 m-0 -rotate-6 text-[24px] sm:bottom-4 sm:text-[34px]"
             style={at(1250)}
           >
             {tLanding('heroNote')}
@@ -104,6 +104,9 @@ export default async function HomePage() {
           height={790}
           topHeight={260}
           bottomHeight={250}
+          mobileHeight={250}
+          mobileTopHeight={78}
+          mobileBottomHeight={76}
           top={
             <p className={ripText}>
               {tLanding('ripTop')}
@@ -119,8 +122,8 @@ export default async function HomePage() {
         />
       </div>
 
-      <section className="flex flex-wrap items-end gap-8 py-20 sm:py-32">
-        <p className="slab reveal m-0 flex-[999_1_560px] text-[clamp(34px,5.2vw,80px)] leading-[1.04] text-balance">
+      <section className="flex flex-wrap items-end gap-4 py-10 sm:gap-8 sm:py-28">
+        <p className="slab reveal m-0 flex-[999_1_560px] text-[clamp(28px,6.2vw,80px)] leading-[1.04] text-balance">
           {tLanding('quote')}
         </p>
         <p className="m-0 flex-[1_1_240px] leading-relaxed text-[var(--muted)]">
@@ -133,19 +136,19 @@ export default async function HomePage() {
       <UpcomingPreview upcoming={upcomingPublic} />
 
       {/* What happens at a gathering, beside a photo-booth strip */}
-      <section className="flex flex-wrap items-center gap-14 pb-24 sm:pb-32">
+      <section className="flex flex-wrap items-center gap-8 pb-12 sm:gap-14 sm:pb-32">
         <PhotoStrip spots={PHOTOS.home.strip} caption={tLanding('stripCaption')} className="drift" />
-        <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-8">
-          <h2 className="display reveal text-[clamp(40px,5vw,72px)]">{tLanding('gatheringsTitle')}</h2>
-          <ol className="m-0 list-none space-y-7 p-0">
+        <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5 sm:gap-8">
+          <h2 className="display reveal text-[clamp(36px,5vw,72px)]">{tLanding('gatheringsTitle')}</h2>
+          <ol className="m-0 list-none space-y-4 p-0 sm:space-y-7">
             {GATHERING_STEPS.map((key, i) => (
-              <li key={key} className="flex items-baseline gap-5">
-                <span aria-hidden="true" className="hand w-8 shrink-0 text-[42px]">
+              <li key={key} className="flex items-baseline gap-4 sm:gap-5">
+                <span aria-hidden="true" className="hand w-7 shrink-0 text-[34px] sm:w-8 sm:text-[42px]">
                   {i + 1}
                 </span>
                 <div>
-                  <h3 className="display text-[30px]">{tLanding(`gatherings.${key}.title`)}</h3>
-                  <p className="mt-2 leading-relaxed text-[var(--muted)]">
+                  <h3 className="display text-[26px] sm:text-[30px]">{tLanding(`gatherings.${key}.title`)}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--muted)] sm:mt-2 sm:text-base">
                     {tLanding(`gatherings.${key}.body`)}
                   </p>
                 </div>
@@ -160,7 +163,7 @@ export default async function HomePage() {
         <HalftoneBackdrop spot={PHOTOS.home.prayer}>
           <section
             aria-labelledby="campus-prayer-heading"
-            className="mx-auto flex max-w-6xl flex-wrap items-end gap-12"
+            className="mx-auto flex max-w-6xl flex-wrap items-end gap-6 sm:gap-12"
           >
             <div className="min-w-0 flex-[999_1_560px]">
               <h2
@@ -170,13 +173,13 @@ export default async function HomePage() {
                 {tLanding('prayerHeading')} <span className="text-[var(--red-on-film)]">{'//'}</span>{' '}
                 {tLanding('prayerHeadingTail')}
               </h2>
-              <blockquote className="slab reveal mt-6 text-[clamp(26px,3.4vw,48px)] leading-[1.15] text-pretty">
+              <blockquote className="slab reveal mt-4 text-[clamp(22px,3.4vw,48px)] leading-[1.15] text-pretty sm:mt-6">
                 &ldquo;{tLanding('prayerBody')}&rdquo;
               </blockquote>
-              <p className="mt-6 text-[var(--film-muted)]">{tLanding('prayerClosing')}</p>
+              <p className="mt-4 text-[var(--film-muted)] sm:mt-6">{tLanding('prayerClosing')}</p>
             </div>
-            <div className="flex flex-[1_1_260px] flex-col items-start gap-4">
-              <p className="display text-[38px] leading-none">{tLanding('prayerAsk')}</p>
+            <div className="flex flex-[1_1_260px] flex-col items-start gap-3 sm:gap-4">
+              <p className="display text-[30px] leading-none sm:text-[38px]">{tLanding('prayerAsk')}</p>
               <a
                 href="https://prayerbank.vercel.app"
                 target="_blank"
@@ -210,7 +213,7 @@ export default async function HomePage() {
         />
       </div>
 
-      <section className="py-16 sm:py-24">
+      <section className="py-8 sm:py-20">
         <Link
           href="/mass"
           className="flex flex-wrap items-center justify-between gap-5 border-y border-[var(--ink)] px-3 py-6 transition-colors hover:bg-[var(--surface-muted)]"

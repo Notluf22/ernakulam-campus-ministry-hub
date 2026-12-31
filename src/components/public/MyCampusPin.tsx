@@ -80,7 +80,7 @@ export function MyCampusPin({ campuses, upcoming }: MyCampusPinProps) {
     return (
       <section
         aria-label={tCampuses('pinPrompt')}
-        className="mb-14 border-y border-[var(--ink)] py-6 sm:mb-16 sm:py-7"
+        className="mb-8 border-y border-[var(--ink)] py-4 sm:mb-16 sm:py-7"
       >
         <form
           onSubmit={handlePinSubmit}
@@ -170,7 +170,7 @@ export function MyCampusPin({ campuses, upcoming }: MyCampusPinProps) {
   return (
     <section
       aria-label={tCampuses('pinnedTag')}
-      className="mb-14 border border-[var(--ink)] bg-[var(--surface)] p-6 sm:mb-16 sm:p-8"
+      className="mb-8 border border-[var(--ink)] bg-[var(--surface)] p-5 sm:mb-16 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
         <p className="text-[15px] font-bold text-[var(--ink)]">

@@ -15,13 +15,13 @@
 .note { position: absolute; top: var(--rip-top); right: clamp(20px, 6vw, 96px); transform: rotate(-4deg); }
 .photoLayer { position: absolute; inset: 0; }
 
-@media (max-width: 639px) {
+@media (max-width: 640px) {
   .band { height: var(--rip-h-m); --close: var(--close-m); }
   .topPiece { height: var(--rip-top-m); }
   .bottomPiece { height: var(--rip-bottom-m); }
   .note { top: var(--rip-top-m); }
-  .paper { padding: 28px var(--gutter) 0; }
-  .paperBottom { padding: 0 var(--gutter) 24px; }
+  .paper { padding: 18px var(--gutter) 0; }
+  .paperBottom { padding: 0 var(--gutter) 16px; }
 }
 
 @supports (animation-timeline: view()) {
