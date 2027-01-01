@@ -10,7 +10,7 @@ import {
   listCoordinatorEvents,
 } from '@/lib/data';
 import { getTodayIST } from '@/lib/dates';
-import { canManageEventsRole } from '@/lib/types';
+import { canManageEventsRole, hasAdminAccess } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,15 +48,20 @@ export default async function CoordinatorPage({
     listCampuses({ includeInactive: false }),
   ]);
 
-  const managedCampuses =
-    session.profile.role === 'admin'
-      ? allCampuses
-      : allCampuses.filter((c) => session.managedCampusIds.includes(c.id));
+  const isAdmin = hasAdminAccess(session.profile.role, session.profile.is_active);
+  const managedCampuses = isAdmin
+    ? allCampuses
+    : allCampuses.filter((c) => session.managedCampusIds.includes(c.id));
 
   const today = getTodayIST();
   const upcoming = events.filter((e) => e.event_date >= today);
   const sentBack = events.filter((e) => e.status === 'rejected').length;
-  const roleLabel = session.profile.role === 'admin' ? tMe('roleAdmin') : tMe('roleCoordinator');
+  const roleLabel =
+    session.profile.role === 'admin'
+      ? tMe('roleAdmin')
+      : session.profile.role === 'core_team'
+        ? tMe('roleCoreTeam')
+        : tMe('roleCoordinator');
 
   return (
     <div className="space-y-10 pb-24">
@@ -65,7 +70,7 @@ export default async function CoordinatorPage({
         kicker={
           <>
             {roleLabel} <span className="text-[var(--red)]">{'//'}</span>{' '}
-            {session.profile.role === 'admin'
+            {isAdmin
               ? tPortal('adminKicker')
               : managedCampuses.map((c) => c.short_name).join(', ') || '—'}
           </>

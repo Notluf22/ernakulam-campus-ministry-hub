@@ -15,6 +15,7 @@ import {
   listVisitAssignments,
 } from '@/lib/data';
 import { getSiteUrl } from '@/lib/site-url';
+import { hasAdminAccess } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +29,7 @@ export default async function AdminPage() {
   ]);
 
   const isAdmin = Boolean(
-    session && session.profile.role === 'admin' && session.profile.is_active,
+    session && hasAdminAccess(session.profile.role, session.profile.is_active),
   );
 
   if (!isAdmin || !session) {
@@ -72,7 +73,7 @@ export default async function AdminPage() {
         back={{ href: '/me', label: tPortal('backHome') }}
         kicker={
           <>
-            {tMe('roleAdmin')} <span className="text-[var(--red)]">{'//'}</span> {tPortal('adminKicker')}
+            {session.profile.role === 'core_team' ? tMe('roleCoreTeam') : tMe('roleAdmin')} <span className="text-[var(--red)]">{'//'}</span> {tPortal('adminKicker')}
           </>
         }
         title={tAdmin('title')}

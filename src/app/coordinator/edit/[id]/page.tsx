@@ -8,7 +8,7 @@ import {
   getEventById,
   listCampuses,
 } from '@/lib/data';
-import { canManageEventsRole } from '@/lib/types';
+import { canManageEventsRole, hasAdminAccess } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,8 +55,9 @@ export default async function EditCoordinatorEventPage({
     );
   }
 
+  const isAdmin = hasAdminAccess(session.profile.role, session.profile.is_active);
   const canEditThisEvent =
-    session.profile.role === 'admin' ||
+    isAdmin ||
     session.managedCampusIds.includes(event.campus_id);
 
   if (!canEditThisEvent) {
@@ -69,10 +70,9 @@ export default async function EditCoordinatorEventPage({
     );
   }
 
-  const allowedCampuses =
-    session.profile.role === 'admin'
-      ? allCampuses
-      : allCampuses.filter((c) => session.managedCampusIds.includes(c.id));
+  const allowedCampuses = isAdmin
+    ? allCampuses
+    : allCampuses.filter((c) => session.managedCampusIds.includes(c.id));
 
   return (
     <div className="pb-24">
@@ -85,7 +85,7 @@ export default async function EditCoordinatorEventPage({
           mode="edit"
           campuses={allowedCampuses}
           defaultCampusId={event.campus_id}
-          userRole={session.profile.role === 'admin' ? 'admin' : 'coordinator'}
+          userRole={isAdmin ? 'admin' : 'coordinator'}
           requireApprovalForCoreTeam={settings.require_approval_for_core_team_meetings}
           initialEvent={event}
         />

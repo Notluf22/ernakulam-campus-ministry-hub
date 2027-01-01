@@ -205,6 +205,10 @@ export function isActiveTeamRole(role: UserRole | null | undefined, isActive = t
   return isActive && (role === 'core_team' || role === 'coordinator' || role === 'admin');
 }
 
+export function hasAdminAccess(role: UserRole | null | undefined, isActive = true): boolean {
+  return isActive && (role === 'admin' || role === 'core_team');
+}
+
 export function canManageEventsRole(role: UserRole | null | undefined, isActive = true): boolean {
-  return isActive && (role === 'coordinator' || role === 'admin');
+  return isActive && (role === 'coordinator' || role === 'core_team' || role === 'admin');
 }

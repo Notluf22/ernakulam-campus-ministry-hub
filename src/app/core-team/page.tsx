@@ -26,6 +26,7 @@ import {
   canManageEventsRole,
   getLocalizedDescription,
   getLocalizedTitle,
+  hasAdminAccess,
   isActiveTeamRole,
   type EventWithCampus,
 } from '@/lib/types';
@@ -72,7 +73,7 @@ export default async function CoreTeamPage() {
     (ev) => ev.status === 'approved',
   );
   const siteUrl = getSiteUrl();
-  const isAdmin = session!.profile.role === 'admin' && session!.profile.is_active;
+  const isAdmin = hasAdminAccess(session!.profile.role, session!.profile.is_active);
 
   const today = getTodayIST();
   const upcomingMeetings = allMeetings.filter((ev) => ev.event_date >= today);

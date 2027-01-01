@@ -10,7 +10,7 @@ import {
   listCampuses,
   listCoordinatorEvents,
 } from '@/lib/data';
-import { canManageEventsRole, type EventType } from '@/lib/types';
+import { canManageEventsRole, hasAdminAccess, type EventType } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,10 +48,10 @@ export default async function NewCoordinatorEventPage({
     params.duplicate ? getEventById(params.duplicate) : Promise.resolve(null),
   ]);
 
-  const allowedCampuses =
-    session.profile.role === 'admin'
-      ? allCampuses
-      : allCampuses.filter((c) => session.managedCampusIds.includes(c.id));
+  const isAdmin = hasAdminAccess(session.profile.role, session.profile.is_active);
+  const allowedCampuses = isAdmin
+    ? allCampuses
+    : allCampuses.filter((c) => session.managedCampusIds.includes(c.id));
 
   const defaultCampusId =
     (session.profile.campus_id &&
@@ -62,7 +62,7 @@ export default async function NewCoordinatorEventPage({
 
   const validDuplicate =
     duplicateEvent &&
-    (session.profile.role === 'admin' ||
+    (isAdmin ||
       session.managedCampusIds.includes(duplicateEvent.campus_id) ||
       duplicateEvent.created_by === session.id)
       ? duplicateEvent
@@ -93,7 +93,7 @@ export default async function NewCoordinatorEventPage({
             mode="create"
             campuses={allowedCampuses}
             defaultCampusId={defaultCampusId}
-            userRole={session.profile.role === 'admin' ? 'admin' : 'coordinator'}
+            userRole={isAdmin ? 'admin' : 'coordinator'}
             requireApprovalForCoreTeam={settings.require_approval_for_core_team_meetings}
             duplicateEvent={validDuplicate}
             previousEvents={previousEvents}

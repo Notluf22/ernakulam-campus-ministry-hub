@@ -9,6 +9,7 @@ import {
   getLocalizedCampusName,
   getLocalizedDescription,
   getLocalizedTitle,
+  hasAdminAccess,
   isActiveTeamRole,
   type EventWithCampus,
 } from '@/lib/types';
@@ -126,7 +127,7 @@ export default async function EventDetailPage({ params }: EventPageProps) {
     session && isActiveTeamRole(session.profile.role, session.profile.is_active),
   );
   const isAdmin = Boolean(
-    session && session.profile.role === 'admin' && session.profile.is_active,
+    session && hasAdminAccess(session.profile.role, session.profile.is_active),
   );
   const isCoordinatorOrCreator = Boolean(
     session &&

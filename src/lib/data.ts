@@ -6,6 +6,8 @@ import { DEMO_USER_IDS, getDemoStore, isValidDemoRole } from './demo-data';
 import { DEMO_ROLE_COOKIE_NAME, isDemoMode } from './supabase/client';
 import { createSupabaseServerClient } from './supabase/server';
 import {
+  canManageEventsRole,
+  hasAdminAccess,
   isActiveTeamRole,
   type AppSettings,
   type AuditLog,
@@ -74,7 +76,7 @@ export const getCurrentSession = cache(async (): Promise<SessionUser | null> => 
     const profile = store.profiles.find((p) => p.id === userId);
     if (!profile) return null;
     const managedCampusIds =
-      profile.role === 'admin'
+      hasAdminAccess(profile.role, profile.is_active)
         ? store.campuses.filter((c) => c.is_active).map((c) => c.id)
         : store.coordinatorCampuses
             .filter((cc) => cc.user_id === profile.id)
@@ -122,7 +124,7 @@ export const getCurrentSession = cache(async (): Promise<SessionUser | null> => 
   const typedProfile = profile as Profile;
   let managedCampusIds: string[] = [];
 
-  if (typedProfile.role === 'admin') {
+  if (hasAdminAccess(typedProfile.role, typedProfile.is_active)) {
     const { data: campuses } = await supabase
       .from('campuses')
       .select('id')
@@ -402,7 +404,7 @@ export async function upsertCampus(
   input: CampusUpsertInput & { id?: string },
 ): Promise<Campus> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
   const parsed = campusUpsertSchema.parse(input);
@@ -716,7 +718,7 @@ export async function getEventById(id: string): Promise<EventWithCampus | null> 
     session && isActiveTeamRole(session.profile.role, session.profile.is_active),
   );
   const isAdmin = Boolean(
-    session && session.profile.role === 'admin' && session.profile.is_active,
+    session && hasAdminAccess(session.profile.role, session.profile.is_active),
   );
 
   if (isDemoMode()) {
@@ -776,7 +778,7 @@ export async function listCoordinatorEvents(filters?: {
   if (
     !session ||
     !session.profile.is_active ||
-    (session.profile.role !== 'coordinator' && session.profile.role !== 'admin')
+    !canManageEventsRole(session.profile.role, session.profile.is_active)
   ) {
     return [];
   }
@@ -785,7 +787,7 @@ export async function listCoordinatorEvents(filters?: {
     const store = getDemoStore();
     const allowed = store.events
       .filter((e) => {
-        if (session.profile.role === 'admin') return true;
+        if (hasAdminAccess(session.profile.role, session.profile.is_active)) return true;
         return (
           session.managedCampusIds.includes(e.campus_id) || e.created_by === session.id
         );
@@ -833,7 +835,7 @@ export async function listCoordinatorEvents(filters?: {
 
 export async function listPendingEvents(): Promise<EventWithCampus[]> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     return [];
   }
 
@@ -864,7 +866,7 @@ export async function listAllEventsAdmin(
   filters?: EventFilters,
 ): Promise<EventWithCampus[]> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     return [];
   }
 
@@ -897,7 +899,7 @@ export async function createEvents(input: EventCreateInput): Promise<EventWithCa
   if (
     !session ||
     !session.profile.is_active ||
-    (session.profile.role !== 'coordinator' && session.profile.role !== 'admin')
+    !canManageEventsRole(session.profile.role, session.profile.is_active)
   ) {
     throw new Error('Forbidden: Coordinator or Admin access required');
   }
@@ -917,7 +919,7 @@ export async function createEvents(input: EventCreateInput): Promise<EventWithCa
       : (parsed.visibility ?? 'public');
 
   const isAutoApproved =
-    session.profile.role === 'admin' ||
+    hasAdminAccess(session.profile.role, session.profile.is_active) ||
     (parsed.event_type === 'core_team_meeting' &&
       !settings.require_approval_for_core_team_meetings);
 
@@ -1025,7 +1027,7 @@ export async function updateEvent(
   if (
     !session ||
     !session.profile.is_active ||
-    (session.profile.role !== 'coordinator' && session.profile.role !== 'admin')
+    !canManageEventsRole(session.profile.role, session.profile.is_active)
   ) {
     throw new Error('Forbidden');
   }
@@ -1124,7 +1126,7 @@ export async function cancelEvent(id: string): Promise<EventWithCampus> {
   if (
     !session ||
     !session.profile.is_active ||
-    (session.profile.role !== 'coordinator' && session.profile.role !== 'admin')
+    !canManageEventsRole(session.profile.role, session.profile.is_active)
   ) {
     throw new Error('Forbidden');
   }
@@ -1172,7 +1174,7 @@ export async function cancelEvent(id: string): Promise<EventWithCampus> {
 
 export async function approveEvent(id: string): Promise<EventWithCampus> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -1223,7 +1225,7 @@ export async function approveEvent(id: string): Promise<EventWithCampus> {
 
 export async function approveRecurrenceSeries(groupId: string): Promise<number> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -1271,7 +1273,7 @@ export async function rejectEvent(
   reason: string,
 ): Promise<EventWithCampus> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -1319,7 +1321,7 @@ export async function rejectEvent(
 
 export async function deleteEvent(id: string): Promise<void> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -1343,7 +1345,7 @@ export async function deleteEvent(id: string): Promise<void> {
 
 export async function listInvites(): Promise<UserInvite[]> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     return [];
   }
 
@@ -1367,7 +1369,7 @@ export async function listInvites(): Promise<UserInvite[]> {
 
 export async function createInvite(input: InviteCreateInput): Promise<UserInvite> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -1421,7 +1423,7 @@ export async function createInvite(input: InviteCreateInput): Promise<UserInvite
 
 export async function revokeInvite(id: string): Promise<void> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -1441,7 +1443,7 @@ export async function revokeInvite(id: string): Promise<void> {
 
 export async function listProfiles(): Promise<ProfileWithCampuses[]> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     return [];
   }
 
@@ -1488,7 +1490,7 @@ export async function updateProfileAsAdmin(
   input: ProfileAdminUpdateInput,
 ): Promise<ProfileWithCampuses> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -1724,7 +1726,7 @@ export async function updateAppSettings(input: {
   welcome_whatsapp_url?: string | null;
 }): Promise<AppSettings> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -1780,7 +1782,7 @@ export async function updateAppSettings(input: {
 
 export async function listAuditLogs(limit = 50): Promise<AuditLog[]> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     return [];
   }
 
@@ -1890,7 +1892,7 @@ export async function listMyVisitAssignments(
   if (!session || !isActiveTeamRole(session.profile.role, session.profile.is_active)) {
     return [];
   }
-  if (session.id !== profileId && session.profile.role !== 'admin') {
+  if (session.id !== profileId && !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     return [];
   }
 
@@ -1950,7 +1952,7 @@ export async function createVisitAssignment(
   input: VisitAssignmentCreateInput,
 ): Promise<EventVisitAssignmentWithEvent> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -2042,7 +2044,7 @@ export async function respondToVisitAssignment(
     const existing = store.visitAssignments[idx];
 
     if (
-      session.profile.role !== 'admin' &&
+      !hasAdminAccess(session.profile.role, session.profile.is_active) &&
       existing.assignee_profile_id !== session.id
     ) {
       throw new Error('Forbidden: You can only respond to your own visit assignments');
@@ -2089,7 +2091,7 @@ export async function markVisitReminderSent(
   id: string,
 ): Promise<EventVisitAssignmentWithEvent> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 
@@ -2131,7 +2133,7 @@ export async function markVisitReminderSent(
 
 export async function deleteVisitAssignment(id: string): Promise<void> {
   const session = await getCurrentSession();
-  if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+  if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
     throw new Error('Forbidden: Admin access required');
   }
 

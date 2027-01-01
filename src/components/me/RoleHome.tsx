@@ -14,7 +14,7 @@ import {
   resolveProfilePhotoUrl,
 } from '@/lib/data';
 import { getTodayIST } from '@/lib/dates';
-import { canManageEventsRole, type Campus, type EventWithCampus, type SessionUser } from '@/lib/types';
+import { canManageEventsRole, hasAdminAccess, type Campus, type EventWithCampus, type SessionUser } from '@/lib/types';
 import { Avatar } from './Avatar';
 import { InstallApp } from './InstallApp';
 import { NeedsYou, type NeedItem } from './NeedsYou';
@@ -35,7 +35,7 @@ export function firstNameOf(fullName: string): string {
 
 export async function RoleHome({ session, campuses, demo }: { session: SessionUser; campuses: Campus[]; demo: boolean }) {
   const { profile } = session;
-  const isAdmin = profile.role === 'admin';
+  const isAdmin = hasAdminAccess(profile.role, profile.is_active);
   const canManage = canManageEventsRole(profile.role, profile.is_active);
 
   const [t, tMe, meetings, visits, pending, managed, publicEvents, photoUrl] = await Promise.all([

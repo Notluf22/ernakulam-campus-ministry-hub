@@ -26,6 +26,8 @@ import {
 } from '@/lib/data';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import {
+  canManageEventsRole,
+  hasAdminAccess,
   isActiveTeamRole,
   type AppSettings,
   type Campus,
@@ -209,7 +211,7 @@ export async function createEventAction(
     if (
       !session ||
       !session.profile.is_active ||
-      (session.profile.role !== 'coordinator' && session.profile.role !== 'admin')
+      !canManageEventsRole(session.profile.role, session.profile.is_active)
     ) {
       return { ok: false, error: 'You do not have permission to create events.' };
     }
@@ -333,7 +335,7 @@ export async function updateEventAction(
     if (
       !session ||
       !session.profile.is_active ||
-      (session.profile.role !== 'coordinator' && session.profile.role !== 'admin')
+      !canManageEventsRole(session.profile.role, session.profile.is_active)
     ) {
       return { ok: false, error: 'You do not have permission to edit events.' };
     }
@@ -462,7 +464,7 @@ export async function cancelEventAction(
     if (
       !session ||
       !session.profile.is_active ||
-      (session.profile.role !== 'coordinator' && session.profile.role !== 'admin')
+      !canManageEventsRole(session.profile.role, session.profile.is_active)
     ) {
       return { ok: false, error: 'You do not have permission to cancel events.' };
     }
@@ -499,7 +501,7 @@ export async function approveEventAction(
 ): Promise<ActionResult<EventWithCampus>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
     if (!eventId.trim()) {
@@ -522,7 +524,7 @@ export async function approveSeriesAction(
 ): Promise<ActionResult<{ approvedCount: number }>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
     if (!recurrenceGroupId.trim()) {
@@ -546,7 +548,7 @@ export async function rejectEventAction(
 ): Promise<ActionResult<EventWithCampus>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
 
@@ -574,7 +576,7 @@ export async function rejectEventAction(
 export async function deleteEventAction(eventId: string): Promise<ActionResult> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
     if (!eventId.trim()) {
@@ -603,7 +605,7 @@ export async function createInviteAction(input: {
 }): Promise<ActionResult<UserInvite>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
 
@@ -634,7 +636,7 @@ export async function createInviteAction(input: {
 export async function revokeInviteAction(inviteId: string): Promise<ActionResult> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
     if (!inviteId.trim()) {
@@ -663,7 +665,7 @@ export async function updateProfileAsAdminAction(
 ): Promise<ActionResult<ProfileWithCampuses>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
 
@@ -680,7 +682,7 @@ export async function updateProfileAsAdminAction(
     // Prevent admin from locking themselves out
     if (
       userId === session.id &&
-      (parsed.data.role !== 'admin' || !parsed.data.is_active)
+      !hasAdminAccess(parsed.data.role, parsed.data.is_active)
     ) {
       return {
         ok: false,
@@ -708,7 +710,7 @@ export async function upsertCampusAction(
 ): Promise<ActionResult<Campus>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
 
@@ -767,7 +769,7 @@ export async function updateAppSettingsAction(
 ): Promise<ActionResult<AppSettings>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
 
@@ -814,7 +816,7 @@ export async function createVisitAssignmentAction(
 ): Promise<ActionResult<EventVisitAssignmentWithEvent>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
 
@@ -867,7 +869,7 @@ export async function respondToVisitAssignmentAction(
       return { ok: false, error: 'Visit assignment not found.' };
     }
     if (
-      session.profile.role !== 'admin' &&
+      !hasAdminAccess(session.profile.role, session.profile.is_active) &&
       existing.assignee_profile_id !== session.id
     ) {
       return {
@@ -896,7 +898,7 @@ export async function markVisitReminderSentAction(
 ): Promise<ActionResult<EventVisitAssignmentWithEvent>> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
 
@@ -919,7 +921,7 @@ export async function markVisitReminderSentAction(
 export async function deleteVisitAssignmentAction(id: string): Promise<ActionResult> {
   try {
     const session = await getCurrentSession();
-    if (!session || session.profile.role !== 'admin' || !session.profile.is_active) {
+    if (!session || !hasAdminAccess(session.profile.role, session.profile.is_active)) {
       return { ok: false, error: 'Admin access required.' };
     }
 

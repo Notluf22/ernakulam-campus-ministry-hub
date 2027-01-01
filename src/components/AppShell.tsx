@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition, type ReactNode } from 'react';
-import type { DemoRole, UserRole } from '@/lib/types';
+import { hasAdminAccess, type DemoRole, type UserRole } from '@/lib/types';
 import {
   CalendarIcon,
   CampusIcon,
@@ -118,7 +118,7 @@ export function AppShell({
       active: isMeActive,
       label: fourthTabLabel,
       icon:
-        userRole === 'admin' ? (
+        hasAdminAccess(userRole) ? (
           <ShieldIcon className="h-[18px] w-[18px]" />
         ) : (
           <UserIcon className="h-[18px] w-[18px]" />

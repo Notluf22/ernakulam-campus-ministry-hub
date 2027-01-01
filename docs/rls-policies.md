@@ -12,9 +12,9 @@ This document details every table, PostgreSQL constraint, Row-Level Security (RL
 | --- | --- | --- |
 | `anon` | Unauthenticated student / public visitor | Default Supabase anonymous session |
 | `unassigned` | Signed in with Google, not yet invited or assigned | Auto-created by `handle_new_user()` when email is not in `user_invites` |
-| `core_team` | Active Jesus Youth campus core team member | Pre-invited via `user_invites` or promoted by an `admin` |
-| `coordinator` | Campus coordinator managing 1+ campuses | Pre-invited via `user_invites` or promoted by an `admin` |
-| `admin` | Ernakulam Campus Ministry admin | Pre-invited via `user_invites` or promoted by an `admin` |
+| `core_team` | Active Ernakulam Campus Team member (full Ministry Admin permissions since `0010`) | Pre-invited via `user_invites` or promoted by an `admin` / `core_team` |
+| `coordinator` | Campus coordinator managing 1+ campuses | Pre-invited via `user_invites` or promoted by an `admin` / `core_team` |
+| `admin` | Ernakulam Campus Ministry admin | Pre-invited via `user_invites` or promoted by an `admin` / `core_team` |
 
 > **Deactivation (`profiles.is_active = false`):** All helper functions require `is_active = true`. Setting a profile to `is_active = false` immediately revokes all team, coordinator, and admin permissions at the database layer on the very next query.
 
@@ -28,8 +28,8 @@ All helper functions are defined as `SECURITY DEFINER`, `STABLE`, and `SET searc
 | --- | --- | --- | --- |
 | `public.current_user_role()` | `text` | Returns `profiles.role` for `auth.uid()` where `is_active = true` (or `NULL` for `anon` / inactive users). | `anon`, `authenticated` |
 | `public.is_active_team_member()` | `boolean` | `true` iff `auth.uid()` has an active profile with `role IN ('core_team', 'coordinator', 'admin')`. | `anon`, `authenticated` |
-| `public.is_admin()` | `boolean` | `true` iff `auth.uid()` has an active profile with `role = 'admin'`. | `anon`, `authenticated` |
-| `public.can_manage_campus(p_campus_id uuid)` | `boolean` | `true` iff user is an active `admin`, OR an active `coordinator` whose `profiles.campus_id = p_campus_id` or who has a `(user_id, p_campus_id)` row in `coordinator_campuses`. | `authenticated` |
+| `public.is_admin()` | `boolean` | `true` iff `auth.uid()` has an active profile with `role IN ('admin', 'core_team')` (updated in `0010_campus_team_admin_permissions.sql`). | `anon`, `authenticated` |
+| `public.can_manage_campus(p_campus_id uuid)` | `boolean` | `true` iff user is an active `admin` or `core_team`, OR an active `coordinator` whose `profiles.campus_id = p_campus_id` or who has a `(user_id, p_campus_id)` row in `coordinator_campuses`. | `authenticated` |
 
 All trigger functions (`set_updated_at`, `handle_new_user`, `protect_profile_role_fields`, `sync_coordinator_primary_campus`, `enforce_event_workflow`, `log_audit_event`, `protect_visit_assignment_fields`, `log_visit_assignment_audit`) have `EXECUTE` **revoked** from `PUBLIC`, `anon`, and `authenticated`.
 
@@ -89,7 +89,7 @@ Every table in the `public` schema has `ALTER TABLE ... ENABLE ROW LEVEL SECURIT
 | `user_invites_admin_update` | `UPDATE` | `authenticated` | `USING/WITH CHECK ((select public.is_admin()))` |
 | `user_invites_admin_delete` | `DELETE` | `authenticated` | `USING ((select public.is_admin()))` |
 
-- `anon`, `unassigned`, `core_team`, and `coordinator` have **zero** direct access to `user_invites` (preventing email harvesting).
+- `anon`, `unassigned`, and `coordinator` have **zero** direct access to `user_invites` (preventing email harvesting). Active `admin` and `core_team` members manage invites via `public.is_admin()`.
 - On first Google sign-in, `handle_new_user()` runs as `SECURITY DEFINER`, matches `lower(email)` against `user_invites_email_lower_uidx`, provisions the invited role & campus, marks `accepted_at = now()`, and logs `invite_accepted`.
 
 ### 3.5 `public.events`
@@ -109,7 +109,7 @@ Every table in the `public` schema has `ALTER TABLE ... ENABLE ROW LEVEL SECURIT
 **Why `status IN ('approved', 'cancelled')` for public & team feeds:**
 - `approved` events appear as active upcoming events.
 - `cancelled` events remain readable so students immediately see a **Cancelled** badge (for example, when weekly campus gatherings are paused during semester exams) instead of wondering if an event vanished.
-- `pending` and `rejected` events are **never** exposed to `anon`, `unassigned`, or `core_team` users.
+- `pending` and `rejected` events are **never** exposed to `anon` or `unassigned` users (and coordinators only see their own managed campuses' pending/rejected events). Active `admin` and `core_team` members can review and approve all events via `public.is_admin()`.
 
 ### 3.6 `public.app_settings`
 
@@ -178,7 +178,7 @@ Splits sensitive campus-level ministry details away from the public `public.camp
 | --- | --- | --- | --- |
 | `event_posters_public_select` | `SELECT` | `anon`, `authenticated` | `bucket_id = 'event-posters-public'` |
 | `event_posters_private_select` | `SELECT` | `authenticated` | `bucket_id = 'event-posters-private' AND (select public.is_active_team_member())` |
-| `event_posters_insert_coordinator_admin` | `INSERT` | `authenticated` | `bucket_id IN ('event-posters-public', 'event-posters-private') AND (select public.current_user_role()) IN ('coordinator', 'admin')` |
+| `event_posters_insert_coordinator_admin` | `INSERT` | `authenticated` | `bucket_id IN ('event-posters-public', 'event-posters-private') AND (select public.current_user_role()) IN ('coordinator', 'core_team', 'admin')` (updated in `0010`) |
 | `event_posters_update_coordinator_admin` | `UPDATE` | `authenticated` | Same as above (`USING` and `WITH CHECK`) |
 | `event_posters_delete_coordinator_admin` | `DELETE` | `authenticated` | Same as above (`USING`) |
 
