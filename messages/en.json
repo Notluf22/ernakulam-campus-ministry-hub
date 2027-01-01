@@ -559,5 +559,13 @@
     "iosBody": "In Safari, tap the Share button, then Add to Home Screen. It opens full screen like any other app.",
     "button": "Install app",
     "notNow": "Not now"
+  },
+  "migration": {
+    "kicker": "New app link",
+    "pwaMessage": "This installed app is using an old link. Open {host} in your browser, install the new app, and remove this old icon.",
+    "browserMessage": "We moved to a new link: {host}.",
+    "openNewLink": "Open new link",
+    "copyLink": "Copy link",
+    "copied": "Copied!"
   }
 }

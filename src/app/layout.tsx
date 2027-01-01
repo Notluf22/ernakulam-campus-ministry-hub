@@ -7,6 +7,7 @@ import { AppShell } from '@/components/AppShell';
 import { PwaRegister } from '@/components/PwaRegister';
 import { THEME_INIT_SCRIPT, ThemeProvider } from '@/components/ThemeProvider';
 import { getCurrentSession, getDemoRole, isDemoMode } from '@/lib/data';
+import { PWA_INSTALL_CAPTURE_SCRIPT } from '@/lib/pwa-script';
 import { getSiteUrl } from '@/lib/site-url';
 import './globals.css';
 
@@ -67,6 +68,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const demo = isDemoMode();
+  const canonicalSiteUrl =
+    process.env.VERCEL_ENV === 'production' ? getSiteUrl() : null;
 
   const [locale, messages, session, demoRole] = await Promise.all([
     getLocale(),
@@ -79,6 +82,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang={locale} className={fontVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: PWA_INSTALL_CAPTURE_SCRIPT }} />
       </head>
       <body className="bg-[var(--bg)] text-[var(--ink)] antialiased">
         <div aria-hidden="true" className="grain" />
@@ -90,6 +94,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               userName={session?.profile.full_name ?? null}
               isDemo={demo}
               demoRole={demoRole}
+              canonicalSiteUrl={canonicalSiteUrl}
             >
               {children}
             </AppShell>

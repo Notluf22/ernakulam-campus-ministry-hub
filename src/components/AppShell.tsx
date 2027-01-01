@@ -26,6 +26,7 @@ export interface AppShellProps {
   userName?: string | null;
   isDemo: boolean;
   demoRole: DemoRole;
+  canonicalSiteUrl?: string | null;
 }
 
 export function AppShell({
@@ -33,6 +34,7 @@ export function AppShell({
   userRole,
   isDemo,
   demoRole,
+  canonicalSiteUrl,
 }: AppShellProps) {
   const pathname = usePathname() || '/';
   const router = useRouter();
@@ -41,10 +43,18 @@ export function AppShell({
   const tHeader = useTranslations('header');
   const tMe = useTranslations('me');
   const tFooter = useTranslations('footer');
+  const tMigration = useTranslations('migration');
   const { theme, toggleTheme } = useTheme();
 
   const [isOffline, setIsOffline] = useState(false);
   const [canInstall, setCanInstall] = useState(false);
+  const [migration, setMigration] = useState<{
+    host: string;
+    href: string;
+    origin: string;
+    isStandalone: boolean;
+  } | null>(null);
+  const [copiedNewLink, setCopiedNewLink] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -65,6 +75,50 @@ export function AppShell({
     window.addEventListener(INSTALL_PROMPT_EVENT, sync);
     return () => window.removeEventListener(INSTALL_PROMPT_EVENT, sync);
   }, []);
+
+  // Warn visitors (especially installed PWAs locked to an old origin) when accessing a non-canonical production domain.
+  useEffect(() => {
+    if (!canonicalSiteUrl) {
+      setMigration(null);
+      return;
+    }
+
+    try {
+      const canonicalUrl = new URL(canonicalSiteUrl);
+      const currentHost = window.location.hostname.toLowerCase();
+      const targetHost = canonicalUrl.hostname.toLowerCase();
+      const isLocal = (h: string) => h === 'localhost' || h === '127.0.0.1';
+
+      if (isLocal(currentHost) || isLocal(targetHost) || currentHost === targetHost) {
+        setMigration(null);
+        return;
+      }
+
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        (navigator as Navigator & { standalone?: boolean }).standalone === true;
+      const href = `${canonicalUrl.origin}${pathname}${window.location.search}`;
+      setMigration({
+        host: canonicalUrl.host,
+        href,
+        origin: canonicalUrl.origin,
+        isStandalone,
+      });
+    } catch {
+      setMigration(null);
+    }
+  }, [canonicalSiteUrl, pathname]);
+
+  async function handleCopyNewLink() {
+    if (!migration) return;
+    try {
+      await navigator.clipboard?.writeText(migration.origin);
+      setCopiedNewLink(true);
+      window.setTimeout(() => setCopiedNewLink(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable or denied
+    }
+  }
 
   async function handleDemoRoleChange(nextRole: DemoRole) {
     await fetch('/api/demo-role', {
@@ -222,6 +276,42 @@ export function AppShell({
         {isOffline && (
           <div className="border-t border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-center text-xs font-medium text-[var(--ink)]">
             {tCommon('offlineBanner')}
+          </div>
+        )}
+
+        {/* Domain Migration Banner for Old Installed PWAs / Old Aliases */}
+        {migration && (
+          <div
+            role="status"
+            className="border-t border-[var(--ink)] bg-[var(--surface-muted)] px-4 py-2.5"
+          >
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5 sm:px-4 lg:px-6">
+              <p className="min-w-0 flex-1 text-xs font-medium text-[var(--ink)] sm:text-[13px]">
+                <span className="font-bold uppercase tracking-wide text-[var(--red)]">
+                  {tMigration('kicker')} {'//'}
+                </span>{' '}
+                {migration.isStandalone
+                  ? tMigration('pwaMessage', { host: migration.host })
+                  : tMigration('browserMessage', { host: migration.host })}
+              </p>
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <a
+                  href={migration.href}
+                  target={migration.isStandalone ? '_blank' : undefined}
+                  rel={migration.isStandalone ? 'noopener noreferrer' : undefined}
+                  className="pill-interactive inline-flex min-h-[34px] items-center rounded-full bg-[var(--accent)] px-3.5 py-1 text-xs font-medium text-[var(--accent-ink)] hover:opacity-90 active:scale-[0.97]"
+                >
+                  {tMigration('openNewLink')}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyNewLink}
+                  className="pill-interactive inline-flex min-h-[34px] items-center rounded-full border border-[var(--ink)] bg-[var(--surface)] px-3.5 py-1 text-xs font-medium text-[var(--ink)] hover:bg-[var(--bg)] active:scale-[0.97]"
+                >
+                  {copiedNewLink ? tMigration('copied') : tMigration('copyLink')}
+                </button>
+              </div>
+            </div>
           </div>
         )}
 

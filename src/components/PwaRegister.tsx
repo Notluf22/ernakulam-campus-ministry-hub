@@ -22,6 +22,10 @@ export function clearPrivateSwCache(): void {
 /** Fired on window when the browser offers (or withdraws) its install prompt. */
 export const INSTALL_PROMPT_EVENT = 'jy:install-prompt';
 
+interface WindowWithInstallPrompt extends Window {
+  __jyDeferredInstallPrompt?: BeforeInstallPromptEvent | null;
+}
+
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 
 /** The install prompt the browser offered, if it is still usable. */
@@ -34,6 +38,9 @@ export async function promptInstall(): Promise<'accepted' | 'dismissed' | 'unava
   const prompt = deferredPrompt;
   if (!prompt) return 'unavailable';
   deferredPrompt = null;
+  if (typeof window !== 'undefined') {
+    (window as WindowWithInstallPrompt).__jyDeferredInstallPrompt = null;
+  }
   window.dispatchEvent(new Event(INSTALL_PROMPT_EVENT));
   await prompt.prompt();
   const { outcome } = await prompt.userChoice;
@@ -42,13 +49,22 @@ export async function promptInstall(): Promise<'accepted' | 'dismissed' | 'unava
 
 export function PwaRegister() {
   useEffect(() => {
+    const win = window as WindowWithInstallPrompt;
+    if (win.__jyDeferredInstallPrompt) {
+      deferredPrompt = win.__jyDeferredInstallPrompt;
+      win.__jyDeferredInstallPrompt = null;
+      window.dispatchEvent(new Event(INSTALL_PROMPT_EVENT));
+    }
+
     const onPrompt = (e: Event) => {
       e.preventDefault(); // keep it for our own button instead of the browser mini-bar
       deferredPrompt = e as BeforeInstallPromptEvent;
+      win.__jyDeferredInstallPrompt = null;
       window.dispatchEvent(new Event(INSTALL_PROMPT_EVENT));
     };
     const onInstalled = () => {
       deferredPrompt = null;
+      win.__jyDeferredInstallPrompt = null;
       window.dispatchEvent(new Event(INSTALL_PROMPT_EVENT));
     };
     window.addEventListener('beforeinstallprompt', onPrompt);
@@ -65,9 +81,12 @@ export function PwaRegister() {
     }
 
     const register = () => {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
-        // Silently ignore SW registration errors in dev or unsupported contexts
-      });
+      navigator.serviceWorker
+        .register('/sw.js', { scope: '/' })
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {
+          // Silently ignore SW registration errors in dev or unsupported contexts
+        });
     };
 
     if (document.readyState === 'complete') {
